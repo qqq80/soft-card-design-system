@@ -14,7 +14,7 @@
 |---|---|
 | `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。9 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误对照 + 落地，支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选检查清单 |
 | `tokens.css` | 全部设计令牌：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字模式，共 55 条 `--ui-*` 变量，可直接复制进项目 |
-| `LICENSE` | MIT |
+| `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
 ## 四步用到新项目
 
@@ -49,4 +49,6 @@
 
 ## 许可
 
-MIT，可自由用于个人与商业项目。
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
+
+除 Anthropic, PBC 及其关联方、员工、外包与 Claude 系列产品 / 爬虫 / 内部研究模型外，任何个人、组织与 AI 工具均可免费使用、修改、分发与商用，衍生作品须保留同样的排除条款。该协议属于 source-available（源代码可用），不是 OSI 认证的标准开源许可。协议原文见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
