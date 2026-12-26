@@ -108,7 +108,7 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 - **组件全面令牌化**：`soft-card.css` 的圆角、字号、间距、行高全部改为 `var(--ui-*)`（0 处绕过）；修复 `:focus-visible` 把任意组件焦点圆角压成 6px 的 bug；底栏 62 → **64px**、指示器 0.40s `standard`、胶囊圆角；主按钮胶囊、输入 `radius-md`、横幅 `radius-lg`、弹层顶角 28 与把手全圆、分段 / 开关补 48px 点击热区；
 - **新增 `scripts/check-css.mjs`**：扫描 `soft-card.css` 与 `examples/*.html`，拦截绕过令牌的圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index` 字面量（含 7 项自测）；示例页同步令牌化；
 - **测试与用例**：`scripts/check-tokens.test.mjs`、`check-android.test.mjs` 更新，`node --test scripts/*.test.mjs` 共 24 项；`evals/cases.json` 加第 13 条动效收敛用例；
-- **文档同步**：规范页 `index.html`（v3.0，曲线 / 时长表、字阶、组件活样例）、`references/` 全部分册、`DESIGN.md`（Google lint 0 error，74 令牌）、README / SKILL / AGENTS / evals。
+- **文档同步**：规范页 `index.html`（v3.0，曲线 / 时长表、字阶、组件活样例）、`references/` 全部分册、`DESIGN.md`（Google lint 0 error，74 令牌）、README（含「开源对标（v3.0）」与「致谢」）/ SKILL / AGENTS / evals。
 
 ## v2.0 改了什么
 
@@ -143,6 +143,15 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 | Open Props | MIT | `--ease-elastic-out-1`（`.5,.75,.75,1.25`，过冲 6.5%）作为 `spring` |
 | shadcn/ui | MIT | 按钮 / 输入高度与水平内边距的尺寸基准 |
 | Radix Themes | MIT | 间距 4 / 8 / 12 / 16 / 24 与圆角 3–16 的量级参考 |
+
+## 致谢
+
+这套规范是站在开源社区的肩膀上做出来的。数值、思路与公开格式均来自下列项目，只取用与设计令牌 / 尺寸 / 工具链直接相关的部分，不复制实现代码：
+
+- **视觉与交互启发**：[清心记](https://github.com/qqq80/qingxinji)（本规范的完整落地实例）、[Melody](https://github.com/Haif-07/Melody)（Miuix 卡片、悬浮胶囊与按压动效）。
+- **动效与组件尺寸对标**：[Material 3 / AndroidX](https://github.com/androidx/androidx)（Apache-2.0）、[Fluent 2](https://github.com/microsoft/fluentui)（MIT）、[Carbon](https://github.com/carbon-design-system/carbon)（Apache-2.0）、[Shopify Polaris](https://github.com/Shopify/polaris)（MIT）、[Open Props](https://github.com/argyleink/open-props)（MIT）、[shadcn/ui](https://github.com/shadcn-ui/ui)（MIT）、[Radix Themes](https://github.com/radix-ui/themes)（MIT）。
+- **规范格式与色板**：[Google DESIGN.md](https://github.com/google-labs-code/design.md)（`@google/design.md` 的格式、lint 与 export 工具链）、[Radix Colors](https://github.com/radix-ui/colors)（12 阶色板，MIT）。
+- **文档组织参考**：`awesome-design-md`（getdesign.md）与 `stringers`（什么值得做）的公开整理思路。
 
 ## 许可
 
