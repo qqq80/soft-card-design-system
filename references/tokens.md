@@ -75,21 +75,23 @@ node scripts/check-android.mjs
 
 动效令牌只负责「曲线 + 时长」两件事，`soft-card.css` 与页面自定义动画都引用它们；语义与场景见 `references/motion.md`。
 
+**曲线（3 条，全部取自开源令牌）**
+
+| 令牌 | 值 | 开源出处 | 用途 |
+|---|---|---|---|
+| `--ui-ease-standard` | `cubic-bezier(0,0,0,1)` | Fluent 2 `curveDecelerateMid` = M3 `StandardDecelerate` | 默认：位移、淡入淡出、内容切换、页切换、卡片入场、底栏指示器、底部弹层、折叠展开 |
+| `--ui-ease-emphasized` | `cubic-bezier(.05,.7,.1,1)` | Material 3 `EmphasizedDecelerate` | 二级页整页滑入、弹层上滑（长位移） |
+| `--ui-ease-spring` | `cubic-bezier(.5,.75,.75,1.25)` | Open Props `--ease-elastic-out-1` | 松手回弹、开关圆点、图标选中弹一次、折叠箭头（过冲峰值 6.5%） |
+
+**时长（5 档，对应 Fluent 2 命名档 / M3 时长档）**
+
 | 令牌 | 值 | 用途 |
 |---|---|---|
-| `--ui-ease-standard` | `cubic-bezier(.2,.8,.2,1)` | 默认：位移、淡入淡出、内容切换、页切换、卡片入场 |
-| `--ui-ease-spring` | `cubic-bezier(.34,1.56,.64,1)` | 按压松手回弹、开关圆点、图标弹跳、折叠箭头 |
-| `--ui-ease-decelerate` | `cubic-bezier(.22,1,.36,1)` | 整页级滑入（二级页），尾巴更长更稳 |
-| `--ui-ease-indicator` | `cubic-bezier(.3,1.25,.45,1)` | 底栏指示器位移与宽度 |
-| `--ui-ease-pop` | `cubic-bezier(.22,1.18,.34,1)` | 底部弹层、顶部浮现胶囊 |
-| `--ui-dur-press` | `.1s` | 按压缩小到 0.95 / 0.985 |
-| `--ui-dur-fast` | `.25s` | 颜色、背景、阴影等轻过渡 |
-| `--ui-dur-base` | `.3s` | 组件回弹、内容切换、折叠展开 |
-| `--ui-dur-page` | `.32s` | 页头底色过渡、一级页切换 |
-| `--ui-dur-subpage` | `.38s` | 二级页滑入 |
-| `--ui-dur-spring` | `.42s` | 松手回弹、指示器、开关圆点 |
-| `--ui-dur-sheet` | `.46s` | 底部弹层上滑 |
-| `--ui-dur-enter` | `.5s` | 卡片入场、页签图标选中弹一次 |
+| `--ui-dur-press` | `.1s` | 按压反馈：缩小到 0.95 / 0.985 |
+| `--ui-dur-fast` | `.2s` | 颜色、背景、阴影、遮罩淡入等轻过渡 |
+| `--ui-dur-base` | `.3s` | 页切换、内容切换、折叠展开 |
+| `--ui-dur-slow` | `.4s` | 松手回弹、底栏指示器、开关圆点、二级页滑入、折叠箭头 |
+| `--ui-dur-enter` | `.5s` | 卡片入场、页签图标选中弹一次、底部弹层上滑 |
 
 | 令牌 | 值 | 用途 |
 |---|---|---|
@@ -103,6 +105,7 @@ node scripts/check-android.mjs
 
 - 只允许使用这七档层级，不写 `z-index: 9999`；同层元素不靠加大 z-index 抢位置。
 - 安卓端：`android/DSTheme.kt` 的 `DSMotion` 与本表的时长、曲线一一对应（秒 → 毫秒）；改完跑 `node scripts/check-android.mjs`。
+- 组件与示例页里出现写死的圆角 / 字号 / 间距 / 颜色 / 动效时长 / z-index 会被 `node scripts/check-css.mjs` 拦截。
 
 ## 字阶
 
@@ -110,19 +113,19 @@ node scripts/check-android.mjs
 |---|---|---|---|
 | 页面大标题 | 38px / 800 / 1.12 | -0.02em | `.sc-head h1`（`--ui-fs-display`） |
 | 核心大数字 | 64px / 800 / 0.92 | -0.045em | `.sc-num`（建议） |
-| 二级页标题 | 23px / 800 / 1.2 | -0.015em | `.sc-subhead h2` |
+| 二级页标题 | 23px / 800 / 1.2 | -0.015em | `.sc-subhead h2`（`--ui-fs-page`） |
 | 统计数字 | 28px / 700 / 1.15 | 0 | 建议 |
 | 小节标题 | 17px / 800 / 1.4；卡片内标题 15px / 800 | 0 | 建议 `.sc-title`；组件内为 `.sc-card > b` |
 | 引言 | 17px / 600 / 1.7，左 3px 主色线 | 0 | 建议 |
 | 正文 | 15px / 400 / 1.6 | 0 | `--ui-fs-body` |
-| 列表主文案 | 14.5px / 600；副行 12px / 400 / `ink-3` | 0 | `.sc-r-txt` |
+| 列表主文案 | 15px / 600；副行 12px / 400 / `ink-3` | 0 | `.sc-r-txt` |
 | 辅助说明 | 13px / 400 / 1.55 | 0 | `--ui-fs-sm` |
 | 角标 / 注脚 | 12px / 400 / 1.5 | 0 | `--ui-fs-caption` |
-| 底栏标签 | 11px / 700 / 0.02em | 0.02em | `.sc-tabbar button`（唯一允许 < 12px 的文字） |
+| 底栏标签 | 11px / 700 / 0.02em | 0.02em | `.sc-tabbar button`（`--ui-fs-micro`，唯一允许 < 12px 的文字） |
 
 - 字体栈：`--ui-font-sans`（系统无衬线），`--ui-font-mono` 仅用于文档 / 代码 / 数字角标，未写入 `tokens.css`，需要时在项目里自增。
 - 最小字号 12px，例外只有底栏标签 11px。等宽数字加 `font-variant-numeric: tabular-nums`。
-- 大字模式 `html[data-bigfont]` 只放大 `--ui-fs-*`（约 +15%），不改字重、间距、圆角与图标。
+- 大字模式 `html[data-bigfont]` 只放大 8 个 `--ui-fs-*`（约 +15%：38→40、28→32、23→26、17→19、15→17、13→15、12→13.5、11→12），不改字重、间距、圆角与图标。
 
 ## 间距 · 圆角 · 阴影
 
@@ -133,7 +136,7 @@ node scripts/check-android.mjs
 | 圆角四档 | `--ui-radius-sm:12px`、`--ui-radius-md:16px`、`--ui-radius-lg:28px`、`--ui-radius-full:999px` |
 | 阴影 | `--ui-shadow-sm` / `md` / `card` / `lg` / `--ui-glass-shadow` |
 
-间距约定：卡片间 12；卡片内边距 18–20（紧凑 16）；区块间 24；相邻可点元素 ≥ 8。圆角：卡片 / 弹层 / 横幅 28–30；内嵌组件 16–22；图标底 / 输入 12–18；按钮、标签、底栏为胶囊。阴影：静态卡片只用 `--ui-shadow-card`；小件 `sm`；悬浮按钮 `md` 或自算柔影。
+间距约定：卡片间 12；卡片内边距 16 20（紧凑 16）；区块间 24；相邻可点元素 ≥ 8。圆角只用四档：卡片 / 弹层 / 横幅 28、内嵌组件与输入 16、图标底 12、按钮 / 标签 / 底栏 999（圆形用 50%）。阴影：静态卡片只用 `--ui-shadow-card`；小件 `sm`；悬浮按钮 `md` 或自算柔影。
 
 ## 对比度下限（推导）
 

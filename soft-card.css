@@ -17,7 +17,6 @@
 .sc :focus-visible {
   outline: 2px solid var(--ui-focus);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 /* ---------- 页面骨架 ---------- */
@@ -28,17 +27,17 @@
   background:
     radial-gradient(120% 50% at 50% 0%, var(--ui-bg-soft) 0%, var(--ui-bg) 55%) no-repeat,
     var(--ui-bg);
-  transition: background var(--ui-dur-page) ease, color var(--ui-dur-page) ease;
+  transition: background var(--ui-dur-base) ease, color var(--ui-dur-base) ease;
 }
 
 .sc-wrap {
   width: 100%;
   max-width: var(--ui-content-max);
   margin: 0 auto;
-  padding: 0 var(--ui-gutter) 96px;
+  padding: 0 var(--ui-gutter) calc(var(--ui-space-40) * 2 + var(--ui-space-16));
 }
 
-.sc-head { padding: 10px 2px 2px; }
+.sc-head { padding: var(--ui-space-8) var(--ui-space-4) var(--ui-space-4); }
 .sc-head h1 {
   margin: 0;
   font-size: var(--ui-fs-display);
@@ -46,19 +45,19 @@
   line-height: 1.12;
   letter-spacing: -.02em;
 }
-.sc-head p { margin: 5px 0 0; font-size: 13px; color: var(--ui-ink-3); }
+.sc-head p { margin: var(--ui-space-4) 0 0; font-size: var(--ui-fs-sm); color: var(--ui-ink-3); }
 
 /* ---------- 卡片 ---------- */
 .sc-card {
   background: var(--ui-surface);
   border-radius: var(--ui-radius-lg);
   box-shadow: var(--ui-shadow-card);
-  padding: 18px 20px;
-  margin-top: 12px;
+  padding: var(--ui-space-16) var(--ui-space-20);
+  margin-top: var(--ui-space-12);
 }
 .sc-card:first-child { margin-top: 0; }
-.sc-card > b { display: block; font-size: 15px; font-weight: 800; }
-.sc-card > p { margin: 6px 0 0; font-size: 12px; color: var(--ui-ink-3); line-height: 1.6; }
+.sc-card > b { display: block; font-size: var(--ui-fs-body); font-weight: 800; }
+.sc-card > p { margin: var(--ui-space-8) 0 0; font-size: var(--ui-fs-caption); color: var(--ui-ink-3); line-height: 1.6; }
 
 /* ---------- 按钮 ---------- */
 .sc-btn-primary,
@@ -67,7 +66,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--ui-space-8);
   border: 0;
   cursor: pointer;
   font-family: inherit;
@@ -81,42 +80,44 @@
 }
 .sc-btn-primary {
   min-height: 48px;
-  padding: 0 26px;
-  border-radius: 24px;
+  padding: 0 var(--ui-space-24);
+  border-radius: var(--ui-radius-full);
   background: var(--ui-primary-strong);
   color: var(--ui-on-primary);
-  font-size: 15px;
+  font-size: var(--ui-fs-body);
   font-weight: 700;
   box-shadow: 0 10px 22px color-mix(in srgb, var(--ui-primary) 28%, transparent);
 }
 .sc-btn-ghost {
+  position: relative;
   min-height: 44px;
-  padding: 0 20px;
+  padding: 0 var(--ui-space-20);
   border-radius: var(--ui-radius-full);
   background: var(--ui-surface-muted);
   color: var(--ui-ink-2);
-  font-size: 13px;
+  font-size: var(--ui-fs-sm);
   font-weight: 600;
 }
+.sc-btn-ghost::before { content: ""; position: absolute; inset: -2px 0; border-radius: inherit; }
 .sc-btn-warn {
   min-height: 48px;
-  padding: 0 18px;
-  border-radius: 24px;
+  padding: 0 var(--ui-space-16);
+  border-radius: var(--ui-radius-full);
   background: var(--ui-surface-muted);
   color: var(--ui-warn-ink);
-  font-size: 13.5px;
+  font-size: var(--ui-fs-sm);
   font-weight: 700;
 }
 
 /* ---------- 标签 / 徽标 / 横幅 ---------- */
-.sc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sc-chips { display: flex; flex-wrap: wrap; gap: var(--ui-space-8); }
 .sc-chip {
   border: 0;
   cursor: pointer;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--ui-fs-caption);
   font-weight: 600;
-  padding: 8px 14px;
+  padding: var(--ui-space-8) var(--ui-space-12);
   border-radius: var(--ui-radius-full);
   background: var(--ui-surface-muted);
   color: var(--ui-ink-2);
@@ -132,10 +133,10 @@
 .sc-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--ui-space-8);
+  font-size: var(--ui-fs-caption);
   font-weight: 700;
-  padding: 7px 12px;
+  padding: var(--ui-space-8) var(--ui-space-12);
   border-radius: var(--ui-radius-full);
   background: var(--ui-primary-soft);
   color: var(--ui-primary-strong);
@@ -152,11 +153,11 @@
 .sc-banner {
   display: flex;
   align-items: center;
-  gap: 10px;
-  border-radius: 22px;
+  gap: var(--ui-space-8);
+  border-radius: var(--ui-radius-lg);
   background: var(--ui-primary-soft);
-  padding: 14px 16px;
-  font-size: 13px;
+  padding: var(--ui-space-12) var(--ui-space-16);
+  font-size: var(--ui-fs-sm);
   line-height: 1.5;
   color: var(--ui-primary-strong);
 }
@@ -165,12 +166,12 @@
   border: 0;
   cursor: pointer;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--ui-fs-caption);
   font-weight: 700;
   color: var(--ui-primary-strong);
   background: var(--ui-surface);
   border-radius: var(--ui-radius-full);
-  padding: 7px 12px;
+  padding: var(--ui-space-8) var(--ui-space-12);
 }
 
 /* ---------- 分段 / 开关 / 输入 ---------- */
@@ -179,8 +180,8 @@
   width: 100%;
   background: var(--ui-surface-muted);
   border-radius: var(--ui-radius-full);
-  padding: 4px;
-  gap: 2px;
+  padding: var(--ui-space-4);
+  gap: 0;
 }
 .sc-seg button {
   flex: 1;
@@ -188,9 +189,9 @@
   background: none;
   cursor: pointer;
   font-family: inherit;
-  padding: 10px 0;
+  padding: var(--ui-space-12) 0;
   border-radius: var(--ui-radius-full);
-  font-size: 13px;
+  font-size: var(--ui-fs-sm);
   font-weight: 600;
   color: var(--ui-ink-3);
   transition: background var(--ui-dur-fast), color var(--ui-dur-fast), box-shadow var(--ui-dur-fast);
@@ -224,8 +225,9 @@
   border-radius: 50%;
   background: var(--ui-knob);
   box-shadow: 0 2px 5px color-mix(in srgb, var(--ui-ink) 18%, transparent);
-  transition: transform var(--ui-dur-spring) var(--ui-ease-spring);
+  transition: transform var(--ui-dur-slow) var(--ui-ease-spring);
 }
+.sc-switch::before { content: ""; position: absolute; inset: -12px -3px; }
 .sc-switch[aria-checked="true"] { background: var(--ui-primary); }
 .sc-switch[aria-checked="true"]::after { transform: translateX(18px); }
 
@@ -233,12 +235,12 @@
   width: 100%;
   border: 0;
   outline: 0;
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: var(--ui-radius-md);
+  padding: var(--ui-space-12) var(--ui-space-16);
   background: var(--ui-surface-muted);
   color: var(--ui-ink);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--ui-fs-sm);
   line-height: 1.5;
 }
 .sc-input::placeholder { color: var(--ui-ink-3); }
@@ -255,10 +257,10 @@
 .sc-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ui-space-12);
   width: 100%;
   min-height: 62px;
-  padding: 13px 16px;
+  padding: var(--ui-space-12) var(--ui-space-16);
   border: 0;
   border-bottom: 1px solid var(--ui-line);
   background: transparent;
@@ -274,7 +276,7 @@
   flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 12px;
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-primary-soft);
   display: grid;
   place-items: center;
@@ -288,11 +290,11 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.sc-r-txt { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 600; }
+.sc-r-txt { flex: 1; min-width: 0; font-size: var(--ui-fs-body); font-weight: 600; }
 .sc-r-txt small {
   display: block;
-  margin-top: 3px;
-  font-size: 12px;
+  margin-top: var(--ui-space-4);
+  font-size: var(--ui-fs-caption);
   font-weight: 400;
   color: var(--ui-ink-3);
   white-space: nowrap;
@@ -313,7 +315,7 @@
 }
 .sc-row:active .sc-chev { transform: translateX(3px); }
 
-.sc-subhead { display: flex; align-items: center; gap: 13px; padding: 0 2px; }
+.sc-subhead { display: flex; align-items: center; gap: var(--ui-space-12); padding: 0 var(--ui-space-4); }
 .sc-back {
   flex: none;
   width: 40px;
@@ -336,26 +338,26 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.sc-subhead h2 { margin: 0; font-size: 23px; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
-.sc-subhead p { margin: 3px 0 0; font-size: 12px; color: var(--ui-ink-3); }
+.sc-subhead h2 { margin: 0; font-size: var(--ui-fs-page); font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+.sc-subhead p { margin: var(--ui-space-4) 0 0; font-size: var(--ui-fs-caption); color: var(--ui-ink-3); }
 
 /* ---------- 底部弹层 ---------- */
 .sc-sheet {
   width: 100%;
   background: var(--ui-surface);
-  border-radius: 32px 32px 0 0;
-  padding: 12px 20px 22px;
+  border-radius: var(--ui-radius-lg) var(--ui-radius-lg) 0 0;
+  padding: var(--ui-space-12) var(--ui-space-20) var(--ui-space-24);
   box-shadow: 0 -10px 40px color-mix(in srgb, var(--ui-ink) 16%, transparent);
 }
 .sc-sheet-bar {
   width: 36px;
   height: 4px;
-  margin: 0 auto 14px;
-  border-radius: 4px;
+  margin: 0 auto var(--ui-space-12);
+  border-radius: var(--ui-radius-full);
   background: var(--ui-line-strong);
 }
-.sc-sheet h3 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
-.sc-sheet p { margin: 0; font-size: 12px; color: var(--ui-ink-3); }
+.sc-sheet h3 { margin: 0 0 var(--ui-space-4); font-size: var(--ui-fs-h2); font-weight: 800; }
+.sc-sheet p { margin: 0; font-size: var(--ui-fs-caption); color: var(--ui-ink-3); }
 
 /* ---------- 底部悬浮胶囊 ---------- */
 .sc-tabbar {
@@ -363,9 +365,10 @@
   display: flex;
   align-items: center;
   width: 100%;
-  height: 62px;
-  padding: 0 4px;
-  border-radius: 31px;
+  height: 64px;
+  padding: 0 var(--ui-space-4);
+  gap: var(--ui-space-4);
+  border-radius: var(--ui-radius-full);
   background: color-mix(in srgb, var(--ui-surface) 80%, transparent);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   backdrop-filter: blur(22px) saturate(1.5);
@@ -374,33 +377,32 @@
 }
 .sc-tab-ind {
   position: absolute;
-  top: 8px;
+  top: calc(50% - 23px);
   left: 6px;
   height: 46px;
-  border-radius: 23px;
+  border-radius: var(--ui-radius-full);
   background: var(--ui-primary-soft);
   z-index: var(--ui-z-base);
   pointer-events: none;
-  transition: left var(--ui-dur-spring) var(--ui-ease-indicator), width var(--ui-dur-spring) var(--ui-ease-indicator);
+  transition: left var(--ui-dur-slow) var(--ui-ease-standard), width var(--ui-dur-slow) var(--ui-ease-standard);
 }
 .sc-tabbar button {
   position: relative;
   z-index: var(--ui-z-raised);
   flex: 1;
   height: 46px;
-  margin: 0 2px;
   padding: 0;
   border: 0;
-  border-radius: 23px;
+  border-radius: var(--ui-radius-full);
   background: none;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--ui-space-4);
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--ui-fs-micro);
   font-weight: 600;
   letter-spacing: .02em;
   color: var(--ui-ink-3);
@@ -429,10 +431,10 @@
 .sc-toppill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 15px 8px 12px;
+  gap: var(--ui-space-8);
+  padding: var(--ui-space-8) var(--ui-space-16) var(--ui-space-8) var(--ui-space-12);
   border-radius: var(--ui-radius-full);
-  font-size: 13px;
+  font-size: var(--ui-fs-sm);
   font-weight: 700;
   letter-spacing: .03em;
   background: color-mix(in srgb, var(--ui-surface) 74%, transparent);

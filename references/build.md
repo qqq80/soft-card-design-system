@@ -76,7 +76,7 @@
 - 底栏：点页签切换 `.active`、移动 `.sc-tab-ind`、更新 `aria-current`；再点当前页签回到顶部。
 - 弹层：打开移焦、`Esc` / 遮罩关闭、关闭还原焦点。
 - 主题：`document.documentElement.dataset.theme = 'dark' | 'light'`；大字：`dataset.bigfont`。
-- 页面切换：按页签顺序水平移动 24px + 淡化（`0.32s`），**不要重播卡片入场**。
+- 页面切换：按页签顺序水平移动 24px + 淡化（`0.30s`），**不要重播卡片入场**。
 - 减弱动态：无需额外 JS，`soft-card.css` 已内置媒体查询；自定义动画也要挂进同一规则。
 
 ## 6. 交付前自检

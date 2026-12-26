@@ -16,13 +16,13 @@
 | `SKILL.md` | Agent 入口：模式、参考索引、红线、命令 |
 | `DESIGN.md` | Google DESIGN.md（alpha）兼容入口：YAML 令牌 + 固定章节，可 lint / export |
 | `index.html` | 规范说明页（单文件、零依赖，12 章，含第 12 章「网页与安卓」） |
-| `tokens.css` | 唯一数值来源（浅 / 深 / 大字，77 条 `--ui-*`，含遮罩、动效、层级） |
+| `tokens.css` | 唯一数值来源（浅 / 深 / 大字，74 条 `--ui-*`，含遮罩、3 条曲线、5 档时长、层级） |
 | `soft-card.css` | 组件样式（`.sc` 作用域），曲线与时长走令牌 |
 | `android/DSTheme.kt` | 安卓令牌映射（Compose）：颜色 / 间距 / 圆角 / 字号 / 动效 |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的样板页 |
 | `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单 |
-| `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-refs.mjs`、`audit.mjs` 与测试 |
-| `evals/` | 12 条中文评审 / 新建 / 安卓用例 |
+| `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-refs.mjs`、`audit.mjs` 与测试 |
+| `evals/` | 13 条中文评审 / 新建 / 安卓 / 动效收敛用例 |
 
 ## 改动约定
 
@@ -36,11 +36,12 @@
    node scripts/contrast.mjs
    node scripts/check-tokens.mjs
    node scripts/check-android.mjs
+   node scripts/check-css.mjs
    node scripts/check-refs.mjs
    node --test scripts/*.test.mjs
    ```
 
-4. 涉及视觉改动时同步 `examples/example.html` 与 `soft-card.css`；改了 `DESIGN.md` 再跑 `npx @google/design.md lint DESIGN.md`；新增用例写进 `evals/cases.json`。
+4. 涉及视觉改动时同步 `examples/example.html` 与 `soft-card.css`，并跑 `node scripts/check-css.mjs`（不得写死圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index`）；改了 `DESIGN.md` 再跑 `npx @google/design.md lint DESIGN.md`；新增用例写进 `evals/cases.json`。
 
 ## 许可
 

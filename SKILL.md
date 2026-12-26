@@ -25,7 +25,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 
 | 路径 | 内容 |
 |---|---|
-| `tokens.css` | **唯一数值来源**：浅色 / 深色 / 大字三套令牌，77 个 `--ui-*` 变量（含遮罩、动效曲线与时长、七档层级） |
+| `tokens.css` | **唯一数值来源**：浅色 / 深色 / 大字三套令牌，74 个 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、七档层级） |
 | `soft-card.css` | 组件实现（`.sc` 作用域）：按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊 |
 | `DESIGN.md` | Google DESIGN.md（alpha）兼容入口：YAML 令牌 + 固定章节，可 `npx @google/design.md lint` / `export` |
 | `index.html` | 规范说明页，12 章活样例；支持深浅色切换、色块复制、清单勾选 |
@@ -34,7 +34,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `references/tokens.md` | 全部数值与来源类别、换主色算法、动效与层级令牌、对比度配对表 |
 | `references/components.md` | 每个组件的结构、类名、尺寸、状态与禁用项 |
 | `references/layout.md` | 页面骨架、间距节奏、导航层级、底栏常驻、多状态页面、断点 |
-| `references/motion.md` | 五条曲线、十个场景的时长、实现约束、减弱动态 |
+| `references/motion.md` | 三条曲线、五档时长、十二个场景、实现约束、减弱动态 |
 | `references/accessibility.md` | 深色、大字、对比度、触控、焦点、语义、系统偏好 |
 | `references/platforms.md` | 网页与安卓 8 个场景的交互差异矩阵、两端专有项与禁止项 |
 | `references/android.md` | 安卓落地：WebView 壳配置清单、返回键约定、最小壳代码、Compose 对照、验收清单 |
@@ -46,9 +46,10 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `scripts/contrast.mjs` | 校验浅 / 深 54 对对比度；也可单查一对：`--fg #187654 --bg #FFFFFF` |
 | `scripts/check-tokens.mjs` | 校验 `tokens.css`、`index.html` 内联 / `#tokenCode`、`references/tokens.md` 颜色表一致，且组件无写死颜色 |
 | `scripts/check-android.mjs` | 校验 `android/DSTheme.kt` 与 `tokens.css` 的颜色、间距、圆角、字号、动效逐条一致 |
+| `scripts/check-css.mjs` | 校验 `soft-card.css` 与 `examples/*.html` 不写死圆角、字号、间距、颜色、时长、曲线与 `z-index` |
 | `scripts/check-refs.mjs` | 校验文档路径与 `references/<文件>.md › 标题` 式引用 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等） |
-| `evals/cases.json` | 12 条中文评审 / 新建 / 审计 / 改进用例，各带期望与禁止项，供人工对比答案 |
+| `evals/cases.json` | 13 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛用例，各带期望与禁止项，供人工对比答案 |
 
 ## 使用规则
 
@@ -71,6 +72,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 7. 安卓页面没有实现 `window.dsBack()` 逐级返回，或壳拦截返回键直接退出应用。
 8. 安卓壳用 `setForceDark` 强制反色，或任由系统字体缩放把整页放大（只允许切 `html[data-bigfont]`）。
 9. 改了 `tokens.css` 却不同步 `android/DSTheme.kt` 或 `index.html` 内联令牌，导致 `check-tokens` / `check-android` 失败。
+10. 组件或示例页写死圆角、字号、间距、时长、曲线或 `z-index` 数字；自造曲线 / 时长散值；过冲超出 `spring` 的 6.5%（`check-css.mjs` 会拦截）。
 
 ## 常用命令
 
@@ -79,6 +81,7 @@ node scripts/contrast.mjs                       # 检查 tokens.css 全部配对
 node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
 node scripts/check-tokens.mjs                   # 令牌一致性（tokens.css ↔ index.html ↔ tokens.md）
 node scripts/check-android.mjs                  # 安卓映射一致性（tokens.css ↔ android/DSTheme.kt）
+node scripts/check-css.mjs                      # 组件与示例页无绕过令牌的字面量
 node scripts/check-refs.mjs                     # 引用与路径
 node scripts/audit.mjs path/to/app.css path/to/page.html
 node --test scripts/*.test.mjs                  # 脚本自身测试
@@ -90,4 +93,4 @@ npx @google/design.md lint DESIGN.md            # Google DESIGN.md 格式与对�
 - 评审：每条发现都有位置、数值与修复；P0 排最前；总分与判定符合 `references/review.md` 的评分卡。
 - 新建 / 改进：`audit.mjs` 无 P0；`contrast.mjs` 全过；六种组合无溢出；交付说明列出用了哪套主色、新增组件与已知未做项。
 - 安卓页面：`window.dsBack()` 三态（弹层 / 二级页 / 一级页）逐一验证；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
-- 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-refs.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` 再跑一次 Google lint。
+- 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-refs.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` 再跑一次 Google lint。

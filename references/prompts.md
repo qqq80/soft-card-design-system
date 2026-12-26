@@ -14,11 +14,11 @@
 执行规则
 1. 只使用语义令牌 var(--ui-*) 与 .sc-* 组件类；不写任何 hex / rgb / hsl，不新造颜色、间距、圆角、曲线。
 2. 视觉基因：浅灰底 --ui-bg + 纯白 28 圆角卡片 --ui-surface + 单一主色（图形 --ui-primary / 文字与主按钮 --ui-primary-strong / 浅底 --ui-primary-soft）+ 悬浮胶囊底栏。主色只有一组，不同时用第二个强调色。
-3. 页面骨架：.sc.sc-page > .sc-wrap > .sc-head（大标题 38px/800 + 副标 13px ink-3）+ 多张 .sc-card（卡片间距 12，内边距 18 20，无描边，shadow-card）。底栏 .sc-tabbar 高 62、圆角 31、宽同内容列，3–5 个页签，常驻不收缩。
+3. 页面骨架：.sc.sc-page > .sc-wrap > .sc-head（大标题 38px/800 + 副标 13px ink-3）+ 多张 .sc-card（卡片间距 12，内边距 16 20，无描边，shadow-card）。底栏 .sc-tabbar 高 64、胶囊圆角、宽同内容列，3–5 个页签，常驻不收缩。
 4. 一屏只有一个 .sc-btn-primary；次要动作用 .sc-btn-ghost，删除/清除用 .sc-btn-warn；可点区域 ≥ 44×44。
-5. 字号只用规定字阶（38 / 28 / 23 / 17 / 15 / 14.5 / 13.5 / 13 / 12.5 / 12；底栏标签 11 例外），最小 12px；数字加 font-variant-numeric: tabular-nums；长文本单行省略或换行，不撑破卡片。
-6. 间距只用 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40（4px 网格）；圆角只用 12 / 16 / 28 / 999（按钮 24 为半高档）。
-7. 动效只用 transform 与 opacity：时长取 var(--ui-dur-press / fast / base / page / subpage / spring / sheet / enter)，曲线取 var(--ui-ease-standard / spring / decelerate / indicator / pop)；禁止动画 width / height / top / left / margin / padding；禁止循环装饰动画；必须包含 prefers-reduced-motion: reduce 降级（关闭位移、回弹与错峰）。
+5. 字号只用规定字阶（38 / 28 / 23 / 17 / 15 / 13 / 12；底栏标签 11 例外），最小 12px（仅底栏标签 11）；数字加 font-variant-numeric: tabular-nums；长文本单行省略或换行，不撑破卡片。
+6. 间距只用 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40（4px 网格）；圆角只用 12 / 16 / 28 / 999（圆形 50%）。
+7. 动效只用 transform 与 opacity：时长取 var(--ui-dur-press / fast / base / slow / enter)，曲线取 var(--ui-ease-standard / emphasized / spring)；禁止动画 width / height / top / left / margin / padding；禁止循环装饰动画；必须包含 prefers-reduced-motion: reduce 降级（关闭位移、回弹与错峰）。
 8. 状态齐全：默认 / 悬停 / 按下 / :focus-visible（2px var(--ui-focus)）/ 禁用（opacity .45 且不可点）/ 加载；空态一句说明 + 一个主操作；错误用 alert-soft 底 + alert-ink 字写清原因与下一步，不用弹窗打断。
 9. 深色与大字只换令牌：html[data-theme="dark"] 与 html[data-bigfont]；不得为深色或大字单写组件样式；320px 宽六种组合（浅/深 × 标准/大字 × 320px）无横向滚动、无文字裁切、底栏不遮主操作。
 10. 文案：动词 + 结果（"保存修改"而非"确定/提交"）；无 emoji、无感叹号；用中文全角标点；输入框必须有可见标签或 aria-label。
@@ -38,7 +38,7 @@
 - references/android.md（壳配置清单、返回键约定、验收清单）
 
 执行规则（WebView 壳页面）
-1. 视觉与组件完全沿用网页端规则：只用 var(--ui-*) 与 .sc-*；不写 hex / rgb / hsl；一屏一个 .sc-btn-primary；卡片 28 圆角、无描边、间距 12；底栏 62 高且常驻。
+1. 视觉与组件完全沿用网页端规则：只用 var(--ui-*) 与 .sc-*；不写 hex / rgb / hsl；一屏一个 .sc-btn-primary；卡片 28 圆角、无描边、间距 12；底栏 64 高且常驻。
 2. <head> 必须包含：
    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
    <meta name="color-scheme" content="light dark">
@@ -54,10 +54,10 @@
 输出：完整可运行的单文件 HTML，不写解释性长文。
 
 —— 仅当任务明确要求 Compose 原生页面时，改用以下规则 ——
-1. 只使用 android/DSTheme.kt 的 dsColors()、DSType、DSSpace、DSRadius、DSMotion；不写 Color(0xFF...) 字面量、不写 dp 字面量（24.dp 按钮圆角除外，属半高档）。
-2. 页面用 Surface(color = c.bg)；卡片 RoundedCornerShape(DSRadius.lg)、c.surface、内部 18dp/20dp；主按钮高 48dp、圆角 24.dp、c.primaryStrong 底 + c.onPrimary 字。
-3. 底栏自绘胶囊（高 62dp、圆角 31.dp），不用 Material NavigationBar 默认样式；弹层用 ModalBottomSheet（顶角 32.dp、c.surface、scrim = c.overlay）。
-4. 动效 tween(DSMotion.xxx, easing = DSMotion.easeXxx)；"移除动画"开启时直接到终态；不做无限动画。
+1. 只使用 android/DSTheme.kt 的 dsColors()、DSType、DSSpace、DSRadius、DSMotion；不写 Color(0xFF...) 字面量、不写 dp 字面量（按钮用 `CircleShape`，圆角走 `DSRadius`）。
+2. 页面用 Surface(color = c.bg)；卡片 RoundedCornerShape(DSRadius.lg)、c.surface、内部 16dp/20dp；主按钮高 48dp、CircleShape、c.primaryStrong 底 + c.onPrimary 字。
+3. 底栏自绘胶囊（高 64dp、CircleShape），不用 Material NavigationBar 默认样式；弹层用 ModalBottomSheet（顶角 28.dp、c.surface、scrim = c.overlay）。
+4. 动效 tween(DSMotion.xxx, easing = DSMotion.easeXxx)；时长只有 press/fast/base/slow/enter 五档，曲线只有 easeStandard/easeEmphasized/easeSpring 三条；"移除动画"开启时直接到终态；不做无限动画。
 5. BackHandler 逐级返回；大字读 LocalDensity.fontScale ≥ 1.15 时字号 ×1.15，其余尺寸不变。
 6. 交付前运行 node scripts/check-android.mjs，并列出用到的令牌。
 ```

@@ -5,13 +5,13 @@
 通用尺寸约定：
 
 - 可点区域不小于 44×44（`--ui-tap-min`）；视觉可以更小，用透明热区补。
-- 圆角只用四档：12 / 16 / 28 / 999；按钮 24 与半高同为胶囊。
+- 圆角只用四档：12 / 16 / 28 / 999（圆形用 50%）；不再有 24 / 18 / 22 / 32 这类派生档。
 - 禁用态用 `opacity: .45` 且 `cursor: not-allowed`，不换颜色（保持文字可读）。
 - 所有图标：`fill:none; stroke:currentColor; stroke-width:1.8–2.1; stroke-linecap/join:round`。
 
 ## 卡片
 
-- `.sc-card`：`surface` 底、28 圆角（`--ui-radius-lg`）、`--ui-shadow-card`、无描边、内边距 18 20；卡片之间 12。
+- `.sc-card`：`surface` 底、28 圆角（`--ui-radius-lg`）、`--ui-shadow-card`、无描边、内边距 16 20；卡片之间 12。
 - 卡片内直接写标题用 `<b>`（15px / 800）与说明 `<p>`（12px / `ink-3`）；需要更小层级时用 `surface-muted` 区块，不要再嵌一张 `.sc-card`。
 - 卡片只在 `bg` 上浮起；深色下靠底色差与加深的阴影分层，不补亮色描边。
 - 卡片的可点整体（如整卡入口）用 `<button class="sc-card">` 或把点击区留给行内的 `.sc-row`，按压缩放 0.985–0.99。
@@ -21,57 +21,57 @@
 
 | 类名 | 规格 | 使用场景 |
 |---|---|---|
-| `.sc-btn-primary` | 高 48、圆角 24、内边距 0 26、15px / 700、`primary-strong` 底 + `on-primary` 字、柔影 `0 10px 22px primary/28%` | 一屏只有一个主要操作 |
-| `.sc-btn-ghost` | 高 44、胶囊、内边距 0 20、13px / 600、`surface-muted` 底 + `ink-2` 字 | 次要操作、取消 |
-| `.sc-btn-warn` | 高 48、圆角 24、内边距 0 18、13.5px / 700、`surface-muted` 底 + `warn-ink` 字 | 删除、清除等危险操作；不用满屏红色 |
+| `.sc-btn-primary` | 高 48、胶囊（`--ui-radius-full`）、内边距 0 24、15px / 700、`primary-strong` 底 + `on-primary` 字、柔影 `0 10px 22px primary/28%` | 一屏只有一个主要操作 |
+| `.sc-btn-ghost` | 高 44、胶囊、内边距 0 20、13px / 600、`surface-muted` 底 + `ink-2` 字；`::before` 透明热区补到 48 高 | 次要操作、取消 |
+| `.sc-btn-warn` | 高 48、胶囊、内边距 0 16、13px / 700、`surface-muted` 底 + `warn-ink` 字 | 删除、清除等危险操作；不用满屏红色 |
 
-状态：按压 `scale(.95)`，`0.10s` 内按下，松手走 `0.42s` spring 回弹。用户按下期间不移动按钮位置。
+状态：按压 `scale(.95)`，`0.10s`（`--ui-dur-press`）内按下，松手走 `0.40s`（`--ui-dur-slow`）spring 回弹。用户按下期间不移动按钮位置。
 
 禁止：在一屏放两个 `.sc-btn-primary`；用 `primary`（中明度）当按钮底放白字（浅色下 3.35:1 不足）；给按钮加 1px 描边。
 
 ## 标签 · 徽标 · 横幅
 
-- **可选标签** `.sc-chip`：12.5px / 600、内边距 8 14、胶囊、`surface-muted` 底 + `ink-2` 字；选中 `.on` 用 `primary-strong` 底 + `on-primary` 字 / 700。一组用 `.sc-chips` 包裹，间距 8，可换行。
-- **徽标** `.sc-badge`：12px / 700、内边距 7 12、`primary-soft` 底 + `primary-strong` 字。变体 `.gold`（金色 16% 混 `surface` 底 + `gold-ink` 字）、`.warn`（警示 14% 混 `surface` 底 + `warn-ink` 字）。
-- **横幅** `.sc-banner`：圆角 22、内边距 14 16、13px / 1.5、`primary-soft` 底 + `primary-strong` 字；内嵌按钮为 `surface` 底、12px / 700、胶囊。横幅只用于「告知 + 一个动作」，不叠加多个操作。
+- **可选标签** `.sc-chip`：12px / 600、内边距 8 12、胶囊、`surface-muted` 底 + `ink-2` 字；选中 `.on` 用 `primary-strong` 底 + `on-primary` 字 / 700。一组用 `.sc-chips` 包裹，间距 8，可换行。
+- **徽标** `.sc-badge`：12px / 700、内边距 8 12、`primary-soft` 底 + `primary-strong` 字。变体 `.gold`（金色 16% 混 `surface` 底 + `gold-ink` 字）、`.warn`（警示 14% 混 `surface` 底 + `warn-ink` 字）。
+- **横幅** `.sc-banner`：圆角 28、内边距 12 16、13px / 1.5、`primary-soft` 底 + `primary-strong` 字；内嵌按钮为 `surface` 底、12px / 700、胶囊。横幅只用于「告知 + 一个动作」，不叠加多个操作。
 
 ## 分段 · 开关 · 输入
 
-- **分段** `.sc-seg`：`surface-muted` 胶囊槽、内边距 4、间隙 2；按钮等分、内边距 10 0、13px / 600、`ink-3`；选中按钮 `surface` 底 + `primary-strong` 字 / 700 + `shadow-sm`。2–4 项；超过 4 项改用标签或列表。
-- **开关** `.sc-switch`：42×24 轨道、圆点 18（`--ui-knob`）、`role="switch"` + `aria-checked`；关 = `line` 底，开 = `primary` 底，圆点右移 18px（`0.42s` spring）。
-- **输入框** `.sc-input`：无边框、`surface-muted` 底、圆角 18、内边距 14、13px；占位符 `ink-3`；聚焦 `2px primary-2` 外框偏移 2。多行用 `textarea.sc-input`；输入区不只靠占位符说明（要有可见标签或 `aria-label`）。
+- **分段** `.sc-seg`：`surface-muted` 胶囊槽、内边距 4、间隙 0；按钮等分、内边距 12 0、13px / 600、`ink-3`；选中按钮 `surface` 底 + `primary-strong` 字 / 700 + `shadow-sm`。2–4 项；超过 4 项改用标签或列表。
+- **开关** `.sc-switch`：42×24 轨道、圆点 18（`--ui-knob`）、`::before` 透明热区 48×48、`role="switch"` + `aria-checked`；关 = `line` 底，开 = `primary` 底，圆点右移 18px（`0.40s` spring）。
+- **输入框** `.sc-input`：无边框、`surface-muted` 底、圆角 16、内边距 12 16、13px；占位符 `ink-3`；聚焦 `2px primary-2` 外框偏移 2。多行用 `textarea.sc-input`；输入区不只靠占位符说明（要有可见标签或 `aria-label`）。
 
 ## 列表与二级页头
 
-- **列表** `.sc-list`：`surface` 底、圆角 28、`shadow-card`、溢出裁切；列表项 `.sc-row` 最小高 62、内边距 13 16、`1px line` 分隔（末项无）。
+- **列表** `.sc-list`：`surface` 底、圆角 28、`shadow-card`、溢出裁切；列表项 `.sc-row` 最小高 62、内边距 12 16、`1px line` 分隔（末项无）。
 - **行内结构**：
   - `.sc-r-ico` 34×34、圆角 12、`primary-soft` 底，图标 18px、`stroke: primary`；
-  - `.sc-r-txt` 主文案 14.5px / 600，副文案 `small` 12px / `ink-3` 单行省略；
+  - `.sc-r-txt` 主文案 15px / 600，副文案 `small` 12px / `ink-3` 单行省略；
   - `.sc-chev` 16px、`ink-3`、不透明度 0.7，按压时右移 3px。
 - **二级页头** `.sc-subhead`：返回按钮 `.sc-back` 40×40 圆形（`surface` 底 + `shadow-sm` + 1px `line` 70% 混色环）、标题 23px / 800、副标 12px `ink-3`。返回按钮必须带可访问名（`aria-label="返回"`）。
 
 ## 底部弹层
 
-`.sc-sheet`：`surface` 底、顶部圆角 32、内边距 12 20 22、上向阴影 `0 -10px 40px ink/16%`；把手 `.sc-sheet-bar` 36×4、`line-strong`、下边距 14；标题 17px / 800；说明 12px `ink-3`。
+`.sc-sheet`：`surface` 底、顶部圆角 28、内边距 12 20 24、上向阴影 `0 -10px 40px ink/16%`；把手 `.sc-sheet-bar` 36×4、`line-strong`、下边距 12；标题 17px / 800；说明 12px `ink-3`。
 
 行为要求：
 
-- 从底部滑入（`0.46s` 轻弹），遮罩 `ink/38%` 淡入 `0.3s`。
+- 从底部滑入（`0.50s` emphasized），遮罩 `--ui-overlay` 淡入 `0.20s`。
 - 点遮罩、`Esc`、返回手势都能关闭；打开后焦点移入弹层，关闭后回到触发元素。
 - 弹层高度不超过视口 85%，内容可滚动；底部留安全区。
 
 ## 底部悬浮胶囊
 
-`.sc-tabbar`：高 62、圆角 31、左右内边距 4、`surface` 80% + `backdrop-filter: blur(22px) saturate(1.5)`、`--ui-glass-shadow`；距屏幕左右各 14、距底 14 + 安全区。
+`.sc-tabbar`：高 64、胶囊圆角（`--ui-radius-full`）、左右内边距 4、页签间隙 4、`surface` 80% + `backdrop-filter: blur(22px) saturate(1.5)`、`--ui-glass-shadow`；距屏幕左右各 14、距底 14 + 安全区。
 
 - 3–5 个页签；每项高 46、图标 21px / 描边 1.9、文字 11px / 600（选中 700）、`ink-3` → 选中 `primary-strong`。
-- 指示器 `.sc-tab-ind`：绝对定位、高 46、圆角 23、`primary-soft` 底，在页签间 `0.42s` 滑动（`cubic-bezier(.3,1.25,.45,1)`）；JS 用 `offsetLeft` / `offsetWidth` 设置 `left` 与 `width`。
+- 指示器 `.sc-tab-ind`：绝对定位、高 46、圆角 999、`primary-soft` 底，在页签间 `0.40s` 滑动（`--ui-dur-slow` + `--ui-ease-standard`）；JS 用 `offsetLeft` / `offsetWidth` 设置 `left` 与 `width`。
 - 选中图标播放一次 `scTabPop`（`0.5s` spring，0.82 → 1.1 → 1）。
 - **常驻**：不随滚动收缩、隐藏或改高度。再点当前页签回到顶部（由项目实现）。
 
 ## 顶部页名胶囊
 
-`.sc-toppill`：左点 6×6 主色圆点、13px / 700、内边距 8 15 8 12、胶囊、`surface` 74% + `blur(20px) saturate(1.5)`、自算玻璃阴影。只在页面滚动超过 120px 后出现，显示当前页名，点击回到顶部；有吸顶区或弹层时不启用。
+`.sc-toppill`：左点 6×6 主色圆点、13px / 700、内边距 8 16 8 12、胶囊、`surface` 74% + `blur(20px) saturate(1.5)`、自算玻璃阴影。只在页面滚动超过 120px 后出现，显示当前页名，点击回到顶部；有吸顶区或弹层时不启用。
 
 ## 组件对照表
 

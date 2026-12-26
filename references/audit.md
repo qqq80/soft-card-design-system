@@ -24,7 +24,7 @@ node scripts/audit.mjs src/app.css --strict                # P1 也失败，适�
 | 11 | P1 | 白色叠白 / 主色写正文 | `color` 取 `--ui-primary` 或 `--ui-on-primary` 放在 `--ui-surface` / `--ui-bg` 上 | 文字用 `--ui-primary-strong`；`primary` 只做图形 |
 | 12 | P2 | 覆盖深色组件样式 | `[data-theme="dark"] .某组件`、`.dark .card` | 只覆盖令牌，不重写组件 |
 | 13 | P2 | 弹层缺键盘关闭 | 弹层脚本无 `Escape` / `keydown` 监听 | 补 Esc，并在打开 / 关闭时移入 / 还原焦点 |
-| 14 | P2 | 整页重放入场 | 切页 / 切 tab 时重新添加卡片入场类或重播 `animation` | 入场只首次播一次；切换只做 0.32s 位移淡入 |
+| 14 | P2 | 整页重放入场 | 切页 / 切 tab 时重新添加卡片入场类或重播 `animation` | 入场只首次播一次；切换只做 0.30s 位移淡入 |
 
 ## 对比度复核
 

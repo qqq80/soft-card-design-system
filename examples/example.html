@@ -11,12 +11,12 @@
   /* 示例页自身的少量排版，全部使用令牌，不写死颜色 */
   body { margin: 0; }
   .demo-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    max-width: var(--ui-content-max); margin: 0 auto; padding: 14px var(--ui-gutter) 0;
+    display: flex; flex-wrap: wrap; gap: var(--ui-space-8); align-items: center;
+    max-width: var(--ui-content-max); margin: 0 auto; padding: var(--ui-space-12) var(--ui-gutter) 0;
   }
   .demo-bar .grow { flex: 1; }
   .demo-hero {
-    display: flex; align-items: center; gap: 14px;
+    display: flex; align-items: center; gap: var(--ui-space-12);
   }
   .demo-orb {
     flex: none; width: 52px; height: 52px; border-radius: 50%;
@@ -24,17 +24,17 @@
     box-shadow: 0 10px 20px color-mix(in srgb, var(--ui-ink) 12%, transparent);
   }
   .demo-bars {
-    display: flex; align-items: flex-end; gap: 5px; height: 56px; margin-top: 10px;
+    display: flex; align-items: flex-end; gap: var(--ui-space-4); height: 56px; margin-top: var(--ui-space-8);
   }
-  .demo-bars span { flex: 1; border-radius: 6px; background: var(--ui-primary-2); }
+  .demo-bars span { flex: 1; border-radius: var(--ui-radius-sm); background: var(--ui-primary-2); }
   .demo-bars span.hot { background: var(--ui-primary); }
   .demo-bars span.low { background: var(--ui-heat-1); }
   .demo-bars span.mid { background: var(--ui-heat-2); }
-  .demo-stack { display: grid; gap: 10px; }
-  .demo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .demo-stack { display: grid; gap: var(--ui-space-8); }
+  .demo-row { display: flex; flex-wrap: wrap; gap: var(--ui-space-8); align-items: center; }
   .demo-tabwrap {
-    position: fixed; left: 0; right: 0; bottom: 18px; z-index: 20;
-    display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
+    position: fixed; left: 0; right: 0; bottom: 18px; z-index: var(--ui-z-tabbar);
+    display: flex; justify-content: center; padding: 0 var(--ui-space-12); pointer-events: none;
   }
   .demo-tabwrap .sc-tabbar {
     max-width: calc(var(--ui-content-max) - 14px);
@@ -42,7 +42,7 @@
   }
   /* 底部弹层：示例用 fixed 演示 */
   .demo-scrim {
-    position: fixed; inset: 0; z-index: 30; display: none;
+    position: fixed; inset: 0; z-index: var(--ui-z-overlay); display: none;
     align-items: flex-end; justify-content: center;
     background: color-mix(in srgb, var(--ui-ink) 38%, transparent);
   }
@@ -50,7 +50,7 @@
   .demo-sheet-wrap {
     width: 100%; max-width: var(--ui-content-max); display: flex; flex-direction: column;
   }
-  .demo-sheet-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .demo-sheet-actions { display: flex; gap: var(--ui-space-8); margin-top: var(--ui-space-12); }
   .demo-sheet-actions .sc-btn-primary { flex: 1; }
 </style>
 </head>
@@ -95,7 +95,7 @@
     <section class="sc-card">
       <b>按钮与标签</b>
       <p>全部组件来自 soft-card.css，未写一行覆盖样式</p>
-      <div class="demo-stack" style="margin-top:12px">
+      <div class="demo-stack" style="margin-top:var(--ui-space-12)">
         <div class="demo-row">
           <button class="sc-btn-primary" type="button">主要操作</button>
           <button class="sc-btn-ghost" type="button">次要操作</button>
@@ -118,14 +118,14 @@
     <section class="sc-card">
       <b>分段 · 开关 · 输入</b>
       <p>轻量切换用胶囊分段，二态用开关</p>
-      <div class="demo-stack" style="margin-top:12px">
+      <div class="demo-stack" style="margin-top:var(--ui-space-12)">
         <div class="sc-seg" id="seg" role="tablist" aria-label="时间范围">
           <button class="active" type="button" role="tab" aria-selected="true">日</button>
           <button type="button" role="tab" aria-selected="false">周</button>
           <button type="button" role="tab" aria-selected="false">月</button>
         </div>
         <div class="demo-row" style="justify-content:space-between">
-          <span style="font-size:13px;font-weight:600">开启提醒</span>
+          <span style="font-size:var(--ui-fs-sm);font-weight:600">开启提醒</span>
           <button class="sc-switch" id="sw" type="button" role="switch" aria-checked="false" aria-label="开启提醒"></button>
         </div>
         <input class="sc-input" type="text" placeholder="写一点备注…" aria-label="备注">

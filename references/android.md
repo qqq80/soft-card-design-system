@@ -123,12 +123,12 @@ class MainActivity : ComponentActivity() {
 | 页面元素 | Compose 写法（取 `val c = dsColors()`） |
 |---|---|
 | 页面底 | `Surface(color = c.bg) { ... }` + 内容列 `padding(horizontal = DSSpace.gutter)` |
-| 卡片 | `Surface(shape = RoundedCornerShape(DSRadius.lg), color = c.surface, shadowElevation = 6.dp) { Column(Modifier.padding(18.dp, 20.dp)) }` |
-| 主按钮 | `Button(onClick, shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = c.primaryStrong, contentColor = c.onPrimary)) { Text("保存", style = DSType.body) }`，最小高 48dp |
+| 卡片 | `Surface(shape = RoundedCornerShape(DSRadius.lg), color = c.surface, shadowElevation = 6.dp) { Column(Modifier.padding(16.dp, 20.dp)) }` |
+| 主按钮 | `Button(onClick, shape = CircleShape, colors = ButtonDefaults.buttonColors(containerColor = c.primaryStrong, contentColor = c.onPrimary)) { Text("保存", style = DSType.body) }`，最小高 48dp |
 | 次按钮 | `FilledTonalButton(shape = CircleShape, colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.surfaceMuted, contentColor = c.ink2))` |
-| 底栏 | 自绘 `Surface(shape = RoundedCornerShape(31.dp), color = c.surface.copy(alpha = .8f))` 高 62dp；不用 Material `NavigationBar` |
-| 弹层 | `ModalBottomSheet(shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp), containerColor = c.surface, scrimColor = c.overlay)` |
-| 动效 | `tween(DSMotion.page, easing = DSMotion.easeStandard)`；回弹用 `easing = DSMotion.easeSpring`；系统「移除动画」开启时直接切到终态 |
+| 底栏 | 自绘 `Surface(shape = CircleShape, color = c.surface.copy(alpha = .8f))` 高 64dp；不用 Material `NavigationBar` |
+| 弹层 | `ModalBottomSheet(shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), containerColor = c.surface, scrimColor = c.overlay)` |
+| 动效 | `tween(DSMotion.base, easing = DSMotion.easeStandard)`；长位移用 `DSMotion.slow + easeEmphasized`；回弹用 `DSMotion.slow + easeSpring`；系统「移除动画」开启时直接切到终态 |
 | 大字 | 读 `LocalDensity.current.fontScale`；≥ 1.15 时字号乘 1.15（对应 `data-bigfont`），圆角、间距、底栏高度不变 |
 
 ## 验收清单

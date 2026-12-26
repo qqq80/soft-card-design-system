@@ -147,27 +147,24 @@ object DSRadius {
 object DSType {
     val display = TextStyle(fontSize = 38.sp, lineHeight = 43.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.76).sp)
     val title = TextStyle(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.42).sp)
+    val page = TextStyle(fontSize = 23.sp, lineHeight = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.35).sp)
     val h2 = TextStyle(fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight.ExtraBold)
     val body = TextStyle(fontSize = 15.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal)
     val sm = TextStyle(fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal)
     val caption = TextStyle(fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Normal)
+    val micro = TextStyle(fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.22.sp)
 }
 
 object DSMotion {
-    // 毫秒，与 --ui-dur-* 对应
+    // 毫秒，与 --ui-dur-* 对应（Fluent 2 命名档 / M3 时长档）
     const val press = 100
-    const val fast = 250
+    const val fast = 200
     const val base = 300
-    const val page = 320
-    const val subpage = 380
-    const val spring = 420
-    const val sheet = 460
+    const val slow = 400
     const val enter = 500
 
-    // 与 --ui-ease-* 对应；用法：tween(DSMotion.page, easing = DSMotion.easeStandard)
-    val easeStandard = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
-    val easeSpring = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f)
-    val easeDecelerate = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
-    val easeIndicator = CubicBezierEasing(0.3f, 1.25f, 0.45f, 1f)
-    val easePop = CubicBezierEasing(0.22f, 1.18f, 0.34f, 1f)
+    // 与 --ui-ease-* 对应；用法：tween(DSMotion.base, easing = DSMotion.easeStandard)
+    val easeStandard = CubicBezierEasing(0f, 0f, 0f, 1f) // Fluent 2 curveDecelerateMid = M3 StandardDecelerate
+    val easeEmphasized = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f) // M3 EmphasizedDecelerate
+    val easeSpring = CubicBezierEasing(0.5f, 0.75f, 0.75f, 1.25f) // Open Props --ease-elastic-out-1
 }

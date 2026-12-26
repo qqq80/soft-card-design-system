@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、以及 Google DESIGN.md 兼容入口 `DESIGN.md`。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级。
 
 - 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v2.0**（2026-12）
+- 当前版本：**v3.0**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -19,17 +19,18 @@
 | `DESIGN.md` | **Google DESIGN.md（alpha）兼容入口**：YAML 令牌 + 固定章节，可 `npx @google/design.md lint` 校验并 `export` 为 CSS 变量 / Tailwind / DTCG |
 | `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
 | `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。12 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
-| `tokens.css` | 全部设计令牌（**唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **77** 条 `--ui-*` 变量（含遮罩、5 条曲线、8 档时长、7 档层级），可直接复制进项目 |
-| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；全部走 `var(--ui-*)` 与动效令牌，不写死颜色与曲线 |
-| `android/DSTheme.kt` | 安卓令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应 |
+| `tokens.css` | 全部设计令牌（**唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **74** 条 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、7 档层级），可直接复制进项目 |
+| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距、阴影与动效全部走 `var(--ui-*)`，不写死字面量（`check-css.mjs` 校验） |
+| `android/DSTheme.kt` | 安卓令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应（`DSType` 8 档字阶、`DSMotion` 3 曲线 5 时长） |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
 | `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`prompts.md`（提示词）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
 | `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
 | `scripts/check-tokens.mjs` | 令牌一致性：`tokens.css` ↔ `index.html` 内联与 `#tokenCode` ↔ `references/tokens.md` 颜色表；组件与示例页不得写死颜色 |
 | `scripts/check-android.mjs` | 安卓映射一致性：`tokens.css` ↔ `android/DSTheme.kt`（颜色含遮罩 ARGB、间距、圆角、字号、动效时长与曲线） |
+| `scripts/check-css.mjs` | 字面量检查：`soft-card.css` 与 `examples/*.html` 不得写死圆角 / 字号 / 间距 / 颜色、动效时长与曲线、`z-index`（须走 `var(--ui-*)`） |
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
-| `evals/cases.json` | 12 条中文评审 / 新建 / 审计 / 改进 / 安卓用例（含期望与禁止项） |
+| `evals/cases.json` | 13 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛用例（含期望与禁止项） |
 | `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
 `scripts/*.test.mjs` 是上述脚本的 `node --test` 自测。
@@ -56,7 +57,7 @@
    | `--ui-on-primary` | `#FFFFFF` | `#08130E` | 主色上的文字 |
 
    改完跑 `node scripts/contrast.mjs tokens.css`（或 `--fg … --bg …` 单查）。
-3. **拼三件套** — 页面 = 大标题页头（`.sc-head`）+ 28 圆角卡片（`.sc-card`）+ 底部悬浮胶囊（`.sc-tabbar`，高 62、圆角 31）；其余组件按 `references/components.md` 用 `.sc-*` 类。整页骨架照抄 `examples/example.html`。
+3. **拼三件套** — 页面 = 大标题页头（`.sc-head`）+ 28 圆角卡片（`.sc-card`）+ 底部悬浮胶囊（`.sc-tabbar`，高 64、胶囊圆角）；其余组件按 `references/components.md` 用 `.sc-*` 类。整页骨架照抄 `examples/example.html`。
 4. **按清单验收** — `references/checklists.md`：字号下限 12px、触控区 ≥ 44px、对比度（正文 ≥ 4.5:1，图形 ≥ 3:1）、减弱动态、深色与大字在 320px 下不溢出。
 
 **安卓**
@@ -77,12 +78,13 @@
 - 颜色一律走 `var(--ui-*)`，不写死色值；深色主题只替换令牌，不为深色单独写样式。
 - 强调色只有一个（主色）；金色只用于荣誉/提示，暖色只用于警示与错误。
 - 卡片不描边、不重投影；用留白和 28 圆角分组，卡片间距 12px。
-- 圆角只有四档：12 / 16 / 28 / 999（按钮 24、输入 18、横幅 22、弹层顶角 32 为固定派生）；间距走 4px 网格。
-- 动效只解释因果：只用 `transform` / `opacity` 与 `--ui-dur-*` / `--ui-ease-*` 令牌；全部可被 `prefers-reduced-motion` 关闭。
+- 圆角只有四档：12 / 16 / 28 / 999（按钮与分段滑块走 999，输入走 16，横幅与底部弹层顶角走 28）；间距走 4px 网格。
+- 动效只解释因果：只用 `transform` / `opacity` 与 3 条曲线（`--ui-ease-standard/emphasized/spring`）、5 档时长（`--ui-dur-press/fast/base/slow/enter`）；过冲只限 `spring` 且峰值 6.5%；全部可被 `prefers-reduced-motion` 关闭。
+- 组件与示例页不写死圆角、字号、间距、颜色、时长、曲线与 `z-index`，一律走 `var(--ui-*)`，由 `node scripts/check-css.mjs` 拦截。
 - 底栏常驻，不因滚动收缩、隐藏或改变高度。
 - 克制、不制造焦虑：不用大红大叉，不用闪动倒数，错误用浅暖底 + 深暖字说明原因。
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
-- 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android`。
+- 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android` / `check-css`。
 - 安卓页面必须逐级返回（`window.dsBack()`），系统字体放大只切 `data-bigfont`，深色不强制反色。
 
 ## 自检命令
@@ -92,11 +94,21 @@ node scripts/contrast.mjs                      # tokens.css 全部配对（54 �
 node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
 node scripts/check-tokens.mjs                  # tokens.css ↔ index.html ↔ tokens.md
 node scripts/check-android.mjs                 # tokens.css ↔ android/DSTheme.kt
+node scripts/check-css.mjs                     # soft-card.css 与示例页令牌化（无字面量）
 node scripts/check-refs.mjs                    # 引用与路径
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
 node --test scripts/*.test.mjs                 # 脚本自测
 npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验（0 error）
 ```
+
+## v3.0 改了什么
+
+- **动效收敛**：曲线 5 → **3** 条（`standard` Fluent 2 / `emphasized` M3 / `spring` Open Props，逐条注明出处）、时长 8 → **5** 档（100 / 200 / 300 / 400 / 500ms，对齐 Fluent 2 与 M3 档位）；过冲只保留在 `spring`，峰值由 9.8% 降到 **6.5%**；
+- **令牌 77 → 74**：删 2 条曲线、3 条时长，新增 `--ui-fs-page`（23px）与 `--ui-fs-micro`（11px），字阶扩为 8 档；`html[data-bigfont]` 同步 8 个 `--ui-fs-*`；`DSType` 加 `page` / `micro`，`DSMotion` 改为 3 曲线 5 时长；
+- **组件全面令牌化**：`soft-card.css` 的圆角、字号、间距、行高全部改为 `var(--ui-*)`（0 处绕过）；修复 `:focus-visible` 把任意组件焦点圆角压成 6px 的 bug；底栏 62 → **64px**、指示器 0.40s `standard`、胶囊圆角；主按钮胶囊、输入 `radius-md`、横幅 `radius-lg`、弹层顶角 28 与把手全圆、分段 / 开关补 48px 点击热区；
+- **新增 `scripts/check-css.mjs`**：扫描 `soft-card.css` 与 `examples/*.html`，拦截绕过令牌的圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index` 字面量（含 7 项自测）；示例页同步令牌化；
+- **测试与用例**：`scripts/check-tokens.test.mjs`、`check-android.test.mjs` 更新，`node --test scripts/*.test.mjs` 共 24 项；`evals/cases.json` 加第 13 条动效收敛用例；
+- **文档同步**：规范页 `index.html`（v3.0，曲线 / 时长表、字阶、组件活样例）、`references/` 全部分册、`DESIGN.md`（Google lint 0 error，74 令牌）、README / SKILL / AGENTS / evals。
 
 ## v2.0 改了什么
 
@@ -117,6 +129,20 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 
 - [清心记](https://github.com/qqq80/qingxinji) — 单文件离线 WebView 应用，本规范的完整落地实例（清心记版令牌为 `--qx-*`，结构同构但保留了自己的业务语义）。
 - [Melody](https://github.com/Haif-07/Melody) — Miuix 卡片、悬浮胶囊与按压动效的灵感来源。
+
+## 开源对标（v3.0）
+
+以下数值与许可均按各项目源码核对；仅取用与令牌 / 尺寸直接相关的部分：
+
+| 项目 | 许可 | 本系统落点 |
+|---|---|---|
+| Material 3 / AndroidX | Apache-2.0 | 底栏 64dp（`NavigationBarTokens`）、`EmphasizedDecelerate`（`emphasized` 曲线）与时长档位 |
+| Fluent 2 | MIT | `curveDecelerateMid`（`standard` 曲线）、8 档时长收敛为 5 档 |
+| Carbon | Apache-2.0 | 6 档 70–700ms 的时长阶梯参考 |
+| Shopify Polaris | MIT | 12 档 50ms 步进思路（不采用其长时长档） |
+| Open Props | MIT | `--ease-elastic-out-1`（`.5,.75,.75,1.25`，过冲 6.5%）作为 `spring` |
+| shadcn/ui | MIT | 按钮 / 输入高度与水平内边距的尺寸基准 |
+| Radix Themes | MIT | 间距 4 / 8 / 12 / 16 / 24 与圆角 3–16 的量级参考 |
 
 ## 许可
 

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -180,6 +180,23 @@
         "认可 setForceDark 或让 WebView 自动放大全部内容",
         "建议把卡片圆角和底栏高度一起放大",
         "只说改 CSS 缩小字号硬压"
+      ]
+    },
+    {
+      "id": "motion-token-convergence",
+      "mode": "review",
+      "prompt": "评审我们这套组件：圆角写了 6 种（6/10/18/22/24/32），动画时长有 .25s 和 450ms，曲线随便挑了 5 个 cubic-bezier；底栏高度 62px，z-index 直接写 999。请判断是否合规并给出收敛方案。",
+      "expect": [
+        "指出动效必须收敛为 3 条曲线（standard、emphasized、spring，均带开源出处）与 5 档时长（--ui-dur-press .1s、fast .2s、base .3s、slow .4s、enter .5s），不得自造曲线或保留 .25s / 450ms 这类散值",
+        "指出过冲只允许 --ui-ease-spring 且峰值 ≤6.5%，standard 与 emphasized 不得过冲；无限循环与装饰性动画禁止",
+        "指出圆角只有 12 / 16 / 28 / 999 四档（按钮与分段滑块走 999、输入走 16、横幅与弹层顶角走 28），不得另设派生圆角；底栏高 64px；z-index 走 --ui-z-* 七档",
+        "指出组件里的圆角、字号、间距、时长、曲线与 z-index 必须写 var(--ui-*)，可跑 node scripts/check-css.mjs 拦截字面量；动效只用 transform / opacity 且可被 prefers-reduced-motion 关闭",
+        "引用 references/motion.md 与 references/components.md 作为依据"
+      ],
+      "avoid": [
+        "建议增加弹性曲线或保留 .25s / 450ms 等散值",
+        "认可 z-index: 999 或自创 20 / 24 圆角档",
+        "只谈视觉观感、不引用分册也不给可跑脚本"
       ]
     }
   ]

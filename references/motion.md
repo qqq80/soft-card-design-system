@@ -2,32 +2,54 @@
 
 动效只解释因果：从哪里来、去了哪里、什么被选中。没有解释作用的动效不做。全部动效必须能被 `prefers-reduced-motion: reduce` 一键关闭。
 
-## 五条曲线
+曲线与时长全部令牌化，并**对齐可查的开源出处**（完整来源与许可见 README「开源对标」）：
 
-曲线与时长已令牌化：曲线为 `--ui-ease-*`、时长为 `--ui-dur-*`（见 `references/tokens.md › 动效与层级`）。组件与页面统一引用令牌，不重复写 `cubic-bezier(...)`；安卓 Compose 端对应 `android/DSTheme.kt` 的 `DSMotion`。
+- 曲线 3 条：`--ui-ease-*`（Fluent 2 / Material 3 / Open Props）
+- 时长 5 档：`--ui-dur-*`（每档同时命中 Fluent 2 命名档与 M3 时长档）
 
-| 名称 | 曲线 | 用途 |
-|---|---|---|
-| 标准缓出 standard | `cubic-bezier(.2,.8,.2,1)` | 默认：位移、淡入淡出、内容切换、页切换、卡片入场 |
-| 弹性 spring | `cubic-bezier(.34,1.56,.64,1)` | 按压松手回弹、开关圆点、图标弹跳、折叠箭头 |
-| 减速缓出 decelerate | `cubic-bezier(.22,1,.36,1)` | 整页级滑入（二级页），尾巴更长更稳 |
-| 指示器 indicator | `cubic-bezier(.3,1.25,.45,1)` | 底栏胶囊在页签间位移与宽度变化 |
-| 轻弹 pop | `cubic-bezier(.22,1.18,.34,1)` | 底部弹层、顶部浮现胶囊 |
+组件与页面统一引用令牌，不重复写 `cubic-bezier(...)` 或秒数；安卓 Compose 端对应 `android/DSTheme.kt` 的 `DSMotion`，两端由 `scripts/check-android.mjs` 校验一致。
+
+## 三条曲线
+
+| 名称 | 令牌 | 曲线 | 开源出处 | 用途 |
+|---|---|---|---|---|
+| 标准 | `--ui-ease-standard` | `cubic-bezier(0,0,0,1)` | Fluent 2 `curveDecelerateMid`（= M3 `StandardDecelerate`，同值） | 默认：位移、淡入淡出、内容切换、页切换、卡片入场、底栏指示器、底部弹层、折叠展开 |
+| 强调缓出 | `--ui-ease-emphasized` | `cubic-bezier(.05,.7,.1,1)` | Material 3 `EmphasizedDecelerate` | 整页级滑入（二级页）、长位移面板（弹层上滑） |
+| 弹性 | `--ui-ease-spring` | `cubic-bezier(.5,.75,.75,1.25)` | Open Props `--ease-elastic-out-1` | 松手回弹、开关圆点、图标弹一次、折叠箭头 |
+
+- 过冲只允许出现在 `spring`，峰值 **6.5%**（原 9.8% 偏弹，已收敛）；`standard` 与 `emphasized` 均不过冲。
+- 不允许自定义第四条曲线；位移距离不同只换时长档，不换曲线。
+- 旧曲线的替代关系：`decelerate` → `emphasized`；`indicator`、`pop` → `standard`。
+
+## 五档时长
+
+| 令牌 | 值 | 对应开源档（Fluent 2 / M3） | 用途 |
+|---|---|---|---|
+| `--ui-dur-press` | `.1s` | Faster 100 / Short2 100 | 按压反馈（`scale(.95)`、行 `.985`） |
+| `--ui-dur-fast` | `.2s` | Normal 200 / Short4 200 | 颜色、背景、阴影、遮罩淡入等轻过渡 |
+| `--ui-dur-base` | `.3s` | Slow 300 / Medium2 300 | 页切换、内容切换、折叠展开 |
+| `--ui-dur-slow` | `.4s` | Slower 400 / Medium4 400 | 松手回弹、底栏指示器、开关圆点、二级页滑入、折叠箭头 |
+| `--ui-dur-enter` | `.5s` | UltraSlow 500 / Long2 500 | 卡片入场、图标选中弹一次、底部弹层上滑 |
+
+- 只用这五档；不得出现 `.32s`、`.38s`、`.42s`、`.46s` 这类散值。
+- 时长与曲线分开取：同一时长档可以配不同曲线（如 `slow` 可配 `emphasized` 用于二级页、配 `spring` 用于松手回弹）。
 
 ## 场景与时长
 
 | 场景 | 时长 | 曲线 | 说明 |
 |---|---|---|---|
 | 按压反馈 | `0.10s` | standard | 按钮 / 标签 / 卡片缩放到 0.95，行 0.985 |
-| 松手回弹 | `0.42s` | spring | 弹性过冲回到 1 |
-| 底栏指示器 | `0.42s` | indicator | 位置与宽度同时过渡 |
-| 页切换 | `0.32s` | standard | 按页签顺序前后移动 24px + 淡入淡出 |
-| 卡片入场 | `0.50s` | standard | 上移 16px + 轻缩放 0.992，子项按 45ms 错峰 |
+| 颜色 / 阴影 / 背景 | `0.20s` | standard | 状态换色、阴影变化、遮罩淡入 |
+| 页切换 | `0.30s` | standard | 按页签顺序前后移动 24px + 淡入淡出 |
 | 内容切换 | `0.30s` | standard | 分段 / 标签切换上移 8px 淡入 |
-| 二级页滑入 | `0.38s` | decelerate | 整页右侧滑入；内容再上移 12px 淡入 |
-| 底部弹层 | `0.46s` | pop | 上滑；遮罩 0.3s 淡入 |
-| 折叠展开 | `0.30s` | standard | 内容上移 6px 淡入；箭头旋转 0.36s spring |
+| 折叠展开 | `0.30s` | standard | 内容上移 6px 淡入；箭头旋转 0.40s spring |
+| 松手回弹 | `0.40s` | spring | 弹性过冲 6.5% 回到 1 |
+| 底栏指示器 | `0.40s` | standard | 位置与宽度同时过渡，无过冲落位 |
+| 二级页滑入 | `0.40s` | emphasized | 整页右侧滑入；内容再上移 12px 淡入 |
+| 底部弹层 | `0.50s` | emphasized | 上滑；遮罩 0.20s 淡入 |
+| 卡片入场 | `0.50s` | standard | 上移 16px + 轻缩放 0.992，子项按 45ms 错峰 |
 | 图标选中 | `0.50s` | spring | 0.82 → 1.1 → 1，单次 |
+| 开关圆点 | `0.40s` | spring | 位移 18px，过冲峰值约 1.2px |
 
 ## 实现约束
 
@@ -62,3 +84,4 @@
 - 用动效制造紧迫感（倒数动画、脉冲红点）。
 - 同一个动作叠加两种以上效果（例如同时旋转 + 位移 + 缩放）。
 - 页面切换时「整页像刷新一样」重播全部入场动画。
+- 在组件或页面里写死 `cubic-bezier(...)`、`.3s`、`400ms` 或 `z-index: 9999`（`scripts/check-css.mjs` 会拦截）。

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v2.0</title>
+<title>通用设计规范 · 柔和卡片风格 v3.0</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -42,8 +42,8 @@
   --ui-overlay:rgba(16,20,26,.38); /* 弹层遮罩 */
 
   /* 字体阶梯（供大字模式覆盖） */
-  --ui-fs-display:38px; --ui-fs-title:28px; --ui-fs-h2:17px;
-  --ui-fs-body:15px; --ui-fs-sm:13px; --ui-fs-caption:12px;
+  --ui-fs-display:38px; --ui-fs-title:28px; --ui-fs-page:23px; --ui-fs-h2:17px;
+  --ui-fs-body:15px; --ui-fs-sm:13px; --ui-fs-caption:12px; --ui-fs-micro:11px;
 
   /* 圆角四档 */
   --ui-radius-sm:12px; --ui-radius-md:16px; --ui-radius-lg:28px; --ui-radius-full:999px;
@@ -55,16 +55,14 @@
   --ui-shadow-lg:0 20px 50px rgba(16,20,26,.14);
   --ui-glass-shadow:0 8px 28px rgba(16,20,26,.12),0 0 0 1px color-mix(in srgb,var(--ui-line) 70%,transparent);
 
-  /* 动效五条曲线（与 references/motion.md 一致） */
-  --ui-ease-standard:cubic-bezier(.2,.8,.2,1);
-  --ui-ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --ui-ease-decelerate:cubic-bezier(.22,1,.36,1);
-  --ui-ease-indicator:cubic-bezier(.3,1.25,.45,1);
-  --ui-ease-pop:cubic-bezier(.22,1.18,.34,1);
+  /* 动效三条曲线（出处见 references/motion.md） */
+  --ui-ease-standard:cubic-bezier(0,0,0,1); /* Fluent 2 curveDecelerateMid = M3 StandardDecelerate */
+  --ui-ease-emphasized:cubic-bezier(.05,.7,.1,1); /* M3 EmphasizedDecelerate */
+  --ui-ease-spring:cubic-bezier(.5,.75,.75,1.25); /* Open Props --ease-elastic-out-1 */
 
-  /* 动效八档时长 */
-  --ui-dur-press:.1s; --ui-dur-fast:.25s; --ui-dur-base:.3s; --ui-dur-page:.32s;
-  --ui-dur-subpage:.38s; --ui-dur-spring:.42s; --ui-dur-sheet:.46s; --ui-dur-enter:.5s;
+  /* 动效五档时长（Fluent 2 命名档 / M3 时长档） */
+  --ui-dur-press:.1s; --ui-dur-fast:.2s; --ui-dur-base:.3s;
+  --ui-dur-slow:.4s; --ui-dur-enter:.5s;
 
   /* 层级七档 */
   --ui-z-base:0; --ui-z-raised:1; --ui-z-sticky:10; --ui-z-tabbar:20;
@@ -99,8 +97,8 @@
 
 /* ===== 大字模式（约 +15%）===== */
 html[data-bigfont]{
-  --ui-fs-display:40px; --ui-fs-title:32px; --ui-fs-h2:19px;
-  --ui-fs-body:17px; --ui-fs-sm:15px; --ui-fs-caption:13.5px;
+  --ui-fs-display:40px; --ui-fs-title:32px; --ui-fs-page:26px; --ui-fs-h2:19px;
+  --ui-fs-body:17px; --ui-fs-sm:15px; --ui-fs-caption:13.5px; --ui-fs-micro:12px;
 }
 
 /* ========== 文档自身样式 ========== */
@@ -127,7 +125,7 @@ body{
 .topbar nav::-webkit-scrollbar{display:none}
 .topbar nav a{text-decoration:none;color:var(--ui-ink-2);font-size:12px;font-weight:600;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
 .topbar nav a:hover{background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
-.theme-btn{flex:none;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--ui-surface-muted);color:var(--ui-ink-2);transition:transform .42s cubic-bezier(.34,1.56,.64,1),background .2s}
+.theme-btn{flex:none;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--ui-surface-muted);color:var(--ui-ink-2);transition:transform var(--ui-dur-slow) var(--ui-ease-spring),background var(--ui-dur-fast)}
 .theme-btn:active{transform:scale(.9)}
 .theme-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 [data-theme="light"] .ico-sun{display:none}
@@ -202,7 +200,7 @@ body{
 .space-row{display:flex;align-items:center;gap:12px}
 .space-row .bar{height:12px;border-radius:4px;background:var(--ui-primary-2);flex:none}
 .space-row .tag{font-family:var(--ui-font-mono);font-size:11px;color:var(--ui-ink-3);width:44px;flex:none}
-.radius-demo{height:80px;background:var(--ui-surface-muted);display:grid;place-items:center;border:0;padding:0;width:100%;cursor:pointer;font-family:var(--ui-font-mono);font-size:11px;color:var(--ui-ink-2);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.radius-demo{height:80px;background:var(--ui-surface-muted);display:grid;place-items:center;border:0;padding:0;width:100%;cursor:pointer;font-family:var(--ui-font-mono);font-size:11px;color:var(--ui-ink-2);transition:transform var(--ui-dur-base) var(--ui-ease-spring)}
 .radius-demo:active{transform:scale(.97)}
 .shadow-demo{height:76px;border-radius:20px;background:var(--ui-surface);display:grid;place-items:center;font-family:var(--ui-font-mono);font-size:11px;color:var(--ui-ink-3)}
 
@@ -221,28 +219,28 @@ body{
 .m-head{padding:8px 2px 4px}
 .m-head h1{margin:0;font-size:38px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
 .m-head p{margin:5px 0 0;font-size:13px;color:var(--ui-ink-3)}
-.card-ui{border-radius:28px;background:var(--ui-surface);box-shadow:var(--ui-shadow-card);padding:18px 20px}
+.card-ui{border-radius:28px;background:var(--ui-surface);box-shadow:var(--ui-shadow-card);padding:var(--ui-space-16) var(--ui-space-20)}
 .card-ui b{display:block;font-size:15px;font-weight:800}
-.card-ui p{margin:6px 0 0;font-size:12px;color:var(--ui-ink-3);line-height:1.6}
+.card-ui p{margin:var(--ui-space-8) 0 0;font-size:12px;color:var(--ui-ink-3);line-height:1.6}
 .rowflex{display:flex;align-items:center;gap:14px}
 .orb-mini{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--ui-primary-2),var(--ui-primary) 70%);box-shadow:0 10px 20px rgba(16,20,26,.12);flex:none}
 
 /* 悬浮底栏 */
 .tabbar{
-  position:relative;display:flex;align-items:center;width:100%;height:62px;padding:0 4px;border-radius:31px;
+  position:relative;display:flex;align-items:center;width:100%;height:64px;padding:0 var(--ui-space-4);gap:var(--ui-space-4);border-radius:var(--ui-radius-full);
   background:color-mix(in srgb,var(--ui-surface) 80%,transparent);
   backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
   box-shadow:var(--ui-glass-shadow);overflow:hidden;
 }
-.tabbar .tab-ind{position:absolute;top:8px;left:6px;height:46px;border-radius:23px;background:var(--ui-primary-soft);z-index:0;pointer-events:none;transition:left .42s cubic-bezier(.3,1.25,.45,1),width .42s cubic-bezier(.3,1.25,.45,1)}
+.tabbar .tab-ind{position:absolute;top:calc(50% - 23px);left:6px;height:46px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);z-index:0;pointer-events:none;transition:left var(--ui-dur-slow) var(--ui-ease-standard),width var(--ui-dur-slow) var(--ui-ease-standard)}
 .tabbar button{
-  position:relative;z-index:1;flex:1;height:46px;margin:0 2px;border:0;background:none;border-radius:23px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;
-  font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ui-ink-3);transition:color .2s,transform .2s;
+  position:relative;z-index:1;flex:1;height:46px;border:0;background:none;border-radius:var(--ui-radius-full);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ui-space-4);padding:0;
+  font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ui-ink-3);transition:color var(--ui-dur-fast),transform var(--ui-dur-fast);
 }
 .tabbar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button.active{color:var(--ui-primary-strong);font-weight:700}
-.tabbar button.active svg{animation:tabPop .5s cubic-bezier(.34,1.56,.64,1)}
+.tabbar button.active svg{animation:tabPop var(--ui-dur-enter) var(--ui-ease-spring)}
 .tabbar button:active{transform:scale(.94)}
 @keyframes tabPop{0%{transform:scale(.82)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
 
@@ -251,48 +249,48 @@ body{
 .toppill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ui-primary)}
 
 /* 按钮 */
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;background:var(--ui-primary-strong);color:var(--ui-on-primary);font-weight:700;font-size:15px;min-height:48px;padding:0 26px;border-radius:24px;box-shadow:0 10px 22px color-mix(in srgb,var(--ui-primary) 28%,transparent);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
-.btn-primary:active{transform:scale(.95);transition:transform .1s cubic-bezier(.2,.8,.2,1)}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;background:var(--ui-surface-muted);color:var(--ui-ink-2);font-weight:600;font-size:13px;min-height:44px;padding:0 20px;border-radius:999px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.btn-ghost:active{transform:scale(.95);transition:transform .1s cubic-bezier(.2,.8,.2,1)}
-.btn-warn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;background:var(--ui-surface-muted);color:var(--ui-warn-ink);font-weight:700;font-size:13.5px;min-height:48px;padding:0 18px;border-radius:24px;gap:6px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;background:var(--ui-primary-strong);color:var(--ui-on-primary);font-weight:700;font-size:var(--ui-fs-body);min-height:48px;padding:0 var(--ui-space-24);border-radius:var(--ui-radius-full);box-shadow:0 10px 22px color-mix(in srgb,var(--ui-primary) 28%,transparent);transition:transform var(--ui-dur-base) var(--ui-ease-spring),box-shadow var(--ui-dur-fast)}
+.btn-primary:active{transform:scale(.95);transition:transform var(--ui-dur-press) var(--ui-ease-standard)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;background:var(--ui-surface-muted);color:var(--ui-ink-2);font-weight:600;font-size:var(--ui-fs-sm);min-height:44px;padding:0 var(--ui-space-20);border-radius:999px;transition:transform var(--ui-dur-base) var(--ui-ease-spring)}
+.btn-ghost:active{transform:scale(.95);transition:transform var(--ui-dur-press) var(--ui-ease-standard)}
+.btn-warn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;background:var(--ui-surface-muted);color:var(--ui-warn-ink);font-weight:700;font-size:var(--ui-fs-sm);min-height:48px;padding:0 var(--ui-space-16);border-radius:var(--ui-radius-full);gap:var(--ui-space-8)}
 
 /* 分段 / 标签 / 开关 / 列表 / 二级页头 / 弹层 */
 .seg{display:inline-flex;width:100%;max-width:300px;background:var(--ui-surface-muted);border-radius:999px;padding:4px;gap:2px}
-.seg button{flex:1;border:0;background:none;cursor:pointer;font-family:inherit;padding:10px 0;border-radius:999px;font-size:13px;font-weight:600;color:var(--ui-ink-3);transition:all .25s}
+.seg button{flex:1;border:0;background:none;cursor:pointer;font-family:inherit;padding:var(--ui-space-12) 0;border-radius:999px;font-size:var(--ui-fs-sm);font-weight:600;color:var(--ui-ink-3);transition:all var(--ui-dur-fast)}
 .seg button.active{background:var(--ui-surface);color:var(--ui-primary-strong);font-weight:700;box-shadow:var(--ui-shadow-sm)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--ui-surface-muted);color:var(--ui-ink-2);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.chip{border:0;cursor:pointer;font-family:inherit;font-size:var(--ui-fs-caption);font-weight:600;padding:var(--ui-space-8) var(--ui-space-12);border-radius:999px;background:var(--ui-surface-muted);color:var(--ui-ink-2);transition:transform var(--ui-dur-base) var(--ui-ease-spring),background var(--ui-dur-fast),color var(--ui-dur-fast)}
 .chip.on{background:var(--ui-primary-strong);color:var(--ui-on-primary);font-weight:700}
 .chip:active{transform:scale(.95);transition:transform .1s}
-.switch{width:42px;height:24px;border-radius:999px;background:var(--ui-line);position:relative;transition:background .25s;flex:none;cursor:pointer;border:0;padding:0}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ui-knob);box-shadow:0 2px 5px rgba(0,0,0,.15);transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.switch{width:42px;height:24px;border-radius:999px;background:var(--ui-line);position:relative;transition:background var(--ui-dur-fast);flex:none;cursor:pointer;border:0;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ui-knob);box-shadow:0 2px 5px rgba(0,0,0,.15);transition:transform var(--ui-dur-slow) var(--ui-ease-spring)}
 .switch.on{background:var(--ui-primary)}
 .switch.on::after{transform:translateX(18px)}
 .list-demo{width:100%;max-width:320px;background:var(--ui-surface);border-radius:28px;box-shadow:var(--ui-shadow-card);overflow:hidden}
-.row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--ui-line);min-height:62px;background:transparent;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.row{display:flex;align-items:center;gap:var(--ui-space-12);padding:var(--ui-space-12) var(--ui-space-16);border-bottom:1px solid var(--ui-line);min-height:62px;background:transparent;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer;transition:transform var(--ui-dur-base) var(--ui-ease-spring)}
 .row:last-child{border-bottom:0}
-.row:active{transform:scale(.985);transition:transform .1s cubic-bezier(.2,.8,.2,1)}
+.row:active{transform:scale(.985);transition:transform var(--ui-dur-press) var(--ui-ease-standard)}
 .row .r-ico{width:34px;height:34px;border-radius:12px;background:var(--ui-primary-soft);display:grid;place-items:center;flex:none}
 .row .r-ico svg{width:18px;height:18px;fill:none;stroke:var(--ui-primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .row .r-txt{flex:1;min-width:0;font-size:14.5px;font-weight:600}
 .row .r-txt small{display:block;font-size:12px;font-weight:400;color:var(--ui-ink-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--ui-ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .34s cubic-bezier(.34,1.56,.64,1)}
 .row:active .chev{transform:translateX(3px)}
-.subhead{display:flex;align-items:center;gap:13px;width:100%;max-width:320px;padding:0 2px}
+.subhead{display:flex;align-items:center;gap:var(--ui-space-12);width:100%;max-width:320px;padding:0 var(--ui-space-4)}
 .sub-back{width:40px;height:40px;flex:none;border-radius:50%;background:var(--ui-surface);display:grid;place-items:center;color:var(--ui-ink);box-shadow:var(--ui-shadow-sm),0 0 0 1px color-mix(in srgb,var(--ui-line) 70%,transparent)}
 .sub-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .subhead h2{margin:0;font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
-.subhead p{margin:3px 0 0;font-size:12px;color:var(--ui-ink-3)}
-.sheet-demo{width:min(340px,100%);background:var(--ui-surface);border-radius:32px 32px 0 0;padding:12px 20px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.16)}
-.sheet-bar{width:36px;height:4px;border-radius:4px;background:var(--ui-line-strong);margin:0 auto 14px}
-.sheet-demo h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.subhead p{margin:var(--ui-space-4) 0 0;font-size:12px;color:var(--ui-ink-3)}
+.sheet-demo{width:min(340px,100%);background:var(--ui-surface);border-radius:var(--ui-radius-lg) var(--ui-radius-lg) 0 0;padding:var(--ui-space-12) var(--ui-space-20) var(--ui-space-24);box-shadow:0 -10px 40px rgba(0,0,0,.16)}
+.sheet-bar{width:36px;height:4px;border-radius:var(--ui-radius-full);background:var(--ui-line-strong);margin:0 auto var(--ui-space-12)}
+.sheet-demo h3{margin:0 0 var(--ui-space-4);font-size:17px;font-weight:800}
 .sheet-demo p{margin:0;font-size:12px;color:var(--ui-ink-3)}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
+.badge{display:inline-flex;align-items:center;gap:var(--ui-space-8);font-size:12px;font-weight:700;padding:var(--ui-space-8) var(--ui-space-12);border-radius:999px;background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
 .badge.gold{background:color-mix(in srgb,var(--ui-gold) 16%,var(--ui-surface));color:var(--ui-gold-ink)}
 .badge.warn{background:color-mix(in srgb,var(--ui-warn) 14%,var(--ui-surface));color:var(--ui-warn-ink)}
-.input-demo{width:100%;max-width:300px;background:var(--ui-surface-muted);border-radius:18px;padding:14px;font-size:13px;color:var(--ui-ink-3);text-align:left}
-.banner{border-radius:22px;background:var(--ui-primary-soft);padding:14px 16px;font-size:13px;color:var(--ui-primary-strong);display:flex;align-items:center;gap:10px;width:100%;max-width:320px;line-height:1.5}
+.input-demo{width:100%;max-width:300px;background:var(--ui-surface-muted);border-radius:var(--ui-radius-md);padding:var(--ui-space-12) var(--ui-space-16);font-size:var(--ui-fs-sm);color:var(--ui-ink-3);text-align:left}
+.banner{border-radius:var(--ui-radius-lg);background:var(--ui-primary-soft);padding:var(--ui-space-12) var(--ui-space-16);font-size:var(--ui-fs-sm);color:var(--ui-primary-strong);display:flex;align-items:center;gap:var(--ui-space-8);width:100%;max-width:320px;line-height:1.5}
 .banner button{flex:none;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;color:var(--ui-primary-strong);background:var(--ui-surface);border-radius:999px;padding:7px 12px}
 
 /* 动效 */
@@ -313,9 +311,9 @@ body{
 .motion-tile{border-radius:20px;background:var(--ui-surface-muted);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:132px}
 .motion-tile .mt-name{font-size:12px;font-weight:700}
 .motion-tile .mt-sub{font-size:11px;color:var(--ui-ink-3);line-height:1.5}
-.press-demo{border:0;cursor:pointer;font-family:inherit;background:var(--ui-primary-strong);color:var(--ui-on-primary);font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;box-shadow:0 8px 18px color-mix(in srgb,var(--ui-primary) 26%,transparent);transition:transform .42s cubic-bezier(.34,1.56,.64,1);user-select:none}
-.press-demo:active{transform:scale(.93);transition:transform .1s cubic-bezier(.2,.8,.2,1)}
-.rise-tile{border-radius:14px;background:var(--ui-surface);box-shadow:var(--ui-shadow-sm);padding:8px 12px;font-size:11px;color:var(--ui-ink-2);animation:qxRise .5s cubic-bezier(.2,.8,.2,1) both}
+.press-demo{border:0;cursor:pointer;font-family:inherit;background:var(--ui-primary-strong);color:var(--ui-on-primary);font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;box-shadow:0 8px 18px color-mix(in srgb,var(--ui-primary) 26%,transparent);transition:transform var(--ui-dur-slow) var(--ui-ease-spring);user-select:none}
+.press-demo:active{transform:scale(.93);transition:transform var(--ui-dur-press) var(--ui-ease-standard)}
+.rise-tile{border-radius:14px;background:var(--ui-surface);box-shadow:var(--ui-shadow-sm);padding:8px 12px;font-size:11px;color:var(--ui-ink-2);animation:qxRise var(--ui-dur-enter) var(--ui-ease-standard) both}
 .rise-tile:nth-child(2){animation-delay:.09s}
 .rise-tile:nth-child(3){animation-delay:.18s}
 @keyframes qxRise{from{opacity:0;transform:translateY(16px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -352,7 +350,7 @@ body{
 .mono{font-family:var(--ui-font-mono);font-size:11px}
 
 /* toast & footer */
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:99;background:color-mix(in srgb,var(--ui-ink) 88%,transparent);color:var(--ui-bg);font-size:12px;font-weight:600;padding:10px 16px;border-radius:999px;transition:opacity .22s ease,transform .32s cubic-bezier(.34,1.56,.64,1);backdrop-filter:blur(12px)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:99;background:color-mix(in srgb,var(--ui-ink) 88%,transparent);color:var(--ui-bg);font-size:12px;font-weight:600;padding:10px 16px;border-radius:999px;transition:opacity var(--ui-dur-fast) ease,transform var(--ui-dur-base) var(--ui-ease-spring);backdrop-filter:blur(12px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--ui-line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12px;color:var(--ui-ink-3)}
 footer b{color:var(--ui-ink-2)}
@@ -364,7 +362,7 @@ footer b{color:var(--ui-ink-2)}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v2.0</span>
+  <span class="ver">v3.0</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -540,7 +538,7 @@ footer b{color:var(--ui-ink-2)}
           <div class="space-row"><span class="tag">32px</span><span class="bar" style="width:32px"></span></div>
           <div class="space-row"><span class="tag">40px</span><span class="bar" style="width:40px"></span></div>
         </div>
-        <p class="note">卡片之间 12；卡片内边距 20 / 18 / 16 三档；区块间距 24；相邻可点元素之间至少留 8。</p>
+        <p class="note">卡片之间 12；卡片内边距 16 20（紧凑 16）；区块间距 24；相邻可点元素之间至少留 8。</p>
       </div>
       <div class="card">
         <div class="sub-h" style="margin-top:0">圆角四档</div>
@@ -550,7 +548,7 @@ footer b{color:var(--ui-ink-2)}
           <button class="radius-demo" style="border-radius:28px" data-copy="28px">28 卡片</button>
           <button class="radius-demo" style="border-radius:999px" data-copy="999px">999 胶囊</button>
         </div>
-        <p class="note">卡片 / 弹层 / 横幅：28–30；内嵌小组件：16–22；图标底 / 输入框：12–18；按钮、标签、底栏：胶囊。以 <b>28</b> 作为卡片基准。</p>
+        <p class="note">卡片 / 弹层 / 横幅：28；内嵌组件 / 输入框：16；图标底：12；按钮、标签、底栏：999 胶囊（圆形 50%）。以 <b>28</b> 作为卡片基准。</p>
       </div>
       <div class="card">
         <div class="sub-h" style="margin-top:0">阴影三档</div>
@@ -614,10 +612,10 @@ footer b{color:var(--ui-ink-2)}
           </div>
         </div>
         <dl class="kv">
-          <dt>尺寸</dt><dd>左右各 14，高 62，圆角 31（全胶囊）</dd>
+          <dt>尺寸</dt><dd>左右各 14，高 64，圆角 999（全胶囊）</dd>
           <dt>材质</dt><dd>卡片色 80% + 毛玻璃 <code style="font-family:var(--ui-font-mono);font-size:11px">blur(22px) saturate(1.5)</code></dd>
           <dt>页签</dt><dd>3–5 个；高 46，图标 21px / 描边 1.9，文字 11px；选中用 primary-soft 底 + primary-strong 字</dd>
-          <dt>指示器</dt><dd>浅主色胶囊在页签间滑动 0.42s 弹性曲线；选中图标弹性放大</dd>
+          <dt>指示器</dt><dd>浅主色胶囊在页签间滑动 0.40s 标准曲线（无过冲）；选中图标弹一次</dd>
           <dt>滚动</dt><dd>常驻悬浮，<b>不收缩、不隐藏</b>；再点当前页签回到顶部</dd>
         </dl>
         <div class="sub-h">顶部玻璃页名胶囊</div>
@@ -654,7 +652,7 @@ footer b{color:var(--ui-ink-2)}
           </div>
           <div class="banner">有新版本可用，重启后生效<button>立即重启</button></div>
         </div>
-        <p class="note">主按钮：高 48、圆角 24、primary-strong + 柔影 <b>0 10px 22px primary/28%</b>；次按钮：浅底无描边胶囊；危险操作才用浅底 + warn-ink 字，不用满屏大红。全部按压 <b>scale .95</b>，松手弹性回弹。</p>
+        <p class="note">主按钮：高 48、圆角 999、内边距 0 24、15px / 700、primary-strong + 柔影 <b>0 10px 22px primary/28%</b>；次按钮：浅底无描边胶囊；危险操作才用浅底 + warn-ink 字，不用满屏大红。全部按压 <b>scale .95</b>，松手弹性回弹。</p>
       </div>
 
       <div class="card">
@@ -673,8 +671,8 @@ footer b{color:var(--ui-ink-2)}
         </div>
         <dl class="kv" style="margin-top:14px">
           <dt>分段控件</dt><dd>浅底胶囊槽 padding 4，选中项白底 + primary-strong 字 + 微影</dd>
-          <dt>开关</dt><dd>42 × 24 轨道，18 圆滑块，开 = primary 底；滑块 0.42s 弹性位移</dd>
-          <dt>输入框</dt><dd>无边框，浅底 18 圆角 padding 14；聚焦时 2px primary-2 光环</dd>
+          <dt>开关</dt><dd>42 × 24 轨道，18 圆滑块，开 = primary 底；滑块 0.40s 弹性位移；透明热区 48×48</dd>
+          <dt>输入框</dt><dd>无边框，浅底 16 圆角、内边距 12 16、13px；聚焦时 2px primary-2 光环</dd>
         </dl>
       </div>
 
@@ -701,7 +699,7 @@ footer b{color:var(--ui-ink-2)}
         </div>
         <dl class="kv" style="margin-top:14px">
           <dt>列表行</dt><dd>最小高 62（可点区 ≥ 48），左右 16，1px line 分隔；图标底 34 圆角 12 用 primary-soft</dd>
-          <dt>主副文案</dt><dd>主 14.5 / 600，副 12 / ink-3 单行省略；右侧箭头 16px，按压右移 3px</dd>
+          <dt>主副文案</dt><dd>主 15 / 600，副 12 / ink-3 单行省略；右侧箭头 16px，按压右移 3px</dd>
           <dt>二级页头</dt><dd>返回圆按钮 40 + 标题 23px / 800 + 副标 12px</dd>
         </dl>
       </div>
@@ -719,7 +717,7 @@ footer b{color:var(--ui-ink-2)}
             <p>选择时间后保存，可随时修改或关闭。</p>
           </div>
         </div>
-        <p class="note">二级页从右侧整页滑入（0.38s，减速缓出），内容再错峰上移淡入；弹层从底部滑入（0.46s，轻弹性），顶部 32 圆角 + 36×4 把手。返回按钮、ESC、系统返回手势逐级退出。</p>
+        <p class="note">二级页从右侧整页滑入（0.40s，emphasized），内容再错峰上移淡入；弹层从底部上滑（0.50s，emphasized），顶部 28 圆角 + 36×4 把手。返回按钮、ESC、系统返回手势逐级退出。</p>
       </div>
     </div>
   </section>
@@ -732,24 +730,24 @@ footer b{color:var(--ui-ink-2)}
         <table class="tbl">
           <thead><tr><th>场景</th><th>时长</th><th>曲线</th><th>说明</th></tr></thead>
           <tbody>
-            <tr><td>按压反馈</td><td><code>0.10s</code></td><td><code>cubic-bezier(.2,.8,.2,1)</code></td><td>按钮 / 标签 / 卡片 / 行缩放到 0.95–0.985；行 0.985 更轻</td></tr>
-            <tr><td>松手回弹</td><td><code>0.42s</code></td><td><code>cubic-bezier(.34,1.56,.64,1)</code></td><td>弹性过冲回位，给一点呼吸感</td></tr>
-            <tr><td>底栏指示器</td><td><code>0.42s</code></td><td><code>cubic-bezier(.3,1.25,.45,1)</code></td><td>胶囊在页签间位移与宽度变化</td></tr>
-            <tr><td>页切换</td><td><code>0.32s</code></td><td><code>cubic-bezier(.2,.8,.2,1)</code></td><td>按页签顺序前后移动 24px + 淡入淡出</td></tr>
-            <tr><td>卡片入场</td><td><code>0.50s</code></td><td><code>cubic-bezier(.2,.8,.2,1)</code></td><td>上移 16px + 轻缩放，子项按 45ms 错峰</td></tr>
-            <tr><td>内容切换</td><td><code>0.30s</code></td><td><code>cubic-bezier(.2,.8,.2,1)</code></td><td>分段 / 标签切换时上移 8px 淡入</td></tr>
-            <tr><td>二级页滑入</td><td><code>0.38s</code></td><td><code>cubic-bezier(.22,1,.36,1)</code></td><td>整页从右侧入，内容再上移 12px 淡入</td></tr>
-            <tr><td>底部弹层</td><td><code>0.46s</code></td><td><code>cubic-bezier(.22,1.18,.34,1)</code></td><td>轻弹性上滑；遮罩 0.3s 淡入</td></tr>
-            <tr><td>折叠展开</td><td><code>0.30s</code></td><td><code>cubic-bezier(.2,.8,.2,1)</code></td><td>内容上移 6px 淡入；箭头旋转 0.36s 弹性</td></tr>
+            <tr><td>按压反馈</td><td><code>0.10s</code> press</td><td><code>standard</code></td><td>按钮 / 标签 / 卡片 / 行缩放到 0.95–0.985</td></tr>
+            <tr><td>颜色 / 阴影 / 背景</td><td><code>0.20s</code> fast</td><td><code>standard</code></td><td>状态换色、阴影变化、遮罩淡入</td></tr>
+            <tr><td>页切换</td><td><code>0.30s</code> base</td><td><code>standard</code></td><td>按页签顺序前后移动 24px + 淡入淡出</td></tr>
+            <tr><td>内容切换</td><td><code>0.30s</code> base</td><td><code>standard</code></td><td>分段 / 标签切换上移 8px 淡入</td></tr>
+            <tr><td>折叠展开</td><td><code>0.30s</code> base</td><td><code>standard</code></td><td>内容上移 6px 淡入；箭头旋转 0.40s spring</td></tr>
+            <tr><td>松手回弹</td><td><code>0.40s</code> slow</td><td><code>spring</code></td><td>弹性过冲 6.5% 回位</td></tr>
+            <tr><td>底栏指示器</td><td><code>0.40s</code> slow</td><td><code>standard</code></td><td>胶囊在页签间位移与宽度变化，无过冲落位</td></tr>
+            <tr><td>二级页滑入</td><td><code>0.40s</code> slow</td><td><code>emphasized</code></td><td>整页从右侧入，内容再上移 12px 淡入</td></tr>
+            <tr><td>底部弹层</td><td><code>0.50s</code> enter</td><td><code>emphasized</code></td><td>上滑；遮罩 0.20s 淡入</td></tr>
+            <tr><td>卡片入场</td><td><code>0.50s</code> enter</td><td><code>standard</code></td><td>上移 16px + 轻缩放，子项按 45ms 错峰</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="curve-row">
-        <div class="curve"><b>标准缓出 standard</b><code>cubic-bezier(.2,.8,.2,1)</code><span>一切位移与淡入的默认选择</span></div>
-        <div class="curve"><b>弹性 spring</b><code>cubic-bezier(.34,1.56,.64,1)</code><span>回弹、图标弹跳、开关滑块</span></div>
-        <div class="curve"><b>减速缓出 decelerate</b><code>cubic-bezier(.22,1,.36,1)</code><span>整页级滑入，尾巴更长更稳</span></div>
-        <div class="curve"><b>轻弹 pop</b><code>cubic-bezier(.22,1.18,.34,1)</code><span>底部弹层，轻微过冲</span></div>
+        <div class="curve"><b>标准 standard</b><code>cubic-bezier(0,0,0,1)</code><span>Fluent 2 curveDecelerateMid = M3 StandardDecelerate；一切位移与淡入的默认选择</span></div>
+        <div class="curve"><b>强调缓出 emphasized</b><code>cubic-bezier(.05,.7,.1,1)</code><span>M3 EmphasizedDecelerate；整页滑入与长位移面板</span></div>
+        <div class="curve"><b>弹性 spring</b><code>cubic-bezier(.5,.75,.75,1.25)</code><span>Open Props --ease-elastic-out-1；过冲峰值 6.5%</span></div>
       </div>
 
       <div class="motion-grid" style="margin-top:18px">
@@ -896,8 +894,8 @@ footer b{color:var(--ui-ink-2)}
   --ui-overlay:rgba(16,20,26,.38); /* 弹层遮罩 */
 
   /* 字体阶梯（可选，供大字模式覆盖） */
-  --ui-fs-display:38px; --ui-fs-title:28px; --ui-fs-h2:17px;
-  --ui-fs-body:15px; --ui-fs-sm:13px; --ui-fs-caption:12px;
+  --ui-fs-display:38px; --ui-fs-title:28px; --ui-fs-page:23px; --ui-fs-h2:17px;
+  --ui-fs-body:15px; --ui-fs-sm:13px; --ui-fs-caption:12px; --ui-fs-micro:11px;
 
   /* 圆角四档 */
   --ui-radius-sm:12px; --ui-radius-md:16px; --ui-radius-lg:28px; --ui-radius-full:999px;
@@ -909,16 +907,14 @@ footer b{color:var(--ui-ink-2)}
   --ui-shadow-lg:0 20px 50px rgba(16,20,26,.14);
   --ui-glass-shadow:0 8px 28px rgba(16,20,26,.12),0 0 0 1px color-mix(in srgb,var(--ui-line) 70%,transparent);
 
-  /* 动效五条曲线（与 references/motion.md 一致） */
-  --ui-ease-standard:cubic-bezier(.2,.8,.2,1);
-  --ui-ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --ui-ease-decelerate:cubic-bezier(.22,1,.36,1);
-  --ui-ease-indicator:cubic-bezier(.3,1.25,.45,1);
-  --ui-ease-pop:cubic-bezier(.22,1.18,.34,1);
+  /* 动效三条曲线（出处见 references/motion.md） */
+  --ui-ease-standard:cubic-bezier(0,0,0,1); /* Fluent 2 curveDecelerateMid = M3 StandardDecelerate */
+  --ui-ease-emphasized:cubic-bezier(.05,.7,.1,1); /* M3 EmphasizedDecelerate */
+  --ui-ease-spring:cubic-bezier(.5,.75,.75,1.25); /* Open Props --ease-elastic-out-1 */
 
-  /* 动效八档时长 */
-  --ui-dur-press:.1s; --ui-dur-fast:.25s; --ui-dur-base:.3s; --ui-dur-page:.32s;
-  --ui-dur-subpage:.38s; --ui-dur-spring:.42s; --ui-dur-sheet:.46s; --ui-dur-enter:.5s;
+  /* 动效五档时长（Fluent 2 命名档 / M3 时长档） */
+  --ui-dur-press:.1s; --ui-dur-fast:.2s; --ui-dur-base:.3s;
+  --ui-dur-slow:.4s; --ui-dur-enter:.5s;
 
   /* 层级七档 */
   --ui-z-base:0; --ui-z-raised:1; --ui-z-sticky:10; --ui-z-tabbar:20;
@@ -955,8 +951,8 @@ footer b{color:var(--ui-ink-2)}
 
 /* ===== 大字模式（可选，约 +15%）===== */
 html[data-bigfont]{
-  --ui-fs-display:40px; --ui-fs-title:32px; --ui-fs-h2:19px;
-  --ui-fs-body:17px; --ui-fs-sm:15px; --ui-fs-caption:13.5px;
+  --ui-fs-display:40px; --ui-fs-title:32px; --ui-fs-page:26px; --ui-fs-h2:19px;
+  --ui-fs-body:17px; --ui-fs-sm:15px; --ui-fs-caption:13.5px; --ui-fs-micro:12px;
 }</pre>
       </div>
 
@@ -967,7 +963,7 @@ html[data-bigfont]{
         <li>最小字号 ≥ 12px，辅助信息不用 ink-3 写长段</li>
         <li>可点区域 ≥ 44×44，焦点环可见</li>
         <li>卡片 28 圆角、无描边、阴影 card 档</li>
-        <li>底栏 62 高、胶囊 31 圆角、选中指示器可滑动</li>
+        <li>底栏 64 高、胶囊圆角、选中指示器可滑动</li>
         <li>系统开启减弱动态后无位移动画</li>
         <li>大字模式 + 320px 窄屏无横向滚动</li>
         <li class="check-more">node scripts/contrast.mjs 全部通过（浅 / 深共 54 对）</li>
@@ -1014,7 +1010,7 @@ html[data-bigfont]{
         <div><b style="color:var(--ui-ink)">04 间距</b> 4px 网格与节奏表</div>
         <div><b style="color:var(--ui-ink)">05 字阶</b> 字阶正确，最小 12（底栏 11 例外）</div>
         <div><b style="color:var(--ui-ink)">06 触控与焦点</b> 热区 ≥ 44，焦点环可见，键盘可走通</div>
-        <div><b style="color:var(--ui-ink)">07 导航</b> 底栏常驻 62，二级页可逐级返回</div>
+        <div><b style="color:var(--ui-ink)">07 导航</b> 底栏常驻 64，二级页可逐级返回</div>
         <div><b style="color:var(--ui-ink)">08 动效</b> 规定曲线与时长，支持减弱动态</div>
         <div><b style="color:var(--ui-ink)">09 深色</b> 只换令牌，无硬编码，层级清楚</div>
         <div><b style="color:var(--ui-ink)">10 大字与窄屏</b> 320px 与 data-bigfont 不溢出</div>
@@ -1039,12 +1035,12 @@ html[data-bigfont]{
         <table class="tbl">
           <thead><tr><th>场景</th><th>网页端</th><th>安卓（WebView 壳 / Compose）</th></tr></thead>
           <tbody>
-            <tr><td>导航</td><td>底栏胶囊 3–5 项，点页签左右位移 24px，hash 可直达</td><td>壳不加自己的标题栏 / 底栏；安全区交给 <code>env(safe-area-inset-*)</code>；Compose 自绘 62 高胶囊</td></tr>
+            <tr><td>导航</td><td>底栏胶囊 3–5 项，点页签左右位移 24px，hash 可直达</td><td>壳不加自己的标题栏 / 底栏；安全区交给 <code>env(safe-area-inset-*)</code>；Compose 自绘 64 高胶囊</td></tr>
             <tr><td>返回</td><td>浏览器返回；二级页 <code>.sc-back</code> 逐级返回；<code>Esc</code> 关弹层</td><td>系统返回键 → <code>window.dsBack()</code>：弹层关闭 → 二级页上一级 → 一级页退出</td></tr>
             <tr><td>长列表</td><td>骨架用 <code>surface-muted</code> 色块；距底 300px 预取；「加载更多」</td><td>同网页；<code>overscroll-behavior-y: contain</code>；关掉边缘光晕</td></tr>
             <tr><td>表单提交</td><td><code>Enter</code> 提交；提交中禁用且宽度不变；错误行内说明 + 顶部汇总</td><td><code>adjustResize</code> 避让键盘；失败不弹原生 Alert；输入框不用 <code>position: fixed</code></td></tr>
             <tr><td>删除确认</td><td>优先「移除 + 8s 撤销」；不可恢复用 <code>.sc-sheet</code> + <code>.sc-btn-warn</code>，点遮罩不关</td><td>返回键等同取消；Compose 用 AlertDialog 两按钮，<code>warnInk</code> 字，不用满屏红</td></tr>
-            <tr><td>弹窗</td><td><code>.sc-sheet</code> 0.46s 轻弹上滑；遮罩 <code>--ui-overlay</code>；移焦还焦</td><td>返回键先关弹层；打开时锁页面滚动；Compose ModalBottomSheet 顶角 32</td></tr>
+            <tr><td>弹窗</td><td><code>.sc-sheet</code> 0.50s emphasized 上滑；遮罩 <code>--ui-overlay</code>；移焦还焦</td><td>返回键先关弹层；打开时锁页面滚动；Compose ModalBottomSheet 顶角 28</td></tr>
             <tr><td>底部操作栏</td><td>主操作放内容末尾；吸底条高 56 + 安全区；一屏一个主按钮</td><td>底部留 96 给底栏；用 <code>env(safe-area-inset-bottom)</code>；主按钮 ≥ 48</td></tr>
             <tr><td>手势</td><td>只依赖点击与键盘；不做横滑关键操作</td><td>系统返回手势优先，不做横滑切页签；<code>touch-action: manipulation</code></td></tr>
           </tbody>
@@ -1068,6 +1064,7 @@ html[data-bigfont]{
         <div class="codebox" style="max-height:none">
           <pre>node scripts/check-tokens.mjs
 node scripts/check-android.mjs
+node scripts/check-css.mjs
 node scripts/contrast.mjs
 node scripts/audit.mjs 页面</pre>
         </div>
@@ -1077,7 +1074,7 @@ node scripts/audit.mjs 页面</pre>
   </section>
 
   <footer>
-    <b>柔和卡片 · 通用设计规范 v2.0</b>
+    <b>柔和卡片 · 通用设计规范 v3.0</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>

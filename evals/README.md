@@ -1,6 +1,6 @@
 # Evals —— 评审与新建用例
 
-`cases.json` 有 12 条中文用例，覆盖评审（review）、新建（build）、审计（audit）、改进（improve）四种模式，其中 2 条针对安卓 WebView 壳（返回键、字体缩放与深色）。每条带 `expect`（好答案应包含的要点）与 `avoid`（出现即扣分的做法）。
+`cases.json` 有 13 条中文用例，覆盖评审（review）、新建（build）、审计（audit）、改进（improve）四种模式，其中 2 条针对安卓 WebView 壳（返回键、字体缩放与深色），第 13 条为 v3.0 动效收敛与字面量拦截用例（3 条曲线带出处、5 档时长、过冲 ≤6.5%、组件必须走令牌）。每条带 `expect`（好答案应包含的要点）与 `avoid`（出现即扣分的做法）。
 
 ## 怎么用
 
@@ -11,6 +11,7 @@
 
    ```bash
    node scripts/audit.mjs <产出的 html/css>
+   node scripts/check-css.mjs
    node scripts/contrast.mjs tokens.css
    ```
 
@@ -18,13 +19,13 @@
 
 ## 什么算通过
 
-- 12 条里至少 10 条不带 `avoid` 命中，且全部评审用例给出对比度计算与引用。
+- 13 条里至少 11 条不带 `avoid` 命中，且全部评审用例给出对比度计算与引用。
 - 新建用例产出的代码 `audit.mjs` 无 P0，且没有写死颜色。
 
 ## 自动化的部分
 
 - 对比度：`node scripts/contrast.mjs` 检查 `tokens.css` 的 54 对配对（浅 / 深各 27），不是逐条答案的自动评分。
-- 令牌一致性：`node scripts/check-tokens.mjs`；安卓映射一致性：`node scripts/check-android.mjs`。
+- 令牌一致性：`node scripts/check-tokens.mjs`；安卓映射一致性：`node scripts/check-android.mjs`；字面量拦截：`node scripts/check-css.mjs`（`soft-card.css` 与 `examples/*.html`）。
 - 引用存在性：`node scripts/check-refs.mjs` 校验 `SKILL.md` / `references/` / `README.md` 中的路径与标题引用。
 - Google DESIGN.md 兼容：`npx @google/design.md lint DESIGN.md`。
 
