@@ -284,7 +284,7 @@ rounded:
 
 - 允许：`transform: scale()`、`translateX/Y`、`opacity`、`rotate`（仅折叠箭头）；单次播放的 `@keyframes`（图标选中弹一次）。
 - 禁止：`width` / `height` / `top` / `left` / `margin` / `padding` / `font-size` 过渡；无限循环的呼吸、漂浮、发光；错误抖动、闪烁、倒数脉冲；同一动作叠加两种以上效果。
-- 卡片入场只播一次（切页不重播）；错峰 ≤ 5 项、间隔 45ms；离屏或隐藏页 `animation-play-state: paused`。
+- 卡片入场只播一次（切页不重播）；错峰 ≤ 5 项、间隔 45ms（延迟间隔，写作 `transition-delay: calc(var(--i) * 45ms)`，不算时长档）；离屏或隐藏页 `animation-play-state: paused`。
 
 ```yaml
 motion:
@@ -619,4 +619,4 @@ components:
 6. **生成后自检**：无裸 hex；无裸 px 颜色 / 圆角 / 间距；一屏一个主按钮；阴影只出现在卡片与浮层；动效只涉及 `transform` / `opacity` 且时长在五档内、曲线在三条内；有 `:focus-visible` 与禁用态；亮 / 暗 / 大字 / 320px 各看一次；无 emoji 与「确定 / 提交」式文案；安卓页面实现 `window.dsBack()` 与安全区。
 7. **缺现成风格 / 动效 / 流程 / 设计 Skill**：先查 `references/upstream.md` 去 Stringers 上游取现成（`design-md/<brand>/DESIGN.md`、`stringers.io/styles|motion|flows|skills`）；只抽参数与结构，映射到本文件令牌与红线，上游资产不入库。
 8. **仓库改动与发版**：改本仓库时先在分支（`feat/*`）提交与推送，不直接改 `main`；一版做完、校验全过再合入 `main` 发版（Pages 从 `main` 构建），只快进不强推，发版打 tag（见 `AGENTS.md › 分支与发布`）。
-9. **版本**：`3.3.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
+9. **版本**：`3.4.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。

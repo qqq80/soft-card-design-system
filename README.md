@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟。
 
 - 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v3.3**（2026-12）
+- 当前版本：**v3.4**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -20,14 +20,14 @@
 | `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
 | `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。12 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
 | `tokens.css` | 全部设计令牌（**唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **74** 条 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、7 档层级），可直接复制进项目 |
-| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距、阴影与动效全部走 `var(--ui-*)`，不写死字面量（`check-css.mjs` 校验） |
+| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距与动效全部走 `var(--ui-*)`；阴影走 `--ui-shadow-*` 令牌，组件局部柔影用 `color-mix` 从令牌派生（`check-css.mjs` 校验，不检查 `box-shadow`） |
 | `android/DSTheme.kt` | 安卓令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应（`DSType` 8 档字阶、`DSMotion` 3 曲线 5 时长） |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
 | `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`prompts.md`（提示词）、`upstream.md`（上游取用：Stringers，不造轮子）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
 | `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
 | `scripts/check-tokens.mjs` | 令牌一致性：`tokens.css` ↔ `index.html` 内联与 `#tokenCode` ↔ `references/tokens.md` 颜色表；组件与示例页不得写死颜色 |
 | `scripts/check-android.mjs` | 安卓映射一致性：`tokens.css` ↔ `android/DSTheme.kt`（颜色含遮罩 ARGB、间距、圆角、字号、动效时长与曲线） |
-| `scripts/check-css.mjs` | 字面量检查：`soft-card.css` 与 `examples/*.html` 不得写死圆角 / 字号 / 间距 / 颜色、动效时长与曲线、`z-index`（须走 `var(--ui-*)`） |
+| `scripts/check-css.mjs` | 字面量检查：`soft-card.css` 与 `examples/*.html` 不得写死圆角 / 字号 / 间距 / 颜色、动效时长与曲线、裸写 `ease` / `linear`、`z-index`，也不得写非 45ms 的延迟（须走 `var(--ui-*)`） |
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
 | `evals/cases.json` | 14 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用用例（含期望与禁止项） |
@@ -80,8 +80,8 @@
 - 强调色只有一个（主色）；金色只用于荣誉/提示，暖色只用于警示与错误。
 - 卡片不描边、不重投影；用留白和 28 圆角分组，卡片间距 12px。
 - 圆角只有四档：12 / 16 / 28 / 999（按钮与分段滑块走 999，输入走 16，横幅与底部弹层顶角走 28）；间距走 4px 网格。
-- 动效只解释因果：只用 `transform` / `opacity` 与 3 条曲线（`--ui-ease-standard/emphasized/spring`）、5 档时长（`--ui-dur-press/fast/base/slow/enter`）；过冲只限 `spring` 且峰值 6.5%；全部可被 `prefers-reduced-motion` 关闭。
-- 组件与示例页不写死圆角、字号、间距、颜色、时长、曲线与 `z-index`，一律走 `var(--ui-*)`，由 `node scripts/check-css.mjs` 拦截。
+- 动效只解释因果：只用 `transform` / `opacity` 与 3 条曲线（`--ui-ease-standard/emphasized/spring`）、5 档时长（`--ui-dur-press/fast/base/slow/enter`）；过冲只限 `spring` 且峰值 6.5%（图标选中 0.82 → 1.065 → 1）；45ms 错峰步进只作延迟间隔，不算时长档；全部可被 `prefers-reduced-motion` 关闭。
+- 组件与示例页不写死圆角、字号、间距、颜色、时长、曲线与 `z-index`，一律走 `var(--ui-*)`；不裸写 `ease` / `linear` 缓动关键字；由 `node scripts/check-css.mjs` 拦截。
 - 底栏常驻，不因滚动收缩、隐藏或改变高度。
 - 克制、不制造焦虑：不用大红大叉，不用闪动倒数，错误用浅暖底 + 深暖字说明原因。
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
@@ -115,6 +115,16 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 5. 收尾：`git tag v3.4 && git push origin v3.4`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v3.4 改了什么
+
+- **组件动效对齐规范表**：`soft-card.css` 的 `.sc-btn-primary / .sc-btn-ghost / .sc-btn-warn / .sc-chip / .sc-row / .sc-chev` 松手回弹由 `--ui-dur-base`（0.30s）改回 `--ui-dur-slow`（0.40s `spring`）；`.sc-page` 换色由 0.35s `ease` 改为 `--ui-dur-fast` `standard`；`box-shadow` / 背景等非形变过渡补上 `standard` 曲线；底栏页签按压由 `scale(.94)` 改为 `.95` 并走 `--ui-dur-press`；
+- **过冲收进 6.5% 上限**：`scTabPop`（`soft-card.css` 与 `index.html`）峰值由 `scale(1.1)`（10%）改为 `scale(1.065)`（6.5%），`references/motion.md` 与 `references/components.md` 的「图标选中」同步为 0.82 → 1.065 → 1；
+- **45ms 错峰定性为延迟间隔**：明确它不是时长档，只允许写在 `transition-delay` / `animation-delay`（`calc(var(--i) * 45ms)`）；规范页错峰演示由 `.09s` / `.18s` 改为 `calc(var(--i) * 45ms)`；
+- **`check-css.mjs` 补漏**：新增拦截 transition / animation 里的裸写缓动关键字（`ease` / `ease-in` / `ease-out` / `ease-in-out` / `linear`），以及 `transition-delay` / `animation-delay` 里除 45ms 以外的写死延迟；自测 7 → 9 项；
+- **规范页与文档表述对齐**：`index.html` 的组件活样例全部换成三条曲线 / 五档时长令牌；列表主文案 14.5px → 15px（与 `.sc-r-txt` 一致）；字阶说明改为「8 档令牌 + 页面展示字号（64 / 28 / 17 属建议值，不进令牌）」；阴影说明改为「三档基础 + `lg` / `glass-shadow`，组件局部柔影用 `color-mix` 派生」；`README` / `tokens.md` / `checklists.md` / `motion.md` 同步；`soft-card.css` 文件头去掉过期的 v1.1；
+- **Windows 兼容**：`check-refs.mjs` 的 frontmatter 正则兼容 CRLF，新增 `.gitattributes` 固定 LF，Windows 克隆不再误报 `SKILL.md 缺少 frontmatter`；
+- **版本号与发布**：README / 规范页 v3.4，`DESIGN.md` `3.4.0`；发版后打 `v3.4` tag（此前仓库 0 个 tag / release）；清理已合入 `main` 的 `feat/v2-web-android` 分支。
 
 ## v3.3 改了什么
 

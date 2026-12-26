@@ -10,7 +10,7 @@
 | 2 | 文字与按钮用 `primary-strong`，图标与图形用 `primary` | 用 `primary` 中等明度在浅底上写正文 |
 | 3 | 列表主文案 600，副文案 12px `ink-3` 单行省略 | 列表行没有副文案省略，长文本把行撑破 |
 | 4 | 弹层、二级页从正确方向进场，能被返回键逐级关闭 | 用弹层承载需要整页阅读的内容，或返回直接跳首页 |
-| 5 | 复用四档圆角、阴影三档、三条曲线 | 每个组件自造圆角、阴影、缓动 |
+| 5 | 复用四档圆角、阴影令牌（`sm` / `md` / `card`，另 `lg` / `glass-shadow`）、三条曲线 | 每个组件自造圆角、阴影、缓动 |
 | 6 | 一屏只有一个主要操作（`.sc-btn-primary`） | 同屏并排两个主按钮互相抢戏 |
 | 7 | 失败用浅暖底 + 深暖字，说明原因和下一步 | 用刺眼正红、感叹号或大叉渲染普通失败态 |
 | 8 | 底栏常驻，不因滚动收缩、隐藏或改变高度 | 滚动后把底栏缩成迷你条 / 自动隐藏 |
@@ -54,7 +54,8 @@
 - [ ] `:focus-visible` 焦点环 2px `--ui-focus`，键盘可走通一屏
 - [ ] 弹层 / 二级页：`Esc`、遮罩、返回按钮可关，焦点自动移入并还原
 - [ ] 底栏 64 高、指示器滑动 0.40s、再点当前页签回顶
-- [ ] 按压缩放与回弹符合 `references/motion.md`；无整页「刷新感」
+- [ ] 按压缩放与回弹符合 `references/motion.md`（松手 0.40s spring、图标 0.82 → 1.065 → 1）；无整页「刷新感」
+- [ ] 组件里无裸写 `ease` / `linear` 关键字；45ms 只出现在 `transition-delay` / `animation-delay` 的错峰里
 
 ### 主题与无障碍
 
@@ -84,6 +85,7 @@
 node scripts/contrast.mjs tokens.css             # 改过令牌或主色
 node scripts/audit.mjs <css|html 文件...>        # 审计外部项目
 node scripts/check-tokens.mjs                    # 改过本仓库
+node scripts/check-css.mjs                       # 组件与示例页无字面量 / 无裸写 ease
 node scripts/check-refs.mjs                      # 改过本仓库文档
 node --test scripts/*.test.mjs                   # 脚本自身测试
 ```

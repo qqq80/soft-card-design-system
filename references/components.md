@@ -68,7 +68,7 @@
 
 - 3–5 个页签；每项高 46、图标 21px / 描边 1.9、文字 11px / 600（选中 700）、`ink-3` → 选中 `primary-strong`。
 - 指示器 `.sc-tab-ind`：绝对定位、高 46、圆角 999、`primary-soft` 底，在页签间 `0.40s` 滑动（`--ui-dur-slow` + `--ui-ease-standard`）；JS 用 `offsetLeft` / `offsetWidth` 设置 `left` 与 `width`。
-- 选中图标播放一次 `scTabPop`（`0.5s` spring，0.82 → 1.1 → 1）。
+- 选中图标播放一次 `scTabPop`（`0.5s` spring，0.82 → 1.065 → 1，过冲 6.5%）。
 - **常驻**：不随滚动收缩、隐藏或改高度。再点当前页签回到顶部（由项目实现）。
 
 ## 顶部页名胶囊

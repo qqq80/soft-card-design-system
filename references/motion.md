@@ -35,6 +35,7 @@
 
 - 只用这五档；不得出现 `.32s`、`.38s`、`.42s`、`.46s` 这类散值。
 - 时长与曲线分开取：同一时长档可以配不同曲线（如 `slow` 可配 `emphasized` 用于二级页、配 `spring` 用于松手回弹）。
+- **45ms 错峰步进不是时长档**：它只是延迟间隔，只允许写在 `transition-delay` / `animation-delay` 里（如 `transition-delay: calc(var(--i) * 45ms)`），不得出现 `90ms`、`.09s` 这类倍数值，也不进 `transition` / `animation` 的时长位；`check-css.mjs` 只放行 45ms 的延迟。
 
 ## 场景与时长
 
@@ -49,15 +50,15 @@
 | 底栏指示器 | `0.40s` | standard | 位置与宽度同时过渡，无过冲落位 |
 | 二级页滑入 | `0.40s` | emphasized | 整页右侧滑入；内容再上移 12px 淡入 |
 | 底部弹层 | `0.50s` | emphasized | 上滑；遮罩 0.20s 淡入 |
-| 卡片入场 | `0.50s` | standard | 上移 16px + 轻缩放 0.992，子项按 45ms 错峰 |
-| 图标选中 | `0.50s` | spring | 0.82 → 1.1 → 1，单次 |
+| 卡片入场 | `0.50s` | standard | 上移 16px + 轻缩放 0.992，子项按 45ms 错峰（延迟间隔，见下） |
+| 图标选中 | `0.50s` | spring | 0.82 → 1.065 → 1，单次 |
 | 开关圆点 | `0.40s` | spring | 位移 18px，过冲峰值约 1.2px |
 
 ## 实现约束
 
 1. **只动 `transform` 与 `opacity`**，不动 `width`、`height`、`top`、`left`（底栏指示器用 `left/width` 是位移特例，可改用 `transform: translateX` + 固定宽，性能更好）。
 2. **入场只播一次**：切页不重播卡片入场（只首次加载 / 首次显示时播）。切换标签用内容淡入代替整块重绘。
-3. **错峰 ≤ 5 项、间隔 45ms**：超过 5 项的列表不逐项动，整体淡入。
+3. **错峰 ≤ 5 项、间隔 45ms**：延迟用 `transition-delay: calc(var(--i) * 45ms)`；超过 5 项的列表不逐项动，整体淡入。
 4. **离屏暂停**：非当前页或隐藏容器内的动画 `animation-play-state: paused` 且不可交互；隐藏页（`display:none` / `visibility:hidden`）不触发动画。
 5. **不做无限循环动画**（加载指示除外）。装饰性呼吸、漂浮、发光循环会耗电并分散注意。
 6. **玻璃模糊克制**：`backdrop-filter` 只用于底栏、顶栏胶囊、弹层遮罩等悬浮层；卡片与内容不常驻 `blur`。
@@ -88,4 +89,4 @@
 - 用动效制造紧迫感（倒数动画、脉冲红点）。
 - 同一个动作叠加两种以上效果（例如同时旋转 + 位移 + 缩放）。
 - 页面切换时「整页像刷新一样」重播全部入场动画。
-- 在组件或页面里写死 `cubic-bezier(...)`、`.3s`、`400ms` 或 `z-index: 9999`（`scripts/check-css.mjs` 会拦截）。
+- 在组件或页面里写死 `cubic-bezier(...)`、`.3s`、`400ms`、裸写 `ease` / `ease-in` / `ease-out` / `ease-in-out` / `linear` 等缓动关键字，或 `z-index: 9999`（`scripts/check-css.mjs` 会拦截）。

@@ -41,6 +41,20 @@ test('动效字面量时长 / 曲线会被拦截', () => {
   assert.deepEqual(ok, []);
 });
 
+test('裸写缓动关键字 ease / linear 会被拦截', () => {
+  const hits = scan('.a{transition:background var(--ui-dur-base) ease}.b{transition:color var(--ui-dur-fast) linear}');
+  assert.equal(hits.length, 2);
+  assert.ok(hits.every((h) => h.startsWith('easing')));
+  assert.equal(scan('.a{transition:background var(--ui-dur-fast) var(--ui-ease-standard)}').length, 0);
+});
+
+test('延迟只放行 45ms 错峰步进', () => {
+  assert.equal(scan('.a{transition-delay:calc(var(--i) * 45ms)}').length, 0);
+  const hits = scan('.a{animation-delay:.09s}.b{transition-delay:120ms}');
+  assert.equal(hits.length, 2);
+  assert.ok(hits.every((h) => h.startsWith('delay')));
+});
+
 test('z-index 只允许层级令牌', () => {
   assert.equal(scan('.a{z-index:9999}').length, 1);
   assert.equal(scan('.a{z-index:var(--ui-z-overlay)}').length, 0);

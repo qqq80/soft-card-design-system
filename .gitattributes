@@ -1,0 +1,2 @@
+# 固定 LF 换行，避免 Windows 克隆后 frontmatter / 校验脚本误报
+* text=auto eol=lf

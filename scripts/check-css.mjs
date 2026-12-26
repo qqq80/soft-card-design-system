@@ -7,8 +7,9 @@
  *   1. border-radius / font-size / padding / margin / gap 出现非 var(--ui-*) 的数值；
  *      白名单：0、auto、inherit、50%（仅 border-radius）、calc() 且只含 var() 与运算符；
  *   2. 颜色写死：hex / rgb() / rgba() / hsl() / hsla()；
- *   3. transition / animation 里写死时长（.2s / 200ms）或 cubic-bezier(...)；
- *   4. z-index 写死数字（只允许 var(--ui-z-*)）。
+ *   3. transition / animation 里写死时长（.2s / 200ms）、cubic-bezier(...) 或裸写缓动关键字（ease / ease-in / ease-out / ease-in-out / linear）；
+ *   4. transition-delay / animation-delay 写死延迟：只放行 45ms 错峰步进（如 calc(var(--i) * 45ms)）与 0；
+ *   5. z-index 写死数字（只允许 var(--ui-z-*)）。
  *
  * 不检查：width / height / min-height / top / left 等外形尺寸（属组件风格，不归令牌管）。
  *
@@ -25,6 +26,7 @@ const WHITELIST = new Set(['0', 'auto', 'inherit', 'initial', 'unset', 'none']);
 const UNIT_LITERAL = /\d*\.?\d+(?:px|rem|em|%|pt|vh|vw|vmin|vmax|ch)\b/i;
 const COLOR_LITERAL = /#[0-9a-fA-F]{3,8}\b|\brgba?\s*\(|\bhsla?\s*\(/;
 const MOTION_LITERAL = /(?:^|[\s,(])\d*\.?\d+m?s\b|cubic-bezier\s*\(/i;
+const EASING_KEYWORD = /\b(?:ease(?:-in-out|-in|-out)?|linear)\b(?!-)/i;
 
 /** 去掉注释、把 var(--x) 折叠为占位，便于只检查字面量 */
 function stripNoise(text, isHtml) {
@@ -69,6 +71,12 @@ export function scan(text, { html = false, label = '' } = {}) {
     }
     if (prop === 'transition' || prop === 'animation' || prop === 'transition-duration' || prop === 'animation-duration') {
       if (MOTION_LITERAL.test(value)) add('motion', prop, value.slice(0, 70));
+      else if (EASING_KEYWORD.test(bare)) add('easing', prop, value.slice(0, 70));
+      continue;
+    }
+    if (prop === 'transition-delay' || prop === 'animation-delay') {
+      const times = bare.match(/\d*\.?\d+m?s\b/g) || [];
+      if (times.some((t) => t !== '45ms' && t !== '0s' && t !== '0ms')) add('delay', prop, value.slice(0, 60));
       continue;
     }
     if (prop === 'z-index') {

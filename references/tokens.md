@@ -93,6 +93,8 @@ node scripts/check-android.mjs
 | `--ui-dur-slow` | `.4s` | 松手回弹、底栏指示器、开关圆点、二级页滑入、折叠箭头 |
 | `--ui-dur-enter` | `.5s` | 卡片入场、页签图标选中弹一次、底部弹层上滑 |
 
+错峰步进 **45ms** 不是时长令牌：它只是延迟间隔，仅允许写在 `transition-delay` / `animation-delay` 里（`calc(var(--i) * 45ms)`），`check-css.mjs` 只放行 45ms 的延迟，`90ms` / `.09s` 这类倍数值会被拦截。
+
 | 令牌 | 值 | 用途 |
 |---|---|---|
 | `--ui-z-base` | `0` | 普通内容、指示器底层 |
@@ -105,7 +107,7 @@ node scripts/check-android.mjs
 
 - 只允许使用这七档层级，不写 `z-index: 9999`；同层元素不靠加大 z-index 抢位置。
 - 安卓端：`android/DSTheme.kt` 的 `DSMotion` 与本表的时长、曲线一一对应（秒 → 毫秒）；改完跑 `node scripts/check-android.mjs`。
-- 组件与示例页里出现写死的圆角 / 字号 / 间距 / 颜色 / 动效时长 / z-index 会被 `node scripts/check-css.mjs` 拦截。
+- 组件与示例页里出现写死的圆角 / 字号 / 间距 / 颜色 / 动效时长 / 裸写 `ease` / `linear` / `z-index` 会被 `node scripts/check-css.mjs` 拦截。
 
 ## 字阶
 
@@ -125,6 +127,7 @@ node scripts/check-android.mjs
 
 - 字体栈：`--ui-font-sans`（系统无衬线），`--ui-font-mono` 仅用于文档 / 代码 / 数字角标，未写入 `tokens.css`，需要时在项目里自增。
 - 最小字号 12px，例外只有底栏标签 11px。等宽数字加 `font-variant-numeric: tabular-nums`。
+- 8 个 `--ui-fs-*` 是令牌；核心大数字 64px、统计数字 28px、引言 17px 等「建议」类展示字号不在令牌内，由页面样式自定；组件的 font-size 必须走令牌（`check-css.mjs` 拦截字面量，不能用 64px / 14.5px 这类裸值）。
 - 大字模式 `html[data-bigfont]` 只放大 8 个 `--ui-fs-*`（约 +15%：38→40、28→32、23→26、17→19、15→17、13→15、12→13.5、11→12），不改字重、间距、圆角与图标。
 
 ## 间距 · 圆角 · 阴影
@@ -136,7 +139,7 @@ node scripts/check-android.mjs
 | 圆角四档 | `--ui-radius-sm:12px`、`--ui-radius-md:16px`、`--ui-radius-lg:28px`、`--ui-radius-full:999px` |
 | 阴影 | `--ui-shadow-sm` / `md` / `card` / `lg` / `--ui-glass-shadow` |
 
-间距约定：卡片间 12；卡片内边距 16 20（紧凑 16）；区块间 24；相邻可点元素 ≥ 8。圆角只用四档：卡片 / 弹层 / 横幅 28、内嵌组件与输入 16、图标底 12、按钮 / 标签 / 底栏 999（圆形用 50%）。阴影：静态卡片只用 `--ui-shadow-card`；小件 `sm`；悬浮按钮 `md` 或自算柔影。
+间距约定：卡片间 12；卡片内边距 16 20（紧凑 16）；区块间 24；相邻可点元素 ≥ 8。圆角只用四档：卡片 / 弹层 / 横幅 28、内嵌组件与输入 16、图标底 12、按钮 / 标签 / 底栏 999（圆形用 50%）。阴影：静态卡片只用 `--ui-shadow-card`；小件 `sm`；悬浮按钮 `md` 或自算柔影；大浮层 `lg`；悬浮胶囊 `--ui-glass-shadow`（玻璃内亮边）；组件的局部柔影（主按钮、弹层、页名胶囊、返回按钮）用 `color-mix` 从令牌派生，`check-css.mjs` 不检查 `box-shadow`。
 
 ## 对比度下限（推导）
 
