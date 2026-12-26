@@ -1,10 +1,11 @@
 # 柔和卡片 · 通用 UI 设计规范
 
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
-不绑定任何业务，适用于 Web、PWA、移动端 H5 与桌面端轻应用；换项目时只需替换一组主色，其余全部沿用。
+不绑定任何业务，适用于 Web、PWA、移动端 H5 与桌面端轻应用；换项目时只需替换一组主色，其余全部沿用。v1.1 起，本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**：有入口 `SKILL.md`、分册参考、组件样式表、示例页、校验脚本与评审用例。
 
 - 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v1.0**（2026-12）
+- 当前版本：**v1.1**（2026-12）
+- 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
 
@@ -12,25 +13,50 @@
 
 | 文件 | 作用 |
 |---|---|
-| `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。9 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误对照 + 落地，支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选检查清单 |
-| `tokens.css` | 全部设计令牌：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字模式，共 55 条 `--ui-*` 变量，可直接复制进项目 |
+| `SKILL.md` | **AI 代理入口**：模式（评审 / 改进 / 新建 / 审计 / 换肤）、参考索引、使用规则、红线、常用命令 |
+| `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
+| `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。11 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
+| `tokens.css` | 全部设计令牌（**唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 56 条 `--ui-*` 变量，可直接复制进项目 |
+| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；全部走 `var(--ui-*)`，不写死颜色 |
+| `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
+| `references/` | 评审与实现用的分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`review.md`、`build.md`、`audit.md`、`checklists.md` |
+| `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
+| `scripts/check-tokens.mjs` | 令牌一致性：`tokens.css` ↔ `index.html` 内联与 `#tokenCode` ↔ `references/tokens.md` 颜色表；组件与示例页不得写死颜色 |
+| `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
+| `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
+| `evals/cases.json` | 10 条中文评审 / 新建 / 审计 / 改进用例（含期望与禁止项） |
 | `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
-## 四步用到新项目
+`scripts/*.test.mjs` 是上述脚本的 `node --test` 自测。
 
-1. **复制令牌** — 把 `tokens.css` 放进全局样式入口（或把规范页「10 落地」里的一键复制内容粘过去）。`--ui-*` 前缀可保留，也可全局改名。
+## 三种用法
+
+### 1. 人读
+
+浏览器直接打开 `index.html`（或在线 Pages）。先看 01 原则与 06 组件；要落地看 10；要评审看 11。
+
+### 2. 用到项目里
+
+1. **复制两个文件** — `tokens.css`、`soft-card.css` 放进项目；`tokens.css` 在前，`soft-card.css` 在后。`--ui-*` 前缀可保留，也可全局改名。
 2. **换主色** — 只替换 5 个值，浅色与深色各一套：
 
    | 令牌 | 浅色默认 | 深色默认 | 用途 |
    |---|---|---|---|
    | `--ui-primary` | `#2E9E77` | `#4FC495` | 图形、图标、装饰 |
-   | `--ui-primary-strong` | `#1F8A64` | `#4FC495` | 正文级文字、主按钮底 |
+   | `--ui-primary-strong` | `#187654` | `#4FC495` | 正文级文字、主按钮底 |
    | `--ui-primary-2` | `#67C7A0` | `#7FD9B3` | 渐变、次级图形 |
    | `--ui-primary-soft` | `#E4F4EC` | `#1C3A2F` | 选中态浅底、标签底 |
    | `--ui-on-primary` | `#FFFFFF` | `#08130E` | 主色上的文字 |
 
-3. **拼三件套** — 页面 = 大标题页头（38px/800）+ 28 圆角卡片 + 底部悬浮胶囊（高 62、圆角 31）；其余组件按规范页第 06 节照抄结构与数值。
-4. **按清单验收** — 字号下限 12px、触控区 ≥ 44px、对比度（正文 ≥ 4.5:1，大字 ≥ 3:1）、支持减弱动态效果、深色与大字模式下不溢出。
+   改完跑 `node scripts/contrast.mjs tokens.css`（或 `--fg … --bg …` 单查）。
+3. **拼三件套** — 页面 = 大标题页头（`.sc-head`）+ 28 圆角卡片（`.sc-card`）+ 底部悬浮胶囊（`.sc-tabbar`，高 62、圆角 31）；其余组件按 `references/components.md` 用 `.sc-*` 类。整页骨架照抄 `examples/example.html`。
+4. **按清单验收** — `references/checklists.md`：字号下限 12px、触控区 ≥ 44px、对比度（正文 ≥ 4.5:1，图形 ≥ 3:1）、减弱动态、深色与大字在 320px 下不溢出。
+
+### 3. 给 AI 代理用
+
+- 把本仓库作为 Agent Skill 目录：入口 `SKILL.md`（`name: soft-card-design`），参考按需从 `references/` 加载。支持 Git submodule、直接复制目录，或把 `SKILL.md` 路径写进项目的代理规则文件（`AGENTS.md` 等）。
+- 代理会做的事：按 `references/review.md` 出带评分卡的评审；按 `references/build.md` 写页面；按 `references/audit.md` 查代码；改色后跑 `scripts/contrast.mjs`。
+- `evals/cases.json` 可当作回归清单，对比「不带规范 / 带规范」两次答案。
 
 ## 必须守住的约定
 
@@ -41,6 +67,24 @@
 - 动效只解释因果：页面按方向滑入、指示器跟手、按压回弹；全部可被 `prefers-reduced-motion` 关闭。
 - 底栏常驻，不因滚动收缩、隐藏或改变高度。
 - 克制、不制造焦虑：不用大红大叉，不用闪动倒数，错误用浅暖底 + 深暖字说明原因。
+- 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
+
+## 自检命令
+
+```bash
+node scripts/contrast.mjs                       # tokens.css 全部配对（54 对）
+node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
+node scripts/check-tokens.mjs                  # 令牌与文档一致
+node scripts/check-refs.mjs                    # 引用与路径
+node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
+node --test scripts/*.test.mjs                 # 脚本自测
+```
+
+## v1.1 改了什么
+
+- 新增 `SKILL.md`、`AGENTS.md`、`references/`（9 篇）、`soft-card.css`、`examples/example.html`、`evals/`、三个校验脚本与测试；
+- 修正对比度：`--ui-ink-3` 浅色 `#7C8880 → #67736C`、深色 `#7C8882 → #8B9690`；`--ui-primary-strong` 浅色 `#1F8A64 → #187654`；`--ui-focus` 同步为 `#187654`；`--ui-heat-4` 浅色改为主色深档 `#187654`，深色 `--ui-heat-3` 调为 `#35795B`；新增 `--ui-knob`（开关圆点）；
+- 规范页新增第 11 章「评审」，顶栏加锚点；落地节补脚本与清单；`index.html` 内联令牌补齐字阶与大字块，与 `tokens.css` 逐条一致。
 
 ## 参考实现
 

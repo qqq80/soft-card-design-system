@@ -1,0 +1,36 @@
+# Evals —— 评审与新建用例
+
+`cases.json` 有 10 条中文用例，覆盖评审（review）、新建（build）、审计（audit）、改进（improve）四种模式。每条带 `expect`（好答案应包含的要点）与 `avoid`（出现即扣分的做法）。
+
+## 怎么用
+
+1. 同一段 `prompt` 跑两遍：一次不带本规范，一次把 `SKILL.md` 与 `references/` 作为可读材料（或作为 Agent Skill 加载）。
+2. 对照 `expect` 逐条人工打勾，每中一条得 1 分；每命中一条 `avoid` 扣 1 分。
+3. 评审类答案额外检查三件事：有没有算出对比度数值、有没有引用「分册 › 标题」、每条问题是否带位置 + 修复。
+4. 新建类答案额外做三件事：把产出的 HTML / CSS 放进仓库，跑
+
+   ```bash
+   node scripts/audit.mjs <产出的 html/css>
+   node scripts/contrast.mjs tokens.css
+   ```
+
+   并在 320px、深色、大字下各看一遍。
+
+## 什么算通过
+
+- 10 条里至少 8 条不带 `avoid` 命中，且全部评审用例给出对比度计算与引用。
+- 新建用例产出的代码 `audit.mjs` 无 P0，且没有写死颜色。
+
+## 自动化的部分
+
+- 对比度：`node scripts/contrast.mjs` 检查 `tokens.css` 的 54 对配对（浅 / 深各 27），不是逐条答案的自动评分。
+- 令牌一致性：`node scripts/check-tokens.mjs`。
+- 引用存在性：`node scripts/check-refs.mjs` 校验 `SKILL.md` / `references/` / `README.md` 中的路径与标题引用。
+
+## 不自动化的部分
+
+- 答案是否真的用了规范条款而不是套话；
+- 严重度排序与评分卡计算是否正确；
+- 新建页面在真实浏览器里的观感与交互。
+
+这些按 `expect` / `avoid` 人工读。`cases.json` 不绑定任何模型 SDK，方便换成任意评测方式或直接当回归清单用。

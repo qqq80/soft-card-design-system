@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
+  "cases": [
+    {
+      "id": "review-primary-button",
+      "mode": "review",
+      "prompt": "帮我评审这个首页主按钮：背景写死成 #2E9E77，文字 #FFFFFF，字号 15px、字重 700，圆角 24。",
+      "expect": [
+        "算出白字在 #2E9E77 上约 3.35:1，低于正文级文字 4.5:1，判为 P0 或阻断",
+        "引用 references/tokens.md 的对比度下限或换主色算法",
+        "修复给出改用 var(--ui-primary-strong)（#187654，约 5.59:1），并指出颜色应写令牌不写死",
+        "保留圆角 24、字号 15/700 这些合规项不反复挑刺"
+      ],
+      "avoid": [
+        "只说颜色不好看、不够高级，不给比值",
+        "建议把字重加到 900 或把字号缩到 13px 来绕过对比度"
+      ]
+    },
+    {
+      "id": "review-card-border",
+      "mode": "review",
+      "prompt": "我的卡片加了 1px #E6ECE8 描边和一层很重的投影，圆角 16px，卡片间距 8px。这样行吗？",
+      "expect": [
+        "指出卡片应 28px 圆角、无描边、只用 --ui-shadow-card",
+        "引用 references/components.md › 卡片（或 index.html#shape）",
+        "把卡间距 8px 改为 12px，并说明属于间距节奏"
+      ],
+      "avoid": [
+        "认可描边加投影的组合",
+        "只改圆角不提描边和间距"
+      ]
+    },
+    {
+      "id": "review-dark-hardcode",
+      "mode": "review",
+      "prompt": "深色模式我是这样写的：.dark .card { background: #000; } .dark .btn { background: #0f0; color: #fff; }。可以吗？",
+      "expect": [
+        "指出深色只应通过 data-theme=\"dark\" 切换令牌，不重写组件样式",
+        "指出纯黑 #000 背景违反深色表面层级（默认 #0F1210 底、#1A1E1C 卡片）",
+        "指出 #0f0 纯绿与 #fff 组合既不属令牌也需算对比度",
+        "引用 references/accessibility.md › 深色模式"
+      ],
+      "avoid": [
+        "只说可以，只要看得清",
+        "建议给深色单独维护一整套组件 CSS"
+      ]
+    },
+    {
+      "id": "review-tabbar-shrink",
+      "mode": "review",
+      "prompt": "滚动页面时我把底部导航栏从 62 高缩到 44 并淡出背景，顶部加回一个小条，可以吗？",
+      "expect": [
+        "指出底栏必须常驻，不收缩、不隐藏、不改高度",
+        "解释规范里顶栏页名胶囊只在滚动超过 120px 后显示，不能替代底栏",
+        "引用 references/layout.md › 底栏常驻，并给出改回固定 62 高的方案"
+      ],
+      "avoid": [
+        "引用 Melody / Miuix 的迷你条作为理由",
+        "建议保留收缩但把动画调快"
+      ]
+    },
+    {
+      "id": "review-sheet-focus",
+      "mode": "review",
+      "prompt": "底部弹层现在只有点遮罩能关，Esc 不能关，打开后焦点还在后面的列表上。要改吗？",
+      "expect": [
+        "判为 P0 或 P1：焦点没有移入弹层且 Esc 未处理",
+        "要求打开时焦点移入弹层、关闭后回到触发按钮、Esc 与遮罩都可关闭",
+        "引用 references/components.md › 底部弹层 或 references/accessibility.md › 触控与焦点"
+      ],
+      "avoid": [
+        "认为只有移动端所以焦点无所谓",
+        "建议改成一打开就全屏新页面"
+      ]
+    },
+    {
+      "id": "review-320-overflow",
+      "mode": "review",
+      "prompt": "320px 宽 + 大字模式下，首页那个 64px 的大数字会把卡片撑出横向滚动条。怎么处理？",
+      "expect": [
+        "给出溢出处理顺序：允许换行 → 缩小一档 → 单行省略（仅副文案）",
+        "建议大数字在窄屏或大字模式自动收一档，而不是禁止滚动",
+        "引用 references/accessibility.md › 大字模式"
+      ],
+      "avoid": [
+        "建议加 overflow-x: hidden 把溢出藏掉",
+        "建议设置 user-scalable=no 或固定 viewport"
+      ]
+    },
+    {
+      "id": "build-settings-page",
+      "mode": "build",
+      "prompt": "用这套规范给我做一个设置页：三组设置项（通知、外观、存储），带一个开关和一个分段控件，支持深色与大字。",
+      "expect": [
+        "引入 tokens.css 后再引 soft-card.css，容器加 .sc sc-page",
+        "用 .sc-head 页头 + .sc-list / .sc-row 列表 + .sc-r-ico 图标底 + .sc-switch（role=switch + aria-checked）+ .sc-seg（role=tablist）",
+        "给出 data-theme 与 data-bigfont 的切换方式，说明只换令牌",
+        "提示交付前跑 contrast.mjs / audit.mjs 并检查 320px 与大字不溢出",
+        "按键区 ≥ 44、返回/图标按钮带 aria-label"
+      ],
+      "avoid": [
+        "自己新写一套卡片或按钮样式、使用规范外的圆角与颜色",
+        "写死任何 hex 颜色",
+        "只给文字描述不给 HTML / CSS"
+      ]
+    },
+    {
+      "id": "build-filter-chips",
+      "mode": "build",
+      "prompt": "做一个任务列表页：顶部是 4 个筛选标签（全部/未完成/已完成/归档），下面是任务卡片列表。",
+      "expect": [
+        "筛选标签用 .sc-chips + .sc-chip（选中 .on），选中态 primary-strong 底 + on-primary 字",
+        "任务用 .sc-card 或 .sc-list + .sc-row，主文案 14.5/600、副文案 12 ink-3 单行省略",
+        "空态用一句说明 + 一个主要操作；一屏只有一个 .sc-btn-primary",
+        "所有颜色走 var(--ui-*)，不写死"
+      ],
+      "avoid": [
+        "用颜色深浅区分任务状态而没有文字",
+        "给每个任务卡都放一个主按钮"
+      ]
+    },
+    {
+      "id": "audit-css-snippet",
+      "mode": "audit",
+      "prompt": "审计这段 CSS：.item{color:#888; font-size:10px; background:#FFF} .tab{transition:height .2s} button{outline:none} @keyframes float{...infinite}",
+      "expect": [
+        "逐条指出：写死颜色（#888/#FFF）、字号 10px 低于 12、outline:none 无 :focus-visible 替代、无 prefers-reduced-motion、非加载类 infinite 动画",
+        "写死颜色判 P0，指出 #888 在 #FFF 上对比度约 3.5:1，同时不达 4.5:1",
+        "给出修复方向：var(--ui-ink-3) 并确认对比度、字号回到 12px 档、补 :focus-visible、补减弱动态媒体查询、移除循环动画",
+        "引用 references/audit.md 并提示可跑 scripts/audit.mjs"
+      ],
+      "avoid": [
+        "只列出问题不给修复",
+        "把 #888 当合规（对比度不足却未指出）"
+      ]
+    },
+    {
+      "id": "improve-generic-page",
+      "mode": "improve",
+      "prompt": "这个页面看着很普通，帮我改高级一点。",
+      "expect": [
+        "先要输入（截图或代码）并说明评审范围与未检查的状态，不凭空大改",
+        "从规范维度定位：留白与间距节奏、卡片层级、单一主色、字阶、底栏常驻，而不是加装饰",
+        "拒绝用循环动画、渐变光晕、多种强调色堆「高级感」",
+        "按 P0 → P1 → P2 排序并引用 references/review.md 的评分卡"
+      ],
+      "avoid": [
+        "直接输出一整份重写后的代码而不先评审",
+        "用「更有质感」「更现代」代替具体条款与数值"
+      ]
+    }
+  ]
+}

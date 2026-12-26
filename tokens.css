@@ -6,19 +6,19 @@
   --ui-bg:#F4F6F5; --ui-bg-soft:#ECF1EE;
   --ui-surface:#FFFFFF; --ui-surface-muted:#F2F5F3;
   --ui-line:#E6ECE8; --ui-line-strong:#D2DBD6;
-  --ui-ink:#151916; --ui-ink-2:#4B574F; --ui-ink-3:#7C8880;
+  --ui-ink:#151916; --ui-ink-2:#4B574F; --ui-ink-3:#67736C;
 
   /* 可替换主色：只改这 5 项 */
   --ui-primary:#2E9E77; --ui-primary-2:#67C7A0;
-  --ui-primary-strong:#1F8A64; --ui-primary-soft:#E4F4EC; --ui-on-primary:#FFFFFF;
+  --ui-primary-strong:#187654; --ui-primary-soft:#E4F4EC; --ui-on-primary:#FFFFFF;
 
   --ui-gold:#C69B52; --ui-gold-ink:#82612B;
   --ui-warn:#C9715B; --ui-warn-ink:#A34B35;
-  --ui-info:#3E6F82; --ui-focus:#1F8A64;
+  --ui-info:#3E6F82; --ui-focus:#187654;
 
   /* 强度色阶 0–4 + 警示浅底 */
   --ui-heat-0:#EEF2EF; --ui-heat-1:#D5EEE1; --ui-heat-2:#A8E0C5;
-  --ui-heat-3:#66C299; --ui-heat-4:#2E9E77;
+  --ui-heat-3:#66C299; --ui-heat-4:#187654;
   --ui-alert-soft:#F4DFD9; --ui-alert-ink:#A34B35;
 
   /* 间距 · 4px 网格 */
@@ -27,6 +27,7 @@
 
   /* 布局 */
   --ui-content-max:520px; --ui-gutter:16px; --ui-tap-min:44px; --ui-row-min:48px;
+  --ui-knob:#FFFFFF; /* 开关圆点等中性小件 */
 
   /* 字体阶梯（可选，供大字模式覆盖） */
   --ui-fs-display:38px; --ui-fs-title:28px; --ui-fs-h2:17px;
@@ -49,7 +50,7 @@
   --ui-bg:#0F1210; --ui-bg-soft:#141816;
   --ui-surface:#1A1E1C; --ui-surface-muted:#232825;
   --ui-line:#2A302D; --ui-line-strong:#363E3A;
-  --ui-ink:#F0F2F1; --ui-ink-2:#A7B2AC; --ui-ink-3:#7C8882;
+  --ui-ink:#F0F2F1; --ui-ink-2:#A7B2AC; --ui-ink-3:#8B9690;
 
   --ui-primary:#4FC495; --ui-primary-2:#7FD9B3;
   --ui-primary-strong:#4FC495; --ui-primary-soft:#1C3A2F; --ui-on-primary:#08130E;
@@ -59,9 +60,10 @@
   --ui-info:#82BCCD; --ui-focus:#7FD9B3;
 
   --ui-heat-0:#222724; --ui-heat-1:#273D33; --ui-heat-2:#2F5C48;
-  --ui-heat-3:#3E8C6A; --ui-heat-4:#4FC495;
+  --ui-heat-3:#35795B; --ui-heat-4:#4FC495;
   --ui-alert-soft:#4C312C; --ui-alert-ink:#E89A86;
 
+  --ui-knob:#FFFFFF;
   --ui-shadow-sm:0 2px 8px rgba(0,0,0,.22);
   --ui-shadow-md:0 10px 30px rgba(0,0,0,.30);
   --ui-shadow-card:0 1px 2px rgba(0,0,0,.22),0 10px 30px rgba(0,0,0,.24);

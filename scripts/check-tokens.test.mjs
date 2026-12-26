@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { run, loadTokensCss, loadIndexTokens } from './check-tokens.mjs';
+import { readFileSync } from 'node:fs';
+
+test('仓库当前令牌检查全部通过', () => {
+  const checks = run();
+  assert.ok(checks.length >= 10);
+  assert.deepEqual(checks.filter((c) => !c.ok), []);
+});
+
+test('tokens.css 含 56 条令牌', () => {
+  const { light, dark, bigfont } = loadTokensCss();
+  assert.equal(Object.keys(light).length, 56);
+  assert.equal(Object.keys(dark).length, 33);
+  assert.equal(Object.keys(bigfont).length, 6);
+  assert.equal(light['--ui-knob'], '#FFFFFF');
+});
+
+test('#tokenCode 与 tokens.css 键集合相同', () => {
+  const a = loadTokensCss();
+  const b = loadIndexTokens(readFileSync(new URL('../index.html', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(a.light).sort(), Object.keys(b.code.light).sort());
+  assert.deepEqual(Object.keys(a.dark).sort(), Object.keys(b.code.dark).sort());
+  assert.deepEqual(Object.keys(a.bigfont).sort(), Object.keys(b.code.bigfont).sort());
+});

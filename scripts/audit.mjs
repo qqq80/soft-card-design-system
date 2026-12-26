@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+/**
+ * audit.mjs — 对外部项目的启发式代码审计（零依赖）。
+ *
+ * 用法：node scripts/audit.mjs <文件...> [--strict]
+ *   --strict  P1 也视为失败（默认只有 P0 导致退出码 1）
+ *
+ * 检查项（启发式，结论需人工复核）：
+ *   P0  写死颜色（hex / rgb / hsl）
+ *   P0  font-size < 12px（底栏标签 11px 例外，会单独标注）
+ *   P0  animation / transition 存在但未处理 prefers-reduced-motion
+ *   P1  无限循环动画（loading / spinner / skeleton 等关键词行除外）
+ *   P1  outline: none / 0 且没有 :focus-visible 替代
+ *   P1  玻璃模糊（backdrop-filter）出现在疑似普通内容类中
+ */
+import { readFileSync } from 'node:fs';
+
+const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const strict = process.argv.includes('--strict');
+
+const findings = [];
+
+for (const file of files) {
+  let text;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch {
+    findings.push({ level: 'P0', file, line: 0, rule: '读取文件', msg: '文件不存在或不可读' });
+    continue;
+  }
+  const lines = text.split('\n');
+  const hasMotion = /animation\s*:|transition\s*:/.test(text);
+  const hasReduced = /prefers-reduced-motion/.test(text);
+  const hasOutlineNone = /outline\s*:\s*(none|0)\b/.test(text);
+  const hasFocusVisible = /:focus-visible/.test(text);
+
+  if (hasMotion && !hasReduced) {
+    findings.push({
+      level: 'P0', file, line: 0, rule: '减弱动态',
+      msg: '存在 animation / transition，但全文没有 @media (prefers-reduced-motion: reduce)',
+      fix: '加入 references/motion.md › 减弱动态 的媒体查询',
+    });
+  }
+  if (hasOutlineNone && !hasFocusVisible) {
+    findings.push({
+      level: 'P1', file, line: 0, rule: '焦点可见',
+      msg: '使用了 outline: none / 0，但全文没有 :focus-visible 替代样式',
+      fix: '保留 :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }',
+    });
+  }
+
+  lines.forEach((raw, idx) => {
+    const line = idx + 1;
+    const t = raw.trim();
+    if (!t || t.startsWith('/*') || t.startsWith('*') || t.startsWith('//')) return;
+
+    // 写死颜色（令牌定义行除外）
+    if (!/^\s*--[\w-]+\s*:/.test(raw)) {
+      const hex = raw.match(/#[0-9a-fA-F]{3,8}\b/g);
+      if (hex && !/href="#|xlink:href="#|url\(#/.test(raw)) {
+        findings.push({
+          level: 'P0', file, line, rule: '写死颜色',
+          msg: `出现颜色字面量 ${[...new Set(hex)].join(', ')}`,
+          fix: '改用 var(--ui-*) 或 color-mix(); 颜色只在 tokens.css 里定义',
+        });
+      }
+      const fn = raw.match(/\b(?:rgba?|hsla?)\s*\(/);
+      if (fn) {
+        findings.push({
+          level: 'P0', file, line, rule: '写死颜色',
+          msg: `出现 ${fn[0]}…) 颜色函数`,
+          fix: '改用 var(--ui-*) 或 color-mix(in srgb, var(--ui-ink) 12%, transparent)',
+        });
+      }
+    }
+
+    // 小字号
+    const fs = raw.match(/font-size\s*:\s*([\d.]+)px/);
+    if (fs && Number(fs[1]) < 12) {
+      const is11 = Number(fs[1]) === 11;
+      findings.push({
+        level: is11 ? 'P1' : 'P0', file, line, rule: '最小字号',
+        msg: `font-size: ${fs[1]}px 小于 12px${is11 ? '（仅底栏标签允许 11px，请确认上下文）' : ''}`,
+        fix: '正文级文字 ≥ 12px；仅底栏标签可用 11px',
+      });
+    }
+
+    // 无限循环
+    if (/\binfinite\b/.test(raw) && !/load|spin|progress|skeleton|busy|shimmer|blink/i.test(raw)) {
+      findings.push({
+        level: 'P1', file, line, rule: '循环动画',
+        msg: '出现无限循环动画（非加载类）',
+        fix: '装饰性循环动画移除；加载指示保留并受 prefers-reduced-motion 控制',
+      });
+    }
+
+    // 玻璃模糊用于普通内容
+    if (/backdrop-filter\s*:/.test(raw) && /(^|\.|-)card\b|content|list\b|\.row\b/.test(raw)) {
+      findings.push({
+        level: 'P1', file, line, rule: '玻璃模糊',
+        msg: '疑似在卡片 / 内容上使用 backdrop-filter',
+        fix: '玻璃只用于悬浮层（底栏、顶栏胶囊、弹层遮罩）；卡片用纯 surface',
+      });
+    }
+  });
+}
+
+if (!files.length) {
+  console.error('用法：node scripts/audit.mjs <文件...> [--strict]');
+  process.exit(2);
+}
+
+const bad = findings.filter((f) => (strict ? f.level === 'P0' || f.level === 'P1' : f.level === 'P0'));
+for (const f of findings) {
+  console.log(`${f.level}  ${f.file}${f.line ? ':' + f.line : ''}  [${f.rule}] ${f.msg}`);
+  if (f.fix) console.log(`     修复：${f.fix}`);
+}
+console.log(`\n${files.length} 个文件，${findings.length} 条提示（${findings.filter((f) => f.level === 'P0').length} 条 P0）· 启发式结果，请人工复核`);
+process.exit(bad.length ? 1 : 0);
