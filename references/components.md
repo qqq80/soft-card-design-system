@@ -45,7 +45,7 @@
 
 - **列表** `.sc-list`：`surface` 底、圆角 28、`shadow-card`、溢出裁切；列表项 `.sc-row` 最小高 62、内边距 12 16、`1px line` 分隔（末项无）。
 - **行内结构**：
-  - `.sc-r-ico` 34×34、圆角 12、`primary-soft` 底，图标 18px、`stroke: primary`；
+  - `.sc-r-ico` 34×34、圆角 12、`primary-soft` 底，图标 18px、`stroke: primary`；**可选**——只给需要快速扫读区分的行，纯文字行直接 `.sc-r-txt` + `.sc-chev`（见 `references/checklists.md › 反 AI 味底线`）；
   - `.sc-r-txt` 主文案 15px / 600，副文案 `small` 12px / `ink-3` 单行省略；
   - `.sc-chev` 16px、`ink-3`、不透明度 0.7，按压时右移 3px。
 - **二级页头** `.sc-subhead`：返回按钮 `.sc-back` 40×40 圆形（`surface` 底 + `shadow-sm` + 1px `line` 70% 混色环）、标题 23px / 800、副标 12px `ink-3`。返回按钮必须带可访问名（`aria-label="返回"`）。

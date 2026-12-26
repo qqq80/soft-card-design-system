@@ -42,7 +42,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `references/review.md` | 评审协议：输入、步骤、严重度、24 分评分卡、输出模板 |
 | `references/build.md` | 新建页面的 7 步与最小骨架、交付说明 |
 | `references/audit.md` | 代码审计项：规则、怎么找、怎么修 |
-| `references/checklists.md` | 做与不做 10 条、上线前清单、六种组合验收 |
+| `references/checklists.md` | 做与不做 10 条、反 AI 味底线、上线前清单、六种组合验收 |
 | `scripts/contrast.mjs` | 校验浅 / 深 54 对对比度；也可单查一对：`--fg #187654 --bg #FFFFFF` |
 | `scripts/check-tokens.mjs` | 校验 `tokens.css`、`index.html` 内联 / `#tokenCode`、`references/tokens.md` 颜色表一致，且组件无写死颜色 |
 | `scripts/check-android.mjs` | 校验 `android/DSTheme.kt` 与 `tokens.css` 的颜色、间距、圆角、字号、动效逐条一致 |

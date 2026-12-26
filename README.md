@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类。
 
 - 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v3.0**（2026-12）
+- 当前版本：**v3.1**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -101,6 +101,14 @@ node --test scripts/*.test.mjs                 # 脚本自测
 npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验（0 error）
 ```
 
+## v3.1 改了什么
+
+- **致谢归类更正**：此前把 `Stringers`（什么值得做）写成「文档组织参考」并不准确——它没有影响文档组织；真实关系是**移动端工艺底线与 60fps 动效的理念启发**，且最初的需求就把它的「去 AI 廉价感」列为参照。现已在「致谢」与「开源对标」中改正，并补上仓库链接（`komako-workshop/stringers`，MIT）；
+- **反 AI 味底线纳入规范**：读其仓库 `skills/stringers/` 下的 `craft-floor.md` 并按「网页 + 安卓」改写，新增 `references/checklists.md › 反 AI 味底线`：真实内容（不编评分 / 用户数 / 销量，不造紧迫倒计时，不隐藏价格）、不用渐变文字 / 装饰性进度环 / 迷你趋势图 / 大数字盒凑版面、不为每一行贴彩色方块图标、不在标题上叠 kicker、不用皇冠 / 钻石 / 闪光贴纸暗示 Pro、不卡中卡；
+- **动效纪律补全**：读其 `motion.md`，在 `references/motion.md › 实现约束` 增「合成层与 60fps」「触觉只在原生」两条，并在 `DESIGN.md` 的 Style References 增 Stringers 一行；
+- **DESIGN.md**：Don'ts 追加 4 条（#26–#29），版本 `3.1.0`，Google lint 仍 0 error；
+- **评审与规范页**：`references/review.md` 增 `反 AI 味检查` 小节并在评审步骤加载该清单；`references/components.md › 列表与二级页头` 注明 `.sc-r-ico` 可选；`index.html` 修正 v3.0 遗漏的「四类曲线」→「三条曲线」，版本号 v3.1。
+
 ## v3.0 改了什么
 
 - **动效收敛**：曲线 5 → **3** 条（`standard` Fluent 2 / `emphasized` M3 / `spring` Open Props，逐条注明出处）、时长 8 → **5** 档（100 / 200 / 300 / 400 / 500ms，对齐 Fluent 2 与 M3 档位）；过冲只保留在 `spring`，峰值由 9.8% 降到 **6.5%**；
@@ -108,7 +116,7 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 - **组件全面令牌化**：`soft-card.css` 的圆角、字号、间距、行高全部改为 `var(--ui-*)`（0 处绕过）；修复 `:focus-visible` 把任意组件焦点圆角压成 6px 的 bug；底栏 62 → **64px**、指示器 0.40s `standard`、胶囊圆角；主按钮胶囊、输入 `radius-md`、横幅 `radius-lg`、弹层顶角 28 与把手全圆、分段 / 开关补 48px 点击热区；
 - **新增 `scripts/check-css.mjs`**：扫描 `soft-card.css` 与 `examples/*.html`，拦截绕过令牌的圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index` 字面量（含 7 项自测）；示例页同步令牌化；
 - **测试与用例**：`scripts/check-tokens.test.mjs`、`check-android.test.mjs` 更新，`node --test scripts/*.test.mjs` 共 24 项；`evals/cases.json` 加第 13 条动效收敛用例；
-- **文档同步**：规范页 `index.html`（v3.0，曲线 / 时长表、字阶、组件活样例）、`references/` 全部分册、`DESIGN.md`（Google lint 0 error，74 令牌）、README（含「开源对标（v3.0）」与「致谢」）/ SKILL / AGENTS / evals。
+- **文档同步**：规范页 `index.html`（v3.0，曲线 / 时长表、字阶、组件活样例）、`references/` 全部分册、`DESIGN.md`（Google lint 0 error，74 令牌）、README（含「开源对标」与「致谢」）/ SKILL / AGENTS / evals。
 
 ## v2.0 改了什么
 
@@ -130,9 +138,9 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 - [清心记](https://github.com/qqq80/qingxinji) — 单文件离线 WebView 应用，本规范的完整落地实例（清心记版令牌为 `--qx-*`，结构同构但保留了自己的业务语义）。
 - [Melody](https://github.com/Haif-07/Melody) — Miuix 卡片、悬浮胶囊与按压动效的灵感来源。
 
-## 开源对标（v3.0）
+## 开源对标（v3.0）与工艺参考（v3.1）
 
-以下数值与许可均按各项目源码核对；仅取用与令牌 / 尺寸直接相关的部分：
+以下数值、许可与检查项均按各项目源码核对；仅取用与令牌 / 尺寸 / 工艺检查直接相关的部分：
 
 | 项目 | 许可 | 本系统落点 |
 |---|---|---|
@@ -143,15 +151,17 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 | Open Props | MIT | `--ease-elastic-out-1`（`.5,.75,.75,1.25`，过冲 6.5%）作为 `spring` |
 | shadcn/ui | MIT | 按钮 / 输入高度与水平内边距的尺寸基准 |
 | Radix Themes | MIT | 间距 4 / 8 / 12 / 16 / 24 与圆角 3–16 的量级参考 |
+| Stringers（什么值得做） | MIT | 移动端工艺底线（Craft Floor）与 60fps 动效纪律：理念与检查项，非数值（v3.1） |
 
 ## 致谢
 
-这套规范是站在开源社区的肩膀上做出来的。数值、思路与公开格式均来自下列项目，只取用与设计令牌 / 尺寸 / 工具链直接相关的部分，不复制实现代码：
+这套规范是站在开源社区的肩膀上做出来的。数值、思路、检查项与公开格式均来自下列项目，只取用与设计令牌 / 尺寸 / 工艺检查 / 工具链直接相关的部分，不复制实现代码：
 
 - **视觉与交互启发**：[清心记](https://github.com/qqq80/qingxinji)（本规范的完整落地实例）、[Melody](https://github.com/Haif-07/Melody)（Miuix 卡片、悬浮胶囊与按压动效）。
 - **动效与组件尺寸对标**：[Material 3 / AndroidX](https://github.com/androidx/androidx)（Apache-2.0）、[Fluent 2](https://github.com/microsoft/fluentui)（MIT）、[Carbon](https://github.com/carbon-design-system/carbon)（Apache-2.0）、[Shopify Polaris](https://github.com/Shopify/polaris)（MIT）、[Open Props](https://github.com/argyleink/open-props)（MIT）、[shadcn/ui](https://github.com/shadcn-ui/ui)（MIT）、[Radix Themes](https://github.com/radix-ui/themes)（MIT）。
 - **规范格式与色板**：[Google DESIGN.md](https://github.com/google-labs-code/design.md)（`@google/design.md` 的格式、lint 与 export 工具链）、[Radix Colors](https://github.com/radix-ui/colors)（12 阶色板，MIT）。
-- **文档组织参考**：`awesome-design-md`（getdesign.md）与 `stringers`（什么值得做）的公开整理思路。
+- **移动端工艺底线与 60fps 动效**：[Stringers · 什么值得做](https://github.com/komako-workshop/stringers)（MIT）—— 参考其 `craft-floor.md` 的反 AI 味底线与 `motion.md` 的 60fps / 减弱动态纪律，按网页 + 安卓改写后纳入检查清单；不使用其 SwiftUI / Expo 动效源码，也不采用付费墙 / 过审 / ASO 内容（超出本规范范围）。
+- **文档组织启发**：`awesome-design-md`（getdesign.md）的 DESIGN.md 集合思路。
 
 ## 许可
 

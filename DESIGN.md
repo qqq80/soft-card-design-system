@@ -529,6 +529,10 @@ components:
 23. Don't 在单文件离线页面里引入外部字体、脚本、图标 CDN 或网络请求。
 24. Don't 只做浅色模式就宣称完成；亮 / 暗、大字、320px 都要各看一次。
 25. Don't 在组件样式里写死圆角 / 字号 / 间距 / 时长 / 曲线 / z-index；统一走令牌，`node scripts/check-css.mjs` 会拦截。
+26. Don't 编造评分 / 用户数 / 销量 / 评价 / 徽章、造紧迫倒计时或隐藏会员 / 付费的关键费用；空数据就给空态说明，不为凑版面删真实功能。
+27. Don't 用渐变文字、装饰性进度环、迷你趋势图或「大数字指标」盒代替真实内容；不用皇冠 / 钻石 / 闪光贴纸暗示 Pro。
+28. Don't 为每一行列表都贴彩色圆角方块图标（`.sc-r-ico` 只给需要扫读区分的行）；不在每个标题上方叠 kicker / eyebrow 小标签。
+29. Don't 用 emoji 当界面图标；统一一套线性图标，装饰图标 `aria-hidden="true"`。
 
 ## Platform Interaction Matrix
 
@@ -590,6 +594,7 @@ components:
 | **清心记** | 本规范的完整落地实例：暖灰底 + 翡翠绿、单一主色、无广告克制语气 | 业务语义与专用组件 |
 | **Fluent 2 / Material 3 / Open Props** | 动效三条曲线与五档时长的开源出处（过冲峰值 6.5%，时长梯度 100–500ms） | 16 档时长、9 条曲线、逐点弹簧 |
 | **shadcn/ui / Radix Themes** | 4 / 8 / 12 间距与输入框尺寸基线；中性灰 + 单一强调色 | 默认 36px 控件高度与 shadcn 中性灰板 |
+| **Stringers · 什么值得做** | 移动端反 AI 味工艺底线（Craft Floor：真实数据、不造紧迫、不隐藏价格、不拿装饰凑版面）与 60fps 动效纪律（合成层、减弱动态、原生轻触觉） | SwiftUI / Expo 动效源码与付费墙 / 过审 / ASO 工具链 |
 
 **本系统落点**：限制变量数量而不是增加样式——有彩色 2 个（墨 + 主色，状态色除外）、圆角 4 档、时长 5 档、曲线 3 条、字重 4 档、阴影 5 档。变量越少，AI 生成时的漂移面越小。
 
@@ -612,4 +617,4 @@ components:
    `lint` 的对比度问题只输出 warning、退出码仍为 0；需要 CI 拦截时解析 JSON 输出。`orphaned-tokens` warning 属正常（深色覆盖令牌与 border / overlay 等规范未提供组件属性的令牌），不要为消警删除令牌。
 5. **修改流程**：改 `tokens.css` → 同步 `index.html` 内联与 `#tokenCode`、`references/tokens.md` 颜色表、`android/DSTheme.kt` → 跑 `check-tokens`、`check-android`、`check-css`、`contrast`、`check-refs`、`node --test scripts/*.test.mjs`。禁止只改 CSS 不改令牌表。
 6. **生成后自检**：无裸 hex；无裸 px 颜色 / 圆角 / 间距；一屏一个主按钮；阴影只出现在卡片与浮层；动效只涉及 `transform` / `opacity` 且时长在五档内、曲线在三条内；有 `:focus-visible` 与禁用态；亮 / 暗 / 大字 / 320px 各看一次；无 emoji 与「确定 / 提交」式文案；安卓页面实现 `window.dsBack()` 与安全区。
-7. **版本**：`3.0.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
+7. **版本**：`3.1.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
