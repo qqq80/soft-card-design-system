@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子。
 
 - 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v3.1**（2026-12）
+- 当前版本：**v3.2**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -23,14 +23,14 @@
 | `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距、阴影与动效全部走 `var(--ui-*)`，不写死字面量（`check-css.mjs` 校验） |
 | `android/DSTheme.kt` | 安卓令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应（`DSType` 8 档字阶、`DSMotion` 3 曲线 5 时长） |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
-| `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`prompts.md`（提示词）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
+| `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`prompts.md`（提示词）、`upstream.md`（上游取用：Stringers，不造轮子）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
 | `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
 | `scripts/check-tokens.mjs` | 令牌一致性：`tokens.css` ↔ `index.html` 内联与 `#tokenCode` ↔ `references/tokens.md` 颜色表；组件与示例页不得写死颜色 |
 | `scripts/check-android.mjs` | 安卓映射一致性：`tokens.css` ↔ `android/DSTheme.kt`（颜色含遮罩 ARGB、间距、圆角、字号、动效时长与曲线） |
 | `scripts/check-css.mjs` | 字面量检查：`soft-card.css` 与 `examples/*.html` 不得写死圆角 / 字号 / 间距 / 颜色、动效时长与曲线、`z-index`（须走 `var(--ui-*)`） |
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
-| `evals/cases.json` | 13 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛用例（含期望与禁止项） |
+| `evals/cases.json` | 14 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用用例（含期望与禁止项） |
 | `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
 `scripts/*.test.mjs` 是上述脚本的 `node --test` 自测。
@@ -59,6 +59,7 @@
    改完跑 `node scripts/contrast.mjs tokens.css`（或 `--fg … --bg …` 单查）。
 3. **拼三件套** — 页面 = 大标题页头（`.sc-head`）+ 28 圆角卡片（`.sc-card`）+ 底部悬浮胶囊（`.sc-tabbar`，高 64、胶囊圆角）；其余组件按 `references/components.md` 用 `.sc-*` 类。整页骨架照抄 `examples/example.html`。
 4. **按清单验收** — `references/checklists.md`：字号下限 12px、触控区 ≥ 44px、对比度（正文 ≥ 4.5:1，图形 ≥ 3:1）、减弱动态、深色与大字在 320px 下不溢出。
+5. **缺现成模式先取上游** — 新风格、新动效、新流程或专项设计 Skill 不在本仓库时，按 `references/upstream.md` 去 Stringers 取现成的，只抽参数与结构并换成 `--ui-*` 令牌；上游资产不入库，也不自造曲线 / 时长 / 圆角。
 
 **安卓**
 
@@ -86,6 +87,7 @@
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
 - 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android` / `check-css`。
 - 安卓页面必须逐级返回（`window.dsBack()`），系统字体放大只切 `data-bigfont`，深色不强制反色。
+- 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去 Stringers 上游取（MIT），只取参数、结构与检查项；上游文件不入库。
 
 ## 自检命令
 
@@ -100,6 +102,14 @@ node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式�
 node --test scripts/*.test.mjs                 # 脚本自测
 npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验（0 error）
 ```
+
+## v3.2 改了什么
+
+- **新增 `references/upstream.md`「上游取用（不造轮子）」**：把 Stringers（`komako-workshop/stringers`，MIT）当作现成参考上游——需要新视觉风格、动效手感、交互流程或专项设计 Skill 时先去取，再映射到本系统。文档给出 9 类需求的取用映射表（风格卡 / 100 个 60fps 动效 / 160 组流程 / 780+ 设计 Skill / Craft Floor / 预检 / 市场）、四步流程与边界，并明确「上游资产不入库，只留入口与规则」以保持轻量；
+- **文档入口接入**：`SKILL.md` 增 Upstream 模式与使用规则，`AGENTS.md` 增代理约定，`README.md` 增落地步骤与约定，`DESIGN.md` 更新 Style References 与 Usage Notes（版本 `3.2.0`）；
+- **分册接入**：`references/build.md`（缺组件先查上游再拼）、`components.md`（组件先查上游）、`motion.md`（先抽上游弹簧参数再映射三曲线五时长）、`prompts.md`（生成前先查上游）、`review.md` / `checklists.md`（评审与上线前查上游取用与边界）；
+- **用例**：`evals/cases.json` 追加第 14 条「上游取用 / 不造轮子」，`version: 4`；`evals/README.md` 同步；
+- **规范页**：`index.html` 落地章节提示上游取用与边界，版本号 v3.2。
 
 ## v3.1 改了什么
 
@@ -151,7 +161,7 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 | Open Props | MIT | `--ease-elastic-out-1`（`.5,.75,.75,1.25`，过冲 6.5%）作为 `spring` |
 | shadcn/ui | MIT | 按钮 / 输入高度与水平内边距的尺寸基准 |
 | Radix Themes | MIT | 间距 4 / 8 / 12 / 16 / 24 与圆角 3–16 的量级参考 |
-| Stringers（什么值得做） | MIT | 移动端工艺底线（Craft Floor）与 60fps 动效纪律：理念与检查项，非数值（v3.1） |
+| Stringers（什么值得做） | MIT | 上游现成库：300+ 风格卡（`design-md/`）、100 个 60fps 动效、160 组流程卡、780+ 设计 Skill；另有 Craft Floor 与 60fps 纪律（v3.1）。需要时按 `references/upstream.md` 取，不 vendor（v3.2） |
 
 ## 致谢
 
@@ -160,7 +170,7 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 - **视觉与交互启发**：[清心记](https://github.com/qqq80/qingxinji)（本规范的完整落地实例）、[Melody](https://github.com/Haif-07/Melody)（Miuix 卡片、悬浮胶囊与按压动效）。
 - **动效与组件尺寸对标**：[Material 3 / AndroidX](https://github.com/androidx/androidx)（Apache-2.0）、[Fluent 2](https://github.com/microsoft/fluentui)（MIT）、[Carbon](https://github.com/carbon-design-system/carbon)（Apache-2.0）、[Shopify Polaris](https://github.com/Shopify/polaris)（MIT）、[Open Props](https://github.com/argyleink/open-props)（MIT）、[shadcn/ui](https://github.com/shadcn-ui/ui)（MIT）、[Radix Themes](https://github.com/radix-ui/themes)（MIT）。
 - **规范格式与色板**：[Google DESIGN.md](https://github.com/google-labs-code/design.md)（`@google/design.md` 的格式、lint 与 export 工具链）、[Radix Colors](https://github.com/radix-ui/colors)（12 阶色板，MIT）。
-- **移动端工艺底线与 60fps 动效**：[Stringers · 什么值得做](https://github.com/komako-workshop/stringers)（MIT）—— 参考其 `craft-floor.md` 的反 AI 味底线与 `motion.md` 的 60fps / 减弱动态纪律，按网页 + 安卓改写后纳入检查清单；不使用其 SwiftUI / Expo 动效源码，也不采用付费墙 / 过审 / ASO 内容（超出本规范范围）。
+- **上游现成库与工艺底线**：[Stringers · 什么值得做](https://github.com/komako-workshop/stringers)（MIT）—— 需要新视觉风格、动效手感、交互流程或专项设计 Skill 时先去它那里取现成的（300+ 风格卡、100 个 60fps 动效、160 组流程、780+ 开源设计 Skill），只抽参数与结构再映射进本系统（见 `references/upstream.md`）；其 `craft-floor.md` 的反 AI 味底线与 `motion.md` 的 60fps / 减弱动态纪律已按网页 + 安卓改写进检查清单。上游资产不入库；不引入 SwiftUI / Expo 依赖，不采用付费墙 / 过审 / ASO 结论（超出本规范范围）。
 - **文档组织启发**：`awesome-design-md`（getdesign.md）的 DESIGN.md 集合思路。
 
 ## 许可

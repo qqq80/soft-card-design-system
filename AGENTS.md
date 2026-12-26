@@ -8,6 +8,7 @@
 - 评审 / 新建 / 审计 UI 之前先读 `SKILL.md`；一次最多加载 5 个参考文件（`references/tokens.md` 与 `references/accessibility.md` 必读）。
 - 所有数值以 `tokens.css` 为准；对比度必须计算；不要发明令牌、圆角或曲线。
 - 安卓任务先读 `references/platforms.md` 与 `references/android.md`；改令牌后同步 `android/DSTheme.kt` 并跑 `node scripts/check-android.mjs`。
+- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 去 Stringers 取现成，只抽参数与结构并映射到 `--ui-*`；上游资产不入库。
 
 ## 目录
 
@@ -20,9 +21,9 @@
 | `soft-card.css` | 组件样式（`.sc` 作用域），曲线与时长走令牌 |
 | `android/DSTheme.kt` | 安卓令牌映射（Compose）：颜色 / 间距 / 圆角 / 字号 / 动效 |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的样板页 |
-| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单 |
+| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`） |
 | `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-refs.mjs`、`audit.mjs` 与测试 |
-| `evals/` | 13 条中文评审 / 新建 / 安卓 / 动效收敛用例 |
+| `evals/` | 14 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用用例 |
 
 ## 改动约定
 
@@ -41,7 +42,7 @@
    node --test scripts/*.test.mjs
    ```
 
-4. 涉及视觉改动时同步 `examples/example.html` 与 `soft-card.css`，并跑 `node scripts/check-css.mjs`（不得写死圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index`）；改了 `DESIGN.md` 再跑 `npx @google/design.md lint DESIGN.md`；新增用例写进 `evals/cases.json`。
+4. 涉及视觉改动时同步 `examples/example.html` 与 `soft-card.css`，并跑 `node scripts/check-css.mjs`（不得写死圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index`）；改了 `DESIGN.md` 再跑 `npx @google/design.md lint DESIGN.md`；新增用例写进 `evals/cases.json`。新增组件 / 动效前先查 `references/upstream.md` 与现有组件，不造轮子；从上游取用只把提炼后的规则写进本仓库，不复制上游文件。
 
 ## 许可
 

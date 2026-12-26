@@ -1,6 +1,6 @@
 ---
 name: soft-card-design
-description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、检查 CSS、design review、audit CSS、soft card、安卓、WebView、安卓壳、返回键、Compose、dsBack。
+description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、检查 CSS、design review、audit CSS、soft card、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、不造轮子。
 ---
 
 # Soft Card Design
@@ -20,6 +20,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | 查代码 / CSS / 安卓页面哪里不合规、审计 | Audit | `references/audit.md`，运行 `node scripts/audit.mjs <文件...>` |
 | 换主色、加深色、接大字模式 | Restyle | `references/tokens.md › 换主色的算法`、`references/accessibility.md` |
 | 要给 AI 写页面提示词 | Prompt | `references/prompts.md` |
+| 缺现成风格 / 动效 / 流程 / 设计 Skill，想找参考 | Upstream | `references/upstream.md`（Stringers 上游取用；只取参数与结构，不复制资产） |
 
 ## 参考文件
 
@@ -39,6 +40,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `references/platforms.md` | 网页与安卓 8 个场景的交互差异矩阵、两端专有项与禁止项 |
 | `references/android.md` | 安卓落地：WebView 壳配置清单、返回键约定、最小壳代码、Compose 对照、验收清单 |
 | `references/prompts.md` | 网页端与安卓端提示词模板、常见失败与修正 |
+| `references/upstream.md` | 上游取用（不造轮子）：Stringers 的现成风格 / 动效 / 流程 / 设计 Skill 入口、映射表、四步流程与边界 |
 | `references/review.md` | 评审协议：输入、步骤、严重度、24 分评分卡、输出模板 |
 | `references/build.md` | 新建页面的 7 步与最小骨架、交付说明 |
 | `references/audit.md` | 代码审计项：规则、怎么找、怎么修 |
@@ -49,12 +51,13 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `scripts/check-css.mjs` | 校验 `soft-card.css` 与 `examples/*.html` 不写死圆角、字号、间距、颜色、时长、曲线与 `z-index` |
 | `scripts/check-refs.mjs` | 校验文档路径与 `references/<文件>.md › 标题` 式引用 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等） |
-| `evals/cases.json` | 13 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛用例，各带期望与禁止项，供人工对比答案 |
+| `evals/cases.json` | 14 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用用例，各带期望与禁止项，供人工对比答案 |
 
 ## 使用规则
 
 - **先读后引用**：在意见里引用条款前，打开对应文件确认。评审必读 `references/tokens.md` 与 `references/accessibility.md`；再按画面内容加载 2–4 个：有组件读 `components.md`，有导航 / 弹层读 `layout.md`，有动画读 `motion.md`，看源码读 `audit.md`，安卓任务读 `references/platforms.md` 与 `references/android.md`。一次评审总加载量控制在 5 个文件以内。
 - **数值以 `tokens.css` 为准**。文档与代码冲突时，指出冲突并按 `tokens.css` 计算；不要发明令牌或圆角档位。安卓端数值以 `tokens.css` 为准、由 `android/DSTheme.kt` 映射。
+- **不造轮子**：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去 Stringers（MIT）取；只取参数、结构与检查项，换成 `--ui-*` 令牌、3 曲线 5 时长后落地；上游源码、图片、风格卡不入库。
 - **对比度要算出来**：写进意见时带比值与算式（如 `#187654` on `#FFFFFF` = 5.59:1）。可以用 `node scripts/contrast.mjs --fg ... --bg ...`。
 - **每条意见四件套**：位置（文件行 / 选择器 / 屏内位置）、现象、证据（分册 › 标题，如 `references/review.md › 输出模板`，或计算）、修复（可直接抄的 CSS / 类名 / 数值）。
 - **规范没覆盖的**：明确说「规范未覆盖，以下是建议」，并说明它会成为新的建议项，不冒充条款。
@@ -94,3 +97,4 @@ npx @google/design.md lint DESIGN.md            # Google DESIGN.md 格式与对�
 - 新建 / 改进：`audit.mjs` 无 P0；`contrast.mjs` 全过；六种组合无溢出；交付说明列出用了哪套主色、新增组件与已知未做项。
 - 安卓页面：`window.dsBack()` 三态（弹层 / 二级页 / 一级页）逐一验证；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
 - 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-refs.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` 再跑一次 Google lint。
+- 上游取用：注明来源（项目 / 路径 / MIT），已映射到本系统令牌与红线，仓库中无上游资产或平台错配依赖。

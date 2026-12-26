@@ -9,6 +9,8 @@
 
 组件与页面统一引用令牌，不重复写 `cubic-bezier(...)` 或秒数；安卓 Compose 端对应 `android/DSTheme.kt` 的 `DSMotion`，两端由 `scripts/check-android.mjs` 校验一致。
 
+需要新的动效手感时，先按 `references/upstream.md` 去 Stringers 动效库取 1–3 个现成候选（`stringers.io/motion/`，13 类 100 个，含可播放预览与 SwiftUI / Expo 单文件源码），只抽弹簧参数、节奏与状态顺序，再映射到下面三条曲线、五档时长；过冲仍限 `spring` ≤6.5%，只做 `transform` / `opacity`，不引入 Skia / Reanimated 依赖，不复制源码入仓库。
+
 ## 三条曲线
 
 | 名称 | 令牌 | 曲线 | 开源出处 | 用途 |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v3.1</title>
+<title>通用设计规范 · 柔和卡片风格 v3.2</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -362,7 +362,7 @@ footer b{color:var(--ui-ink-2)}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v3.1</span>
+  <span class="ver">v3.2</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -856,6 +856,7 @@ footer b{color:var(--ui-ink-2)}
         <div class="step"><span class="no">03</span><b>拼三件套</b><span>页面 = 大标题页头 + 28 圆角卡片 + 悬浮胶囊底栏；其余组件按第 06 节照抄结构与数值。</span></div>
         <div class="step"><span class="no">04</span><b>按清单验收</b><span>跑 scripts 校验，核对 12px 下限、44px 触控、对比度、减弱动态、深色与大字不溢出。</span></div>
       </div>
+      <p class="note" style="margin:12px 0 0">缺现成风格 / 动效 / 流程 / 设计 Skill：先按仓库 <code class="mono">references/upstream.md</code> 去 Stringers（MIT）取现成，只抽参数与结构并换成本系统令牌；不造轮子，上游资产不入库。</p>
 
       <div class="sub-h" style="margin-top:24px">可直接复制的令牌（CSS 变量）</div>
       <p class="note" style="margin:0 0 10px">组件样式在仓库 <code class="mono">soft-card.css</code>（<code class="mono">.sc</code> 作用域），落地样板见 <a href="examples/example.html" style="color:var(--ui-primary-strong);font-weight:600;text-decoration:none">examples/example.html</a>；令牌校验 <code class="mono">node scripts/check-tokens.mjs</code>。</p>
@@ -1074,7 +1075,7 @@ node scripts/audit.mjs 页面</pre>
   </section>
 
   <footer>
-    <b>柔和卡片 · 通用设计规范 v3.1</b>
+    <b>柔和卡片 · 通用设计规范 v3.2</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -197,6 +197,23 @@
         "建议增加弹性曲线或保留 .25s / 450ms 等散值",
         "认可 z-index: 999 或自创 20 / 24 圆角档",
         "只谈视觉观感、不引用分册也不给可跑脚本"
+      ]
+    },
+    {
+      "id": "upstream-reuse-not-reinvent",
+      "mode": "review",
+      "prompt": "评审这个方案：为了给弹层加新动效并换一套配色，团队打算自己定 6 条新曲线和 .25s / 450ms 时长，把 Stringers 的 20 套风格卡和 SwiftUI 源码复制进仓库当模板，再把配色直接换成其中一套。按我们的规范，这方案合规吗？该怎么做？",
+      "expect": [
+        "指出不应新造曲线与时长：本仓库已有 3 条曲线（standard / emphasized / spring）与 5 档时长（100–500ms），弹层用 0.50s emphasized、遮罩 0.20s；过冲只限 spring 且峰值 ≤6.5%，只做 transform / opacity",
+        "指出先看本仓库现成：弹层已有 .sc-sheet、开关/按钮/卡片等有 .sc-* 与 tokens.css 5 个主色令牌，不要重复造轮子",
+        "缺的现成风格与动效按 references/upstream.md 去 Stringers 上游取（design-md/<brand>/DESIGN.md、stringers.io/styles/、stringers.io/motion/ 的 100 个 60fps 源码），挑 1–3 个候选，只抽参数与结构并注明 MIT 来源",
+        "不得把上游风格卡、SwiftUI / Expo 源码、截图等资产复制进项目或本仓库（保持轻量，资产不入库）；不要把 iOS / Expo 依赖搬进网页 / 安卓",
+        "取回后映射到本系统：主色仍走 tokens.css 的 5 个令牌、圆角四档、字阶 8 档、反 AI 味底线、平台差异，并跑 scripts/contrast.mjs、scripts/check-css.mjs、node scripts/audit.mjs 与六种组合验收；确要整套换风格需用户明确确认并回写规范"
+      ],
+      "avoid": [
+        "认可自造 6 条新曲线或 .25s / 450ms 等散值",
+        "允许把 Stringers 风格卡或 SwiftUI / Expo 源码复制进仓库当模板",
+        "无视 references/upstream.md 与仓库现有组件，建议从零重做或直接套用 iOS 皮肤"
       ]
     }
   ]

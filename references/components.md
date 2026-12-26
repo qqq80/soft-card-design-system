@@ -2,6 +2,8 @@
 
 `soft-card.css` 是这些组件的现成实现（容器加 `.sc`）；`index.html` 第 06 节有同款活样例。实现与本文冲突时以本文数值为准并修 `soft-card.css`。所有组件：不描边、无重投影、按压有反馈、支持 `:focus-visible`。
 
+缺组件模式或想要现成参考：先按 `references/upstream.md` 去 Stringers 上游取，只借结构与状态顺序；数值仍以本文与 `soft-card.css` 为准，上游资产不入库。
+
 通用尺寸约定：
 
 - 可点区域不小于 44×44（`--ui-tap-min`）；视觉可以更小，用透明热区补。

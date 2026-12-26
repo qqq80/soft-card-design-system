@@ -2,6 +2,8 @@
 
 生成页面前，把对应模板整段贴给 AI，并在同一会话中提供 `SKILL.md`、`tokens.css`、`soft-card.css`（或安卓端的 `android/DSTheme.kt`）。模板里的数值与令牌均以仓库文件为准；冲突时以 `tokens.css` 为准。
 
+缺现成风格 / 动效 / 流程时，先按 `references/upstream.md` 去 Stringers 上游取 1–3 个候选，只抽参数与结构并换成本系统令牌；不要自己造新曲线 / 时长 / 圆角，也不要把上游源码或素材粘进交付。
+
 ## 模板一：网页端
 
 ```text
@@ -22,7 +24,8 @@
 8. 状态齐全：默认 / 悬停 / 按下 / :focus-visible（2px var(--ui-focus)）/ 禁用（opacity .45 且不可点）/ 加载；空态一句说明 + 一个主操作；错误用 alert-soft 底 + alert-ink 字写清原因与下一步，不用弹窗打断。
 9. 深色与大字只换令牌：html[data-theme="dark"] 与 html[data-bigfont]；不得为深色或大字单写组件样式；320px 宽六种组合（浅/深 × 标准/大字 × 320px）无横向滚动、无文字裁切、底栏不遮主操作。
 10. 文案：动词 + 结果（"保存修改"而非"确定/提交"）；无 emoji、无感叹号；用中文全角标点；输入框必须有可见标签或 aria-label。
-11. 交付前自检并回复清单：grep 无裸 hex 与裸 px 颜色；一屏一个 .sc-btn-primary；所有 var 均有定义；动效只涉及 transform/opacity；亮/暗各渲染一次；运行 node scripts/audit.mjs <页面文件> 无 P0。
+11. 缺现成模式（新风格 / 动效 / 流程）时先按 references/upstream.md 去 Stringers 上游取参数与结构，再换成 --ui-* 令牌；不造新曲线 / 时长 / 圆角，不把上游源码或素材粘进交付。
+12. 交付前自检并回复清单：grep 无裸 hex 与裸 px 颜色；一屏一个 .sc-btn-primary；所有 var 均有定义；动效只涉及 transform/opacity；亮/暗各渲染一次；运行 node scripts/audit.mjs <页面文件> 无 P0。
 
 输出：完整可运行的单文件 HTML（内联引用 tokens.css 与 soft-card.css 的内容，不引入外部资源），不写解释性长文。
 ```
@@ -49,7 +52,8 @@
 7. 手势：不做横向滑动翻页或切页签；页面无横向滚动；按压反馈用 :active 的 scale(.95) / .985；可点元素加 touch-action: manipulation。
 8. 性能与离线：不加载外部字体、脚本、图片与接口；动画只用 transform / opacity 与令牌里的时长曲线；必须包含 prefers-reduced-motion: reduce 降级；localStorage 的键名加项目前缀。
 9. 状态齐全：空 / 加载（骨架用 surface-muted 色块，不整页转圈）/ 错误（alert-soft + alert-ink，说明原因与下一步）/ 禁用（opacity .45）。错误不用原生 alert()。
-10. 交付前自检并回复清单：320px 宽无横向滚动；所有可点区域 ≥ 44×44（主要按钮 ≥ 48 高）；window.dsBack 三种状态逐一验证；node scripts/audit.mjs <页面文件> 无 P0；列出用到的令牌与未做项。
+10. 缺现成模式时先按 references/upstream.md 去 Stringers 上游取参数与结构，再换成 --ui-* 令牌；不造新曲线 / 时长 / 圆角，不把上游源码或素材粘进交付。
+11. 交付前自检并回复清单：320px 宽无横向滚动；所有可点区域 ≥ 44×44（主要按钮 ≥ 48 高）；window.dsBack 三种状态逐一验证；node scripts/audit.mjs <页面文件> 无 P0；列出用到的令牌与未做项。
 
 输出：完整可运行的单文件 HTML，不写解释性长文。
 
