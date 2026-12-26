@@ -1,0 +1,621 @@
+---
+version: alpha
+name: Soft Card
+description: "网页与安卓共用的柔和卡片设计系统：暖灰底、纯白 28 圆角卡片、单一翡翠绿主色、毛玻璃悬浮胶囊；4px 网格、四档圆角、五条缓动曲线，动效只动 transform 与 opacity。"
+---
+
+# Soft Card · 柔和卡片设计系统
+
+> 格式：Google DESIGN.md（alpha）。YAML 是规范值，正文是意图与用法。
+> 唯一数值来源：仓库根目录 `tokens.css`（77 条 `--ui-*` 变量，浅色 / 深色 / 大字）。本文件与其保持一致，并由 `npx @google/design.md lint DESIGN.md` 与 `node scripts/check-tokens.mjs` 校验。
+> 配套：`SKILL.md`（AI 入口）、`references/`（分册）、`android/DSTheme.kt`（安卓映射）、`references/prompts.md`（提示词模板）。
+
+## Overview
+
+**定位**：为工具类、记录类、内容类产品提供一套从网页到安卓都通用的界面语言。视觉基因只有一套——**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**；换项目时只换一组主色（5 个值），其余全部沿用。
+
+**三条公理**
+
+1. **留白优先，卡片浮起**：浅灰底上只放纯白 28 圆角卡片，不描边、不重投影；用 12px 间距与留白分组，而不是靠线和框。
+2. **主色是唯一的强调色**：文字用墨色；交互与正向反馈只用一个主色。`primary` 只做图形与图标，`primary-strong` 才承载文字与主按钮底，`primary-soft` 做选中浅底。金色只用于荣誉 / 提示，暖色只用于警示与错误。
+3. **动效只解释因果**：元素从哪来、到哪去、什么被选中。不做循环装饰、不做与操作无关的表演；全部可被 `prefers-reduced-motion` 一键关闭。
+
+**气质锚点**：Linear / Vercel / Stripe 的克制（单一强调色、近零阴影、清楚的字阶）× Miuix 式柔和卡片（大圆角、悬浮胶囊、按压回弹）。共同点：有彩色 ≤ 2 种、圆角 ≤ 4 档、时长 ≤ 8 档、同屏字重以 400 / 600 / 700 / 800 为主。
+
+**它不是什么**：不是紫黑渐变，不是霓虹发光，不是玻璃拟态卡片，不是每个区块套一层卡片的仪表盘，不是直角紧凑的后台表格风格。
+
+**跨端策略**：令牌、组件外观、动效曲线两端 100% 相同（网页用 `--ui-*`，安卓用 `android/DSTheme.kt`）；只在平台交互（返回键、安全区、系统字体缩放、深色同步）上分化，见 [Platform Interaction Matrix](#platform-interaction-matrix)。
+
+## Colors
+
+**一套语义令牌，两种模式**：浅色为默认（YAML 顶层值）；深色由 `colors.dark.*` 覆盖，只换值不换名、不重写组件样式。安卓端深浅两套色值写在 `android/DSTheme.kt`，由 `scripts/check-android.mjs` 校验一致。
+
+**主色五件套**（换主色只改这 5 个）
+
+- `primary`：图形、图标、装饰、开关轨道（浅色下对白底 3.35:1，**不承载正文**）。
+- `primary-strong`：主色文字、主按钮底、选中标签底（对 `surface` 5.59:1）。
+- `primary-2`：渐变起点、焦点外框、图表次级。
+- `primary-soft`：选中底、图标底、横幅底（与 `primary-strong` 文字 4.91:1）。
+- `on-primary`：主色底上的文字（浅色 `#FFFFFF`，深色取深墨 `#08130E`）。
+
+**状态色分工**：`gold` / `gold-ink` 只做荣誉与提示；`warn` / `warn-ink` 与 `alert-soft` / `alert-ink` 只做警示、失败、错误；`info` 只做中性提示；`heat-0…4` 只表示数量 / 程度（0 空 → 4 满，`heat-4` 与 `primary-strong` 同值）。状态色不得当装饰色，也不得作为第二个品牌色。
+
+**对比度硬约束**：正文级文字 ≥ 4.5:1；图形、图标、焦点环 ≥ 3:1；不透明度低于 60% 的颜色不得用于文字。54 对已校验（浅 / 深各 27 对，`node scripts/contrast.mjs`）。
+
+**遮罩**：`overlay` 浅色 `rgba(16,20,26,.38)`、深色 `rgba(0,0,0,.55)`，只用于弹层 / 二级页遮罩，可叠 `backdrop-filter: blur(8px)`；不用于卡片或正文。
+
+**深色策略**：表面是带绿相的墨色而不是纯黑（页面 `#0F1210`、卡片 `#1A1E1C`）；主色提亮（`#4FC495`），`on-primary` 反转为深墨；层级靠底色差与加深的阴影，不靠描边。
+
+```yaml
+colors:
+  # ── 浅色（默认）──
+  bg: "#F4F6F5"               # 页面底色
+  bg-soft: "#ECF1EE"          # 顶部径向渐变起点、舞台底
+  surface: "#FFFFFF"          # 卡片、弹层、胶囊底、选中项
+  surface-muted: "#F2F5F3"    # 分段槽、次按钮、标签、输入框
+  line: "#E6ECE8"             # 列表分隔线、开关轨道
+  line-strong: "#D2DBD6"      # 弹层把手、更明显的分隔
+  ink: "#151916"              # 标题、正文、主数字
+  ink-2: "#4B574F"            # 正文说明、次按钮文字
+  ink-3: "#67736C"            # 副标题、角标、未选中项、占位符
+  primary: "#2E9E77"          # 图形、图标、装饰（不承载正文）
+  primary-2: "#67C7A0"        # 渐变、图表次级、焦点底
+  primary-strong: "#187654"   # 主色文字、主按钮底、选中标签底
+  primary-soft: "#E4F4EC"     # 选中态浅底、图标底、横幅底
+  on-primary: "#FFFFFF"       # 主色底上的文字
+  gold: "#C69B52"             # 荣誉、会员、提示图形
+  gold-ink: "#82612B"         # 金色文字
+  warn: "#C9715B"             # 警示图形、图标
+  warn-ink: "#A34B35"         # 警示文字
+  info: "#3E6F82"             # 中性提示
+  focus: "#187654"            # 焦点环、输入聚焦描边
+  heat-0: "#EEF2EF"           # 强度色阶 0（空）
+  heat-1: "#D5EEE1"           # 强度色阶 1
+  heat-2: "#A8E0C5"           # 强度色阶 2
+  heat-3: "#66C299"           # 强度色阶 3
+  heat-4: "#187654"           # 强度色阶 4（满）
+  alert-soft: "#F4DFD9"       # 异常、失败、错误浅底
+  alert-ink: "#A34B35"        # 异常、失败、错误文字
+  knob: "#FFFFFF"             # 开关圆点等中性小件
+  overlay: "rgba(16, 20, 26, 0.38)"
+
+  # ── 深色覆盖（同名令牌，只换值）──
+  dark:
+    bg: "#0F1210"
+    bg-soft: "#141816"
+    surface: "#1A1E1C"
+    surface-muted: "#232825"
+    line: "#2A302D"
+    line-strong: "#363E3A"
+    ink: "#F0F2F1"
+    ink-2: "#A7B2AC"
+    ink-3: "#8B9690"
+    primary: "#4FC495"
+    primary-2: "#7FD9B3"
+    primary-strong: "#4FC495"
+    primary-soft: "#1C3A2F"
+    on-primary: "#08130E"
+    gold: "#D8B475"
+    gold-ink: "#D8B475"
+    warn: "#E08B76"
+    warn-ink: "#E08B76"
+    info: "#82BCCD"
+    focus: "#7FD9B3"
+    heat-0: "#222724"
+    heat-1: "#273D33"
+    heat-2: "#2F5C48"
+    heat-3: "#35795B"
+    heat-4: "#4FC495"
+    alert-soft: "#4C312C"
+    alert-ink: "#E89A86"
+    knob: "#FFFFFF"
+    overlay: "rgba(0, 0, 0, 0.55)"
+```
+
+**规则**
+
+- 颜色一律写 `var(--ui-*)`，组件与页面样式不出现 hex / rgb / hsl 字面量；阴影允许用 `color-mix` 从令牌派生。
+- 有彩色（主色、金、暖、蓝）面积 ≤ 全屏 5%；同屏有彩色种类 ≤ 2（状态色只在状态出现时计数）。
+- 禁止：紫黑渐变、霓虹描边、彩色投影、玻璃拟态卡片、用 `primary` 中明度写正文、深色下用纯黑 `#000` 当页面底。
+- 深色只覆盖令牌（`[data-theme="dark"]` 或 `@media (prefers-color-scheme: dark)`），不为深色单写组件样式；安卓禁止 `setForceDark` 强制反色。
+
+## Typography
+
+**字体栈**：`--ui-font-sans`（系统无衬线：`-apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif`）；等宽 `--ui-font-mono` 只用于代码、ID、角标。不引入第三方字体。
+
+**字阶**：只使用下列档位；最小 12px，唯一例外是底栏页签标签 11px。数字加 `font-variant-numeric: tabular-nums`；长文本允许换行或单行省略（仅副文案），不允许撑破卡片。
+
+```yaml
+typography:
+  display:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 38px
+    fontWeight: 800
+    lineHeight: 1.12
+    letterSpacing: -0.02em
+  title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 28px
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: -0.015em
+  subhead:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 23px
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: -0.015em
+  h2:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 17px
+    fontWeight: 800
+    lineHeight: 1.4
+    letterSpacing: 0em
+  body:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0em
+  row:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 14.5px
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: 0em
+  label:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 13px
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: 0em
+  caption:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0em
+  overline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: 0.02em
+```
+
+**规则**
+
+- 字重只用 400 / 600 / 700 / 800；不用 300（发虚），不用 900。
+- 页面大标题 38px / 800 / 1.12 / -0.02em；二级页标题 23px / 800 / 1.2；小节标题 17px / 800；卡片内标题 15px / 800；列表主文案 14.5px / 600，副文案 12px `ink-3`；按钮 15px / 700（次按钮 13px / 600）。
+- 中文标题字距为 0（负字距只用于拉丁字母与数字）；全大写拉丁分组标签可用 0.08em。
+- 正文行高 1.6，说明文字 1.55，辅助 1.5；行高用倍数，不用固定 px。
+- 大字模式 `html[data-bigfont]` 只放大 6 个 `--ui-fs-*` 令牌约 15%（38→40、28→32、17→19、15→17、13→15、12→13.5），不改圆角、间距、图标与底栏高度。
+- 数字大号展示：核心大数字 64px / 800 / 0.92 / -0.045em（建议值，窄屏或大数字溢出时降到 48px）。
+
+## Layout
+
+**栅格与内容列**：单列内容列，`max-width: var(--ui-content-max)`（520px），左右留白 `var(--ui-gutter)`（16px）；宽屏 > 520px 内容列居中，不新增侧栏或顶栏导航；> 768px 可做 2 列卡片，间距仍 12。
+
+**间距节奏**：4px 网格，只用 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40。页面骨架 = `.sc-page`（径向渐变背景）→ `.sc-wrap`（内容列）→ `.sc-head`（大标题 + 副标）→ 多张 `.sc-card` → `.sc-tabbar`（悬浮底栏）。
+
+| 位置 | 值 |
+|---|---|
+| 页头到第一张卡片 | 8–12 |
+| 卡片与卡片 | 12 |
+| 卡片内边距 | 18 20（紧凑 16） |
+| 小节标题到内容 | 6–10 |
+| 区块之间（不同主题的卡片组） | 24 |
+| 相邻可点元素 | ≥ 8 |
+| 页面底部留白（给底栏） | 96 |
+
+**触控**：可点区域 ≥ 44×44（`--ui-tap-min`）；列表项最小高 62（`--ui-row-min` 48 为下限）；主要按钮高 48；安卓端主要操作建议 ≥ 48。
+
+```yaml
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 20px
+  2xl: 24px
+  3xl: 32px
+  4xl: 40px
+  gutter: 16px
+  content-max: 520px
+  tap-min: 44px
+  row-min: 48px
+```
+
+**断点**：≤ 360px 卡片内边距收紧到 16、标题允许两行；361–520 默认；> 520 内容列居中；> 768 可两列卡片；页面本身禁止横向滚动（表格可包 `overflow-x: auto`）。
+
+## Elevation & Depth
+
+**原则**：阴影只用来区分「卡片 / 浮层」与底色，全部为中性单层柔影；不用彩色阴影，不做 hover 上浮，不叠两层以上阴影。深色下降饱和度并加深阴影，不补白描边（玻璃胶囊除外）。
+
+| 令牌 | 浅色值 | 深色值 | 用途 |
+|---|---|---|---|
+| `--ui-shadow-sm` | `0 2px 8px rgba(16,20,26,.04)` | `0 2px 8px rgba(0,0,0,.22)` | 小件：分段选中、返回按钮、主题按钮、开关圆点 |
+| `--ui-shadow-card` | `0 1px 2px rgba(16,20,26,.02), 0 10px 30px rgba(16,20,26,.05)` | `0 1px 2px rgba(0,0,0,.22), 0 10px 30px rgba(0,0,0,.24)` | 静态卡片、列表（唯一允许的卡片阴影） |
+| `--ui-shadow-md` | `0 10px 30px rgba(16,20,26,.06)` | `0 10px 30px rgba(0,0,0,.30)` | 悬浮层、轻量浮层 |
+| `--ui-shadow-lg` | `0 20px 50px rgba(16,20,26,.14)` | `0 20px 50px rgba(0,0,0,.50)` | 弹层、浮层卡片 |
+| `--ui-glass-shadow` | `0 8px 28px rgba(16,20,26,.12), 0 0 0 1px color-mix(in srgb, var(--ui-line) 70%, transparent)` | `0 8px 28px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06)` | 悬浮底栏、顶栏胶囊（自带 1px 玻璃边） |
+| 主按钮柔影 | `0 10px 22px color-mix(in srgb, var(--ui-primary) 28%, transparent)` | 同式 | 只给 `.sc-btn-primary` |
+
+**层级 `z-index`** 只用七档：`--ui-z-base:0`、`--ui-z-raised:1`（底栏按钮压在指示器上）、`--ui-z-sticky:10`（吸顶条 / 顶栏胶囊）、`--ui-z-tabbar:20`、`--ui-z-overlay:40`、`--ui-z-modal:50`、`--ui-z-toast:60`。禁止 `z-index: 9999`。
+
+**玻璃模糊**：`backdrop-filter` 只用于底栏（blur 22px + saturate 1.5）、顶栏胶囊（blur 20px + saturate 1.5）、弹层遮罩；卡片、列表、内容区不使用。
+
+## Shapes
+
+**四档圆角 + 组件派生档**：全局只用 12 / 16 / 28 / 999；按钮 24、输入 18、横幅 22、弹层顶部 32 是这四档之间的固定派生值，由组件固定使用，不允许自行发明 6 / 10 / 14 / 20 等值。
+
+| 令牌 | 值 | 适用范围 |
+|---|---|---|
+| `sm` | 12px | 行内图标底 `.sc-r-ico`、小徽章、check 方块 |
+| `md` | 16px | 内嵌小组件、输入聚焦外框 |
+| `lg` | 28px | 卡片、列表容器、横幅（实际 22）、弹层内容卡 |
+| `full` | 999px | 按钮、标签、徽标、分段、开关、底栏、顶栏胶囊、头像 |
+| `button` | 24px | 主按钮 / 警示按钮（半高档，48 高） |
+| `input` | 18px | 输入框 `textarea.sc-input` |
+| `banner` | 22px | 横幅 `.sc-banner` |
+| `sheet` | 32px | 底部弹层上两角 `.sc-sheet` |
+
+**嵌套同心**：内层圆角 = 外层圆角 − 内外边距（例：卡片圆角 28、内边距 16–20 → 内部图片 / 区块取 12）。同一层级的按钮、输入框、卡片必须使用相同圆角。
+
+```yaml
+rounded:
+  sm: 12px
+  md: 16px
+  lg: 28px
+  full: 999px
+  button: 24px
+  input: 18px
+  banner: 22px
+  sheet: 32px
+```
+
+## Motion & Micro-interaction
+
+**原则**：动效只解释因果；全部可被 `prefers-reduced-motion: reduce` 关闭。**只动 `transform` 与 `opacity`**，不动 `width` / `height` / `top` / `left`（底栏指示器的 `left` / `width` 是唯一历史特例，新项目优先用 `translateX`）。
+
+**五条曲线**（`--ui-ease-*`）
+
+| 名称 | 令牌 | 曲线 | 用途 |
+|---|---|---|---|
+| 标准 | `--ui-ease-standard` | `cubic-bezier(.2,.8,.2,1)` | 默认：位移、淡入淡出、内容切换、页切换、卡片入场 |
+| 弹性 | `--ui-ease-spring` | `cubic-bezier(.34,1.56,.64,1)` | 按压松手回弹、开关圆点、图标弹跳、折叠箭头 |
+| 减速 | `--ui-ease-decelerate` | `cubic-bezier(.22,1,.36,1)` | 整页级滑入（二级页），尾巴更长更稳 |
+| 指示器 | `--ui-ease-indicator` | `cubic-bezier(.3,1.25,.45,1)` | 底栏胶囊在页签间位移与宽度变化 |
+| 轻弹 | `--ui-ease-pop` | `cubic-bezier(.22,1.18,.34,1)` | 底部弹层、顶部浮现胶囊 |
+
+**八档时长**（`--ui-dur-*`）：按压 `.1s`、轻过渡 `.25s`、回弹 / 内容切换 `.3s`、页切换 `.32s`、二级页 `.38s`、松手回弹 / 指示器 / 开关 `.42s`、底部弹层 `.46s`、卡片入场 / 图标选中 `.5s`。
+
+**允许 / 禁止**
+
+- 允许：`transform: scale()`、`translateX/Y`、`opacity`、`rotate`（仅折叠箭头）；单次播放的 `@keyframes`（图标选中弹一次）。
+- 禁止：`width` / `height` / `top` / `left` / `margin` / `padding` / `font-size` 过渡；无限循环的呼吸、漂浮、发光；错误抖动、闪烁、倒数脉冲；同一动作叠加两种以上效果。
+- 卡片入场只播一次（切页不重播）；错峰 ≤ 5 项、间隔 45ms；离屏或隐藏页 `animation-play-state: paused`。
+
+```yaml
+motion:
+  press:
+    duration: 100ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  fast:
+    duration: 250ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.25, 0.1, 0.25, 1)"
+  rebound:
+    duration: 420ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)"
+  indicator:
+    duration: 420ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.3, 1.25, 0.45, 1)"
+  content-switch:
+    duration: 300ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  page:
+    duration: 320ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  subpage:
+    duration: 380ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.22, 1, 0.36, 1)"
+  sheet:
+    duration: 460ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.22, 1.18, 0.34, 1)"
+  card-enter:
+    duration: 500ms
+    delay: 0ms
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+```
+
+**减弱动态**（必须实现）：`@media (prefers-reduced-motion: reduce)` 下关闭所有位移、缩放回弹与错峰动画，只保留必要的透明度变化（`soft-card.css` 已在 `.sc` 作用域内置）。安卓 Compose 端读系统动画倍率（`ANIMATOR_DURATION_SCALE = 0`）时直接切到终态。
+
+## Voice & Content Strategy
+
+- **语气**：克制、平实、不制造焦虑。不催促、不感叹、不卖萌；不用 emoji 与「🚀✨」类符号。
+- **按钮**：动词 + 结果（「保存修改」「添加记录」「删除这一条」）；禁止「确定 / 提交 / OK / 是」这类无结果语义的文案。主按钮 ≤ 8 汉字（移动 ≤ 6），Toast ≤ 16 汉字，标题 ≤ 24 汉字，说明 ≤ 40 汉字 / 行、最多 2 行。
+- **错误**：说明发生了什么 + 下一步怎么办；用 `alert-soft` + `alert-ink` 或横幅，不用刺眼正红、感叹号、大叉；不弹窗打断可恢复的错误。
+- **空态**：一句说明 + 一个主要操作；不用大插画或表情占满首屏。
+- **数字与单位**：数字用等宽数字（`tabular-nums`），千分位逗号；日期 `2026-12-26`，时间 `14:30`；相对时间仅用于 7 天内（「3 分钟前」）。
+- **标点**：中文用全角标点；数字与中文单位不空格（3 项、12 个），数字与拉丁单位空格（16 px、2.4 GB）。
+- **确认**：破坏性操作写清对象与数量（「删除 3 条记录」）；能撤销的删除优先「移除 + 8s 撤销 Toast」。
+
+## Components
+
+以下为两端共用的视觉定义，Web 实现见 `soft-card.css`（`.sc` 作用域），安卓见 `android/DSTheme.kt` 与 `references/android.md`。所有交互元素必须具备：默认 / 按下（或 hover）/ `:focus-visible` / 禁用 / 加载中（适用时）。**组件只引用语义令牌，不写新色值。**
+
+```yaml
+components:
+  button-primary:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label}"
+    rounded: "{rounded.button}"
+    height: 48px
+    padding: 12px
+  button-primary-active:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.button}"
+  button-ghost:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    height: 44px
+    padding: 12px
+  button-warn:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.warn-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.button}"
+    height: 48px
+    padding: 12px
+  chip:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: 8px
+  chip-selected:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: 8px
+  badge:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 7px
+  badge-gold:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.gold-ink}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 7px
+  badge-warn:
+    backgroundColor: "{colors.alert-soft}"
+    textColor: "{colors.alert-ink}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 7px
+  banner:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.label}"
+    rounded: "{rounded.banner}"
+    padding: 14px
+  seg:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.ink-3}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: 4px
+  seg-active:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: 4px
+  switch-off:
+    backgroundColor: "{colors.line}"
+    rounded: "{rounded.full}"
+    height: 24px
+  switch-on:
+    backgroundColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+    height: 24px
+  input:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.input}"
+    height: 48px
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: 18px
+  list:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+  list-row:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.row}"
+    height: 62px
+  sheet:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.h2}"
+    rounded: "{rounded.sheet}"
+    padding: 12px
+  tabbar:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-3}"
+    typography: "{typography.overline}"
+    rounded: "{rounded.full}"
+    height: 62px
+  tabbar-active:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.overline}"
+    rounded: "{rounded.full}"
+    height: 46px
+  toppill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    height: 36px
+  link:
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.label}"
+```
+
+| 组件 | 类与规格 | 状态 / 禁止 |
+|---|---|---|
+| 主按钮 | `.sc-btn-primary`：高 48、圆角 24、内边距 0 26、15px / 700、`primary-strong` 底 + `on-primary` 字、主色柔影 | 按下 `scale(.95)` 0.1s、松手 0.42s 回弹；一屏只能有一个；禁用 `opacity:.45` 且 `cursor:not-allowed` |
+| 次按钮 / 危险按钮 | `.sc-btn-ghost` 高 44 胶囊、`surface-muted` 底 + `ink-2` 字；`.sc-btn-warn` 高 48 圆角 24、`warn-ink` 字 | 危险按钮不用满屏红色；禁用同主按钮 |
+| 标签 / 徽标 / 横幅 | `.sc-chip`（选中 `.on`）、`.sc-badge`（`.gold` / `.warn`）、`.sc-banner` | 标签 2–8 个，可换行；横幅只做「告知 + 一个动作」 |
+| 分段 / 开关 / 输入 | `.sc-seg`（2–4 项，选中 `surface` 底 + `shadow-sm`）；`.sc-switch`（42×24、`role="switch"` + `aria-checked`）；`.sc-input`（无边框、`surface-muted` 底、聚焦 2px `primary-2`） | 输入必须有可见标签或 `aria-label`；错误经 `aria-describedby` 关联 |
+| 卡片 / 列表 | `.sc-card`（`surface`、28 圆角、`shadow-card`、内边距 18 20）；`.sc-list` + `.sc-row`（最小高 62、1px `line` 分隔） | 卡片不描边、不嵌套；行内 `34×34` 图标底 `.sc-r-ico`、右箭头 `.sc-chev` |
+| 二级页头 | `.sc-subhead`：返回按钮 `.sc-back` 40×40 圆形 + 标题 23 / 800 + 副标 12 `ink-3` | 返回按钮必须有 `aria-label="返回"`；逐级返回 |
+| 底部弹层 | `.sc-sheet`：`surface`、顶角 32、把手 36×4 `line-strong`、上滑 0.46s 轻弹、遮罩 `overlay` 淡入 0.25s | 点遮罩 / `Esc` / 返回键可关；破坏性确认点遮罩不关；焦点移入并还原 |
+| 悬浮底栏 | `.sc-tabbar`：高 62、圆角 31、`surface` 80% + blur 22px、`glass-shadow`；指示器 `.sc-tab-ind` 46 高、`primary-soft`，0.42s 指示器曲线 | 3–5 项，常驻不收缩、不隐藏、不改高度；选中图标弹一次（0.5s） |
+| 顶栏胶囊 | `.sc-toppill`：主色圆点 6×6 + 13 / 700、`surface` 74% + blur 20px | 仅在滚动超过 120px 后出现，点击回顶；有弹层时不显示 |
+
+## Do's and Don'ts
+
+**必须做（Do）**
+
+- Do 卡片放浅灰底，靠留白和 28 圆角分组；卡片间 12、卡内 18 20。
+- Do 文字与按钮用 `primary-strong`，图标与图形用 `primary`，选中浅底用 `primary-soft`。
+- Do 一屏只留一个 `.sc-btn-primary`；其余动作用次按钮或行内操作。
+- Do 底部弹层与二级页从正确方向进场（底部上滑 / 右侧滑入），并能被返回键逐级关闭。
+- Do 所有颜色走 `var(--ui-*)`，改主色只改 5 个值并重跑 `node scripts/contrast.mjs`。
+- Do 状态齐全：默认 / 按下 / `:focus-visible` / 禁用 / 加载 / 空 / 错误；状态不只靠颜色。
+- Do 触控热区 ≥ 44×44，相邻目标 ≥ 8；安卓主要操作 ≥ 48 高。
+- Do 动效只用 `transform` / `opacity` 与 `--ui-dur-*` / `--ui-ease-*`，并实现 `prefers-reduced-motion`。
+- Do 六种组合验收：浅 / 深 × 标准 / 大字 × 320px，无横向滚动、无文字裁切、底栏不遮主操作。
+- Do 数字用等宽数字，文案说清对象与结果。
+
+**AI 生成界面禁止行为清单（Don't，逐条硬约束）**
+
+1. Don't 用紫黑 / 蓝紫 / 粉紫渐变做页面或卡片背景，或用霓虹描边、外发光、彩色投影、玻璃拟态卡片。
+2. Don't 引入第二个强调色；金色只用于荣誉 / 提示，暖色只用于警示 / 错误，`heat-*` 只表示程度。
+3. Don't 在组件或页面里写死 `#hex`、`rgb()`、`hsl()`；不要出现 `gray-500`、`slate-600` 这类原始色阶名。
+4. Don't 混用圆角：卡片 28、内嵌 12、输入 18、按钮 24 / 胶囊、弹层顶角 32；不要出现 6 / 10 / 14 / 20 / 26 等自造值。
+5. Don't 用非 4px 网格的间距（5 / 10 / 13 / 18 / 22 / 30）；卡片间距固定 12。
+6. Don't 给卡片加 1px 描边、重投影，或在卡片里再嵌套一张卡片（改用 `surface-muted` 区块或分隔线）。
+7. Don't 在同一屏放两个 `.sc-btn-primary`；不要用 `primary`（中明度）当按钮底配白字（仅 3.35:1）。
+8. Don't 用 `primary` 写正文，或用 `ink-3` 写长段说明；不透明度低于 60% 的颜色不得当文字色。
+9. Don't 用刺眼正红、感叹号、大叉渲染失败；错误用 `alert-soft` + `alert-ink` 写原因与下一步。
+10. Don't 做循环装饰动画（呼吸、漂浮、旋转光球）、错误抖动闪烁、倒数脉冲；加载指示除外且须受减弱动态控制。
+11. Don't 动画 `width` / `height` / `top` / `left` / `margin` / `padding` / `font-size`；不要叠加两种以上效果。
+12. Don't 用弹跳 / 过冲弹簧强调信息（回弹只用于按压松手与图标选中，且单次）；不要给页面切换「整页刷新式」重播入场。
+13. Don't 让底栏随滚动收缩、隐藏或改变高度；滚动只影响顶栏页名胶囊（> 120px 才出现）。
+14. Don't 用全屏转圈遮罩加载；空态不用大插画或 emoji 占满首屏。
+15. Don't 用「确定 / 提交 / OK / 是」这类按钮文案；按钮、标题、Toast 不用 emoji。
+16. Don't 用 placeholder 代替可见标签；不要把错误只染红而不写原因。
+17. Don't 在按钮、标题、Toast、空状态里混用超过 3 档字重，或使用 300 / 900 字重、低于 12px 的字号（底栏标签 11px 例外）。
+18. Don't 取消 `:focus-visible`（`outline: none` 而无替代），或把热区做到 44px 以下；不要拦截安卓系统返回直接退出。
+19. Don't 为深色模式重写组件样式或使用 `setForceDark` 强制反色；不要用纯黑 `#000` 当页面底。
+20. Don't 在安卓端拦截用户字体缩放后随意放大（只切 `data-bigfont`）；不要出现横向滚动或让底栏遮住最后一张卡片。
+21. Don't 用 `z-index: 9999`；只用七档层级令牌。
+22. Don't 把弹层当整页阅读容器；不要点遮罩就关闭破坏性确认。
+23. Don't 在单文件离线页面里引入外部字体、脚本、图标 CDN 或网络请求。
+24. Don't 只做浅色模式就宣称完成；亮 / 暗、大字、320px 都要各看一次。
+
+## Platform Interaction Matrix
+
+完整矩阵见 `references/platforms.md`，安卓配置见 `references/android.md`。速查：
+
+| 场景 | 网页端 | 安卓 WebView 壳 | 安卓 Compose（可选） |
+|---|---|---|---|
+| 导航 | `.sc-tabbar` 胶囊 3–5 项；hash 可直达 | 壳不提供标题栏 / 底栏；安全区交给 CSS | 自绘胶囊底栏，高 62dp、圆角 31dp |
+| 返回 | 浏览器返回 + `.sc-back`；`Esc` 关弹层 | 返回键 → `window.dsBack()`：弹层 → 二级页 → 退出 | `BackHandler` 逐级返回 |
+| 长列表 | 骨架 `surface-muted`；300px 预取；「加载更多」 | 同网页；`overscroll-behavior-y: contain` | `LazyColumn` + 加载尾行 |
+| 表单提交 | Enter 提交；提交中禁用且宽度不变；行内报错 | `adjustResize` 避让键盘；失败不弹原生 Alert | `imeAction` + `imePadding()` |
+| 删除确认 | 优先撤销 Toast；不可恢复用 `.sc-sheet` + `.sc-btn-warn`，点遮罩不关 | 返回键等同取消 | `AlertDialog` 两按钮，`warnInk` 字 |
+| 弹窗展示 | `.sc-sheet` 0.46s 轻弹上滑；遮罩 `overlay`；移焦还焦 | 返回键先关弹层；打开时锁页面滚动 | `ModalBottomSheet` 顶角 32dp |
+| 底部操作栏 | 内容末尾主操作；吸底条高 56 + 安全区 | 底部留 96；用 `env(safe-area-inset-bottom)` | `Scaffold.bottomBar` + `navigationBarsPadding()` |
+| 手势 | 只依赖点击 / 键盘；不做横滑关键操作 | 系统返回手势优先，不做横滑切页签；`touch-action: manipulation` | 下拉刷新、Sheet 拖拽；手势均有按钮替代 |
+
+## AI Prompt Templates
+
+完整可复制模板见 `references/prompts.md`。核心约束摘要：
+
+**① 网页端**
+
+```text
+读取 SKILL.md、tokens.css、soft-card.css 与 references/ 相关分册。
+只使用 var(--ui-*) 与 .sc-*，不写 hex / rgb。
+骨架：.sc.sc-page > .sc-wrap > .sc-head + .sc-card… + .sc-tabbar（3–5 项，常驻）。
+一屏只有一个 .sc-btn-primary；卡片 28 圆角、无描边、间距 12、内边距 18 20。
+间距 4/8/12/16/20/24/32/40；圆角 12/16/28/999 + 按钮 24；字号取字阶，最小 12（底栏 11 例外）。
+动效只用 transform / opacity，时长与曲线用 --ui-dur-* / --ui-ease-*，必须包含 prefers-reduced-motion 降级。
+深色与大字只换令牌（data-theme="dark" / data-bigfont）；状态齐全；文案动词 + 结果，不用 emoji。
+交付前跑 node scripts/audit.mjs <页面>，列出用到的令牌。
+```
+
+**② 安卓端（WebView 壳单文件页面）**
+
+```text
+读取 SKILL.md、tokens.css、soft-card.css、references/platforms.md、references/android.md。
+零外部请求；viewport 加 viewport-fit=cover；meta color-scheme=light dark。
+安全区：顶部 env(safe-area-inset-top)；底栏 bottom: calc(14px + env(safe-area-inset-bottom))；底部留 96。
+实现 window.dsBack()：弹层打开关弹层 → true；二级页回上一级 → true；一级页 → false。
+大字由壳设置 html[data-bigfont]；深色用 data-theme 或 prefers-color-scheme，只换令牌。
+不做横向滑动翻页；页面无横向滚动；可点区域 ≥ 44（主要按钮 ≥ 48 高）；touch-action: manipulation。
+状态齐全：骨架用 surface-muted，错误用 alert-soft + alert-ink，不用原生 alert()。
+交付前自检 window.dsBack 三态、320px 无溢出，跑 node scripts/audit.mjs。
+```
+
+## Android Integration
+
+安卓端令牌映射：`android/DSTheme.kt`（`DSColorLight` / `DSColorDark` / `DSSpace` / `DSRadius` / `DSType` / `DSMotion`），与 `tokens.css` 一一对应，`node scripts/check-android.mjs` 校验 6 项一致性。WebView 壳配置（边缘到边、返回键、字体缩放、深色同步、禁止缩放、无光晕）见 `references/android.md › 壳配置清单`。
+
+## Style References
+
+| 来源 | 吸收的可量化特征 | 不迁移 |
+|---|---|---|
+| **Linear** | 单一低饱和强调色、紧行高与负字距、过渡短促、近黑不纯黑 | 品牌紫与玻璃光效 |
+| **Vercel** | 黑白主调、1px 细线、克制阴影、明确字阶 | 营销页网格背景装饰 |
+| **Stripe** | 4/8 基准间距、大留白、强调色只占小面积 | 品牌渐变光带 |
+| **Miuix / Melody** | 28 大圆角卡片、毛玻璃悬浮胶囊、按压回弹、底栏指示器跟手 | 迷你播放条、上滑收缩底栏 |
+| **清心记** | 本规范的完整落地实例：暖灰底 + 翡翠绿、单一主色、无广告克制语气 | 业务语义与专用组件 |
+
+**本系统落点**：限制变量数量而不是增加样式——有彩色 2 个（墨 + 主色，状态色除外）、圆角 4 档、时长 8 档、曲线 5 条、字重 4 档、阴影 5 档。变量越少，AI 生成时的漂移面越小。
+
+## Usage Notes
+
+1. **读取顺序**：`Overview` → `Colors / Typography / Layout / Shapes / Motion` 的 YAML → `Components` → `Do's and Don'ts` → `Platform Interaction Matrix` → 按任务取 `references/prompts.md` 模板。
+2. **优先级**：`Do's and Don'ts` ＞ YAML 令牌 ＞ Components → 本文其他描述。未定义的视觉决策取最近令牌，不新造值；新增令牌须同步 `tokens.css`、`android/DSTheme.kt`、`index.html` 内联与 `references/tokens.md`，并重跑脚本。
+3. **文件位置**：本文件放项目根目录。若工具链期望 `DESIGN.md`，直接使用本文件名；在 `AGENTS.md` / 项目规则里加一行：任何 UI 工作前先读 `DESIGN.md`（或 `SKILL.md`）。
+4. **校验命令**（Node 18+）：
+
+   ```bash
+   npx @google/design.md lint DESIGN.md          # 令牌引用、对比度、章节顺序
+   node scripts/check-tokens.mjs                 # tokens.css ↔ index.html ↔ tokens.md
+   node scripts/check-android.mjs                # tokens.css ↔ android/DSTheme.kt
+   node scripts/contrast.mjs                     # 54 对对比度
+   node scripts/audit.mjs path/to/page.html      # 外部页面审计
+   ```
+
+   `lint` 的对比度问题只输出 warning、退出码仍为 0；需要 CI 拦截时解析 JSON 输出。`orphaned-tokens` warning 属正常（深色覆盖令牌与 border / overlay 等规范未提供组件属性的令牌），不要为消警删除令牌。
+5. **修改流程**：改 `tokens.css` → 同步 `index.html` 内联与 `#tokenCode`、`references/tokens.md` 颜色表、`android/DSTheme.kt` → 跑 `check-tokens`、`check-android`、`contrast`、`check-refs`、`node --test scripts/*.test.mjs`。禁止只改 CSS 不改令牌表。
+6. **生成后自检**：无裸 hex；无裸 px 颜色 / 圆角 / 间距；一屏一个主按钮；阴影只出现在卡片与浮层；动效只涉及 `transform` / `opacity` 且时长在八档内；有 `:focus-visible` 与禁用态；亮 / 暗 / 大字 / 320px 各看一次；无 emoji 与「确定 / 提交」式文案；安卓页面实现 `window.dsBack()` 与安全区。
+7. **版本**：`2.0.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。

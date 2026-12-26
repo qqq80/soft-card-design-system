@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v1.1</title>
+<title>通用设计规范 · 柔和卡片风格 v2.0</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -39,6 +39,7 @@
   /* 布局 */
   --ui-content-max:520px; --ui-gutter:16px; --ui-tap-min:44px; --ui-row-min:48px;
   --ui-knob:#FFFFFF;
+  --ui-overlay:rgba(16,20,26,.38); /* 弹层遮罩 */
 
   /* 字体阶梯（供大字模式覆盖） */
   --ui-fs-display:38px; --ui-fs-title:28px; --ui-fs-h2:17px;
@@ -53,6 +54,21 @@
   --ui-shadow-card:0 1px 2px rgba(16,20,26,.02),0 10px 30px rgba(16,20,26,.05);
   --ui-shadow-lg:0 20px 50px rgba(16,20,26,.14);
   --ui-glass-shadow:0 8px 28px rgba(16,20,26,.12),0 0 0 1px color-mix(in srgb,var(--ui-line) 70%,transparent);
+
+  /* 动效五条曲线（与 references/motion.md 一致） */
+  --ui-ease-standard:cubic-bezier(.2,.8,.2,1);
+  --ui-ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ui-ease-decelerate:cubic-bezier(.22,1,.36,1);
+  --ui-ease-indicator:cubic-bezier(.3,1.25,.45,1);
+  --ui-ease-pop:cubic-bezier(.22,1.18,.34,1);
+
+  /* 动效八档时长 */
+  --ui-dur-press:.1s; --ui-dur-fast:.25s; --ui-dur-base:.3s; --ui-dur-page:.32s;
+  --ui-dur-subpage:.38s; --ui-dur-spring:.42s; --ui-dur-sheet:.46s; --ui-dur-enter:.5s;
+
+  /* 层级七档 */
+  --ui-z-base:0; --ui-z-raised:1; --ui-z-sticky:10; --ui-z-tabbar:20;
+  --ui-z-overlay:40; --ui-z-modal:50; --ui-z-toast:60;
 }
 [data-theme="dark"]{
   color-scheme:dark;
@@ -73,6 +89,7 @@
   --ui-alert-soft:#4C312C; --ui-alert-ink:#E89A86;
 
   --ui-knob:#FFFFFF;
+  --ui-overlay:rgba(0,0,0,.55); /* 深色遮罩 */
   --ui-shadow-sm:0 2px 8px rgba(0,0,0,.22);
   --ui-shadow-md:0 10px 30px rgba(0,0,0,.30);
   --ui-shadow-card:0 1px 2px rgba(0,0,0,.22),0 10px 30px rgba(0,0,0,.24);
@@ -347,7 +364,7 @@ footer b{color:var(--ui-ink-2)}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v1.1</span>
+  <span class="ver">v2.0</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -360,6 +377,7 @@ footer b{color:var(--ui-ink-2)}
     <a href="#rules">正误</a>
     <a href="#apply">落地</a>
     <a href="#review">评审</a>
+    <a href="#platform">网页/安卓</a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="切换深色模式">
     <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -372,7 +390,7 @@ footer b{color:var(--ui-ink-2)}
   <header class="hero">
     <div class="kicker">DESIGN SYSTEM · REUSABLE · 2026</div>
     <h1>留白里的<br><em>柔和</em>秩序</h1>
-    <p>一套可跨项目复用的界面设计规范：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。适用于 Web、PWA、移动端 H5 与桌面端轻应用。换项目时只需替换一组主色，其余全部沿用。</p>
+    <p>一套可跨项目复用的界面设计规范：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。适用于 Web、PWA、移动端 H5、安卓 WebView 壳与 Compose 原生。网页与安卓共用同一套令牌与外观，只按平台分化交互；换项目时只需替换一组主色，其余全部沿用。</p>
     <div class="chips">
       <span>通用 · 不绑定业务</span>
       <span>浅色 / 深色双主题</span>
@@ -382,6 +400,7 @@ footer b{color:var(--ui-ink-2)}
       <span>最小字号 12px</span>
       <span>关键色对 4.5:1 已校验</span>
       <span>零依赖 · 纯 CSS 变量</span>
+      <span>网页 + 安卓共用令牌</span>
     </div>
   </header>
 
@@ -874,6 +893,7 @@ footer b{color:var(--ui-ink-2)}
   /* 布局 */
   --ui-content-max:520px; --ui-gutter:16px; --ui-tap-min:44px; --ui-row-min:48px;
   --ui-knob:#FFFFFF;
+  --ui-overlay:rgba(16,20,26,.38); /* 弹层遮罩 */
 
   /* 字体阶梯（可选，供大字模式覆盖） */
   --ui-fs-display:38px; --ui-fs-title:28px; --ui-fs-h2:17px;
@@ -888,6 +908,21 @@ footer b{color:var(--ui-ink-2)}
   --ui-shadow-card:0 1px 2px rgba(16,20,26,.02),0 10px 30px rgba(16,20,26,.05);
   --ui-shadow-lg:0 20px 50px rgba(16,20,26,.14);
   --ui-glass-shadow:0 8px 28px rgba(16,20,26,.12),0 0 0 1px color-mix(in srgb,var(--ui-line) 70%,transparent);
+
+  /* 动效五条曲线（与 references/motion.md 一致） */
+  --ui-ease-standard:cubic-bezier(.2,.8,.2,1);
+  --ui-ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ui-ease-decelerate:cubic-bezier(.22,1,.36,1);
+  --ui-ease-indicator:cubic-bezier(.3,1.25,.45,1);
+  --ui-ease-pop:cubic-bezier(.22,1.18,.34,1);
+
+  /* 动效八档时长 */
+  --ui-dur-press:.1s; --ui-dur-fast:.25s; --ui-dur-base:.3s; --ui-dur-page:.32s;
+  --ui-dur-subpage:.38s; --ui-dur-spring:.42s; --ui-dur-sheet:.46s; --ui-dur-enter:.5s;
+
+  /* 层级七档 */
+  --ui-z-base:0; --ui-z-raised:1; --ui-z-sticky:10; --ui-z-tabbar:20;
+  --ui-z-overlay:40; --ui-z-modal:50; --ui-z-toast:60;
 }
 
 /* ===== 深色主题 ===== */
@@ -910,6 +945,7 @@ footer b{color:var(--ui-ink-2)}
   --ui-alert-soft:#4C312C; --ui-alert-ink:#E89A86;
 
   --ui-knob:#FFFFFF;
+  --ui-overlay:rgba(0,0,0,.55); /* 深色遮罩 */
   --ui-shadow-sm:0 2px 8px rgba(0,0,0,.22);
   --ui-shadow-md:0 10px 30px rgba(0,0,0,.30);
   --ui-shadow-card:0 1px 2px rgba(0,0,0,.22),0 10px 30px rgba(0,0,0,.24);
@@ -994,8 +1030,54 @@ html[data-bigfont]{
     </div>
   </section>
 
+  <!-- 12 网页与安卓 -->
+  <section class="sec" id="platform">
+    <div class="sec-head"><span class="idx">12</span><h2>网页与安卓</h2><span class="desc">同一套令牌，只分化交互</span></div>
+    <div class="card">
+      <div class="sub-h" style="margin-top:0">八个场景的平台差异</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>场景</th><th>网页端</th><th>安卓（WebView 壳 / Compose）</th></tr></thead>
+          <tbody>
+            <tr><td>导航</td><td>底栏胶囊 3–5 项，点页签左右位移 24px，hash 可直达</td><td>壳不加自己的标题栏 / 底栏；安全区交给 <code>env(safe-area-inset-*)</code>；Compose 自绘 62 高胶囊</td></tr>
+            <tr><td>返回</td><td>浏览器返回；二级页 <code>.sc-back</code> 逐级返回；<code>Esc</code> 关弹层</td><td>系统返回键 → <code>window.dsBack()</code>：弹层关闭 → 二级页上一级 → 一级页退出</td></tr>
+            <tr><td>长列表</td><td>骨架用 <code>surface-muted</code> 色块；距底 300px 预取；「加载更多」</td><td>同网页；<code>overscroll-behavior-y: contain</code>；关掉边缘光晕</td></tr>
+            <tr><td>表单提交</td><td><code>Enter</code> 提交；提交中禁用且宽度不变；错误行内说明 + 顶部汇总</td><td><code>adjustResize</code> 避让键盘；失败不弹原生 Alert；输入框不用 <code>position: fixed</code></td></tr>
+            <tr><td>删除确认</td><td>优先「移除 + 8s 撤销」；不可恢复用 <code>.sc-sheet</code> + <code>.sc-btn-warn</code>，点遮罩不关</td><td>返回键等同取消；Compose 用 AlertDialog 两按钮，<code>warnInk</code> 字，不用满屏红</td></tr>
+            <tr><td>弹窗</td><td><code>.sc-sheet</code> 0.46s 轻弹上滑；遮罩 <code>--ui-overlay</code>；移焦还焦</td><td>返回键先关弹层；打开时锁页面滚动；Compose ModalBottomSheet 顶角 32</td></tr>
+            <tr><td>底部操作栏</td><td>主操作放内容末尾；吸底条高 56 + 安全区；一屏一个主按钮</td><td>底部留 96 给底栏；用 <code>env(safe-area-inset-bottom)</code>；主按钮 ≥ 48</td></tr>
+            <tr><td>手势</td><td>只依赖点击与键盘；不做横滑关键操作</td><td>系统返回手势优先，不做横滑切页签；<code>touch-action: manipulation</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <div class="sub-h" style="margin-top:0">安卓 WebView 壳要点</div>
+        <ul class="checklist" style="grid-template-columns:1fr">
+          <li><span>viewport 加 <code>viewport-fit=cover</code>；窗口背景取 <code>--ui-bg</code> 防白闪</span></li>
+          <li><span><code>textZoom=100</code>；系统 fontScale ≥ 1.15 时给 html 加 <code>data-bigfont</code></span></li>
+          <li><span>关闭 <code>setForceDark</code>；深色用 <code>data-theme</code> 或 <code>prefers-color-scheme</code></span></li>
+          <li><span>返回键交给 <code>window.dsBack()</code>，返回 true 才消费</span></li>
+          <li><span>无边缘光晕；关闭双指缩放；零外部请求</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="sub-h" style="margin-top:0">令牌两端一致</div>
+        <p class="note" style="margin:0 0 10px">网页用 <code class="mono">--ui-*</code>，安卓用 <code class="mono">android/DSTheme.kt</code>（DSColor / DSSpace / DSRadius / DSType / DSMotion）；改完令牌跑校验：</p>
+        <div class="codebox" style="max-height:none">
+          <pre>node scripts/check-tokens.mjs
+node scripts/check-android.mjs
+node scripts/contrast.mjs
+node scripts/audit.mjs 页面</pre>
+        </div>
+      </div>
+    </div>
+    <p class="note">完整矩阵与理由见 <code class="mono">references/platforms.md</code>；壳配置与最小壳代码见 <code class="mono">references/android.md</code>；提示词模板见 <code class="mono">references/prompts.md</code>。Google DESIGN.md 兼容入口见仓库根目录 <code class="mono">DESIGN.md</code>。</p>
+  </section>
+
   <footer>
-    <b>柔和卡片 · 通用设计规范 v1.1</b>
+    <b>柔和卡片 · 通用设计规范 v2.0</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>

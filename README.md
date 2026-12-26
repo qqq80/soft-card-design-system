@@ -1,10 +1,12 @@
-# 柔和卡片 · 通用 UI 设计规范
+# 柔和卡片 · 网页与安卓通用 UI 设计规范
 
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
-不绑定任何业务，适用于 Web、PWA、移动端 H5 与桌面端轻应用；换项目时只需替换一组主色，其余全部沿用。v1.1 起，本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**：有入口 `SKILL.md`、分册参考、组件样式表、示例页、校验脚本与评审用例。
+不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
+
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、以及 Google DESIGN.md 兼容入口 `DESIGN.md`。
 
 - 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v1.1**（2026-12）
+- 当前版本：**v2.0**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -13,18 +15,21 @@
 
 | 文件 | 作用 |
 |---|---|
-| `SKILL.md` | **AI 代理入口**：模式（评审 / 改进 / 新建 / 审计 / 换肤）、参考索引、使用规则、红线、常用命令 |
+| `SKILL.md` | **AI 代理入口**：模式（评审 / 改进 / 新建 / 安卓 / 审计 / 换肤 / 提示词）、参考索引、使用规则、红线、常用命令 |
+| `DESIGN.md` | **Google DESIGN.md（alpha）兼容入口**：YAML 令牌 + 固定章节，可 `npx @google/design.md lint` 校验并 `export` 为 CSS 变量 / Tailwind / DTCG |
 | `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
-| `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。11 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
-| `tokens.css` | 全部设计令牌（**唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 56 条 `--ui-*` 变量，可直接复制进项目 |
-| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；全部走 `var(--ui-*)`，不写死颜色 |
+| `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。12 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
+| `tokens.css` | 全部设计令牌（**唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **77** 条 `--ui-*` 变量（含遮罩、5 条曲线、8 档时长、7 档层级），可直接复制进项目 |
+| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；全部走 `var(--ui-*)` 与动效令牌，不写死颜色与曲线 |
+| `android/DSTheme.kt` | 安卓令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应 |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
-| `references/` | 评审与实现用的分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`review.md`、`build.md`、`audit.md`、`checklists.md` |
+| `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`prompts.md`（提示词）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
 | `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
 | `scripts/check-tokens.mjs` | 令牌一致性：`tokens.css` ↔ `index.html` 内联与 `#tokenCode` ↔ `references/tokens.md` 颜色表；组件与示例页不得写死颜色 |
+| `scripts/check-android.mjs` | 安卓映射一致性：`tokens.css` ↔ `android/DSTheme.kt`（颜色含遮罩 ARGB、间距、圆角、字号、动效时长与曲线） |
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
-| `evals/cases.json` | 10 条中文评审 / 新建 / 审计 / 改进用例（含期望与禁止项） |
+| `evals/cases.json` | 12 条中文评审 / 新建 / 审计 / 改进 / 安卓用例（含期望与禁止项） |
 | `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
 `scripts/*.test.mjs` 是上述脚本的 `node --test` 自测。
@@ -33,9 +38,11 @@
 
 ### 1. 人读
 
-浏览器直接打开 `index.html`（或在线 Pages）。先看 01 原则与 06 组件；要落地看 10；要评审看 11。
+浏览器直接打开 `index.html`（或在线 Pages）。先看 01 原则与 06 组件；要落地看 10；要评审看 11；做安卓看 12。
 
 ### 2. 用到项目里
+
+**网页 / H5**
 
 1. **复制两个文件** — `tokens.css`、`soft-card.css` 放进项目；`tokens.css` 在前，`soft-card.css` 在后。`--ui-*` 前缀可保留，也可全局改名。
 2. **换主色** — 只替换 5 个值，浅色与深色各一套：
@@ -52,10 +59,17 @@
 3. **拼三件套** — 页面 = 大标题页头（`.sc-head`）+ 28 圆角卡片（`.sc-card`）+ 底部悬浮胶囊（`.sc-tabbar`，高 62、圆角 31）；其余组件按 `references/components.md` 用 `.sc-*` 类。整页骨架照抄 `examples/example.html`。
 4. **按清单验收** — `references/checklists.md`：字号下限 12px、触控区 ≥ 44px、对比度（正文 ≥ 4.5:1，图形 ≥ 3:1）、减弱动态、深色与大字在 320px 下不溢出。
 
+**安卓**
+
+1. **WebView 壳（默认）** — 页面仍是同一份单文件 HTML；按 `references/android.md` 配壳：`viewport-fit=cover`、边缘到边、`textZoom=100` + `data-bigfont`、关闭 `setForceDark`、返回键转给 `window.dsBack()`、关掉边缘光晕与双指缩放。
+2. **Compose 原生（可选）** — 复制 `android/DSTheme.kt` 进项目，令牌用 `dsColors()` / `DSSpace` / `DSRadius` / `DSType` / `DSMotion`；改完跑 `node scripts/check-android.mjs`。
+3. **平台差异** — 导航、返回、长列表、表单、删除确认、弹窗、底部操作栏、手势 8 个场景的网页 / 安卓分工见 `references/platforms.md`。
+
 ### 3. 给 AI 代理用
 
 - 把本仓库作为 Agent Skill 目录：入口 `SKILL.md`（`name: soft-card-design`），参考按需从 `references/` 加载。支持 Git submodule、直接复制目录，或把 `SKILL.md` 路径写进项目的代理规则文件（`AGENTS.md` 等）。
-- 代理会做的事：按 `references/review.md` 出带评分卡的评审；按 `references/build.md` 写页面；按 `references/audit.md` 查代码；改色后跑 `scripts/contrast.mjs`。
+- 也可以用 `DESIGN.md`：任何支持 Google DESIGN.md 的工具可 `npx @google/design.md lint DESIGN.md`、`export`；提示词模板在 `references/prompts.md`。
+- 代理会做的事：按 `references/review.md` 出带评分卡的评审；按 `references/build.md` 写页面；按 `references/android.md` 配壳与写 `dsBack()`；按 `references/audit.md` 查代码；改色后跑 `scripts/contrast.mjs` 与 `scripts/check-android.mjs`。
 - `evals/cases.json` 可当作回归清单，对比「不带规范 / 带规范」两次答案。
 
 ## 必须守住的约定
@@ -63,22 +77,35 @@
 - 颜色一律走 `var(--ui-*)`，不写死色值；深色主题只替换令牌，不为深色单独写样式。
 - 强调色只有一个（主色）；金色只用于荣誉/提示，暖色只用于警示与错误。
 - 卡片不描边、不重投影；用留白和 28 圆角分组，卡片间距 12px。
-- 圆角只有四档：12 / 16 / 28 / 999；间距走 4px 网格。
-- 动效只解释因果：页面按方向滑入、指示器跟手、按压回弹；全部可被 `prefers-reduced-motion` 关闭。
+- 圆角只有四档：12 / 16 / 28 / 999（按钮 24、输入 18、横幅 22、弹层顶角 32 为固定派生）；间距走 4px 网格。
+- 动效只解释因果：只用 `transform` / `opacity` 与 `--ui-dur-*` / `--ui-ease-*` 令牌；全部可被 `prefers-reduced-motion` 关闭。
 - 底栏常驻，不因滚动收缩、隐藏或改变高度。
 - 克制、不制造焦虑：不用大红大叉，不用闪动倒数，错误用浅暖底 + 深暖字说明原因。
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
+- 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android`。
+- 安卓页面必须逐级返回（`window.dsBack()`），系统字体放大只切 `data-bigfont`，深色不强制反色。
 
 ## 自检命令
 
 ```bash
-node scripts/contrast.mjs                       # tokens.css 全部配对（54 对）
+node scripts/contrast.mjs                      # tokens.css 全部配对（54 对）
 node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
-node scripts/check-tokens.mjs                  # 令牌与文档一致
+node scripts/check-tokens.mjs                  # tokens.css ↔ index.html ↔ tokens.md
+node scripts/check-android.mjs                 # tokens.css ↔ android/DSTheme.kt
 node scripts/check-refs.mjs                    # 引用与路径
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
 node --test scripts/*.test.mjs                 # 脚本自测
+npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验（0 error）
 ```
+
+## v2.0 改了什么
+
+- **网页 + 安卓双端**：新增 `references/platforms.md`（8 场景差异矩阵）、`references/android.md`（WebView 壳配置清单、返回键约定、最小壳代码、Compose 对照、验收清单）、`references/prompts.md`（网页端 / 安卓端提示词模板）；
+- **令牌扩容 56 → 77**：新增遮罩 `--ui-overlay`、5 条缓动曲线 `--ui-ease-*`、8 档时长 `--ui-dur-*`、7 档层级 `--ui-z-*`；`soft-card.css` 中写死的曲线、时长、`z-index` 全部改为令牌引用；
+- **安卓令牌映射**：新增 `android/DSTheme.kt`（Compose）与 `scripts/check-android.mjs`（6 项一致性校验 + 自测），改令牌必须两端同步；
+- **Google DESIGN.md 兼容入口**：新增 `DESIGN.md`，`npx @google/design.md lint` 0 error，可 export；
+- **规范页升 12 章**：新增第 12 章「网页与安卓」，顶栏加锚点，版本号 v2.0；
+- **技能入口升级**：`SKILL.md` 增 Android / Prompt 模式、对齐平台差异与安卓红线；`evals/cases.json` 加 2 条安卓用例；README / AGENTS 同步改动约定。
 
 ## v1.1 改了什么
 

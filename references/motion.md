@@ -4,6 +4,8 @@
 
 ## 五条曲线
 
+曲线与时长已令牌化：曲线为 `--ui-ease-*`、时长为 `--ui-dur-*`（见 `references/tokens.md › 动效与层级`）。组件与页面统一引用令牌，不重复写 `cubic-bezier(...)`；安卓 Compose 端对应 `android/DSTheme.kt` 的 `DSMotion`。
+
 | 名称 | 曲线 | 用途 |
 |---|---|---|
 | 标准缓出 standard | `cubic-bezier(.2,.8,.2,1)` | 默认：位移、淡入淡出、内容切换、页切换、卡片入场 |

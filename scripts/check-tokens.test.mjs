@@ -9,10 +9,13 @@ test('仓库当前令牌检查全部通过', () => {
   assert.deepEqual(checks.filter((c) => !c.ok), []);
 });
 
-test('tokens.css 含 56 条令牌', () => {
+test('tokens.css 含 77 条令牌', () => {
   const { light, dark, bigfont } = loadTokensCss();
-  assert.equal(Object.keys(light).length, 56);
-  assert.equal(Object.keys(dark).length, 33);
+  assert.equal(Object.keys(light).length, 77);
+  assert.equal(Object.keys(dark).length, 34);
+  assert.equal(light['--ui-ease-standard'], 'cubic-bezier(.2,.8,.2,1)');
+  assert.equal(light['--ui-overlay'], 'rgba(16,20,26,.38)');
+  assert.equal(light['--ui-z-toast'], '60');
   assert.equal(Object.keys(bigfont).length, 6);
   assert.equal(light['--ui-knob'], '#FFFFFF');
 });

@@ -28,7 +28,7 @@
   background:
     radial-gradient(120% 50% at 50% 0%, var(--ui-bg-soft) 0%, var(--ui-bg) 55%) no-repeat,
     var(--ui-bg);
-  transition: background .35s ease, color .35s ease;
+  transition: background var(--ui-dur-page) ease, color var(--ui-dur-page) ease;
 }
 
 .sc-wrap {
@@ -71,13 +71,13 @@
   border: 0;
   cursor: pointer;
   font-family: inherit;
-  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+  transition: transform var(--ui-dur-base) var(--ui-ease-spring), box-shadow var(--ui-dur-fast);
 }
 .sc-btn-primary:active,
 .sc-btn-ghost:active,
 .sc-btn-warn:active {
   transform: scale(.95);
-  transition: transform .1s cubic-bezier(.2,.8,.2,1);
+  transition: transform var(--ui-dur-press) var(--ui-ease-standard);
 }
 .sc-btn-primary {
   min-height: 48px;
@@ -120,9 +120,9 @@
   border-radius: var(--ui-radius-full);
   background: var(--ui-surface-muted);
   color: var(--ui-ink-2);
-  transition: transform .3s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s;
+  transition: transform var(--ui-dur-base) var(--ui-ease-spring), background var(--ui-dur-fast), color var(--ui-dur-fast);
 }
-.sc-chip:active { transform: scale(.95); transition: transform .1s; }
+.sc-chip:active { transform: scale(.95); transition: transform var(--ui-dur-press); }
 .sc-chip.on {
   background: var(--ui-primary-strong);
   color: var(--ui-on-primary);
@@ -193,7 +193,7 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--ui-ink-3);
-  transition: background .25s, color .25s, box-shadow .25s;
+  transition: background var(--ui-dur-fast), color var(--ui-dur-fast), box-shadow var(--ui-dur-fast);
 }
 .sc-seg button.active {
   background: var(--ui-surface);
@@ -212,7 +212,7 @@
   border-radius: var(--ui-radius-full);
   background: var(--ui-line);
   cursor: pointer;
-  transition: background .25s;
+  transition: background var(--ui-dur-fast);
 }
 .sc-switch::after {
   content: "";
@@ -224,7 +224,7 @@
   border-radius: 50%;
   background: var(--ui-knob);
   box-shadow: 0 2px 5px color-mix(in srgb, var(--ui-ink) 18%, transparent);
-  transition: transform .42s cubic-bezier(.34,1.56,.64,1);
+  transition: transform var(--ui-dur-spring) var(--ui-ease-spring);
 }
 .sc-switch[aria-checked="true"] { background: var(--ui-primary); }
 .sc-switch[aria-checked="true"]::after { transform: translateX(18px); }
@@ -266,10 +266,10 @@
   font-family: inherit;
   color: inherit;
   cursor: pointer;
-  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  transition: transform var(--ui-dur-base) var(--ui-ease-spring);
 }
 .sc-row:last-child { border-bottom: 0; }
-.sc-row:active { transform: scale(.985); transition: transform .1s cubic-bezier(.2,.8,.2,1); }
+.sc-row:active { transform: scale(.985); transition: transform var(--ui-dur-press) var(--ui-ease-standard); }
 .sc-r-ico {
   flex: none;
   width: 34px;
@@ -309,7 +309,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: .7;
-  transition: transform .34s cubic-bezier(.34,1.56,.64,1);
+  transition: transform var(--ui-dur-base) var(--ui-ease-spring);
 }
 .sc-row:active .sc-chev { transform: translateX(3px); }
 
@@ -379,13 +379,13 @@
   height: 46px;
   border-radius: 23px;
   background: var(--ui-primary-soft);
-  z-index: 0;
+  z-index: var(--ui-z-base);
   pointer-events: none;
-  transition: left .42s cubic-bezier(.3,1.25,.45,1), width .42s cubic-bezier(.3,1.25,.45,1);
+  transition: left var(--ui-dur-spring) var(--ui-ease-indicator), width var(--ui-dur-spring) var(--ui-ease-indicator);
 }
 .sc-tabbar button {
   position: relative;
-  z-index: 1;
+  z-index: var(--ui-z-raised);
   flex: 1;
   height: 46px;
   margin: 0 2px;
@@ -404,7 +404,7 @@
   font-weight: 600;
   letter-spacing: .02em;
   color: var(--ui-ink-3);
-  transition: color .2s, transform .2s;
+  transition: color var(--ui-dur-fast), transform var(--ui-dur-fast);
 }
 .sc-tabbar button svg {
   width: 21px;
@@ -416,7 +416,7 @@
   stroke-linejoin: round;
 }
 .sc-tabbar button.active { color: var(--ui-primary-strong); font-weight: 700; }
-.sc-tabbar button.active svg { animation: scTabPop .5s cubic-bezier(.34,1.56,.64,1); }
+.sc-tabbar button.active svg { animation: scTabPop var(--ui-dur-enter) var(--ui-ease-spring); }
 .sc-tabbar button:active { transform: scale(.94); }
 
 @keyframes scTabPop {

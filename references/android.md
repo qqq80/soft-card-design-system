@@ -1,0 +1,143 @@
+# 安卓端落地：WebView 壳与 Compose
+
+安卓端不重新定义视觉：令牌、组件、动效全部沿用 `tokens.css` 与 `soft-card.css`（或 `android/DSTheme.kt`）。本文只规定**安卓系统如何接入这套页面**。
+
+## 两条路线
+
+| 路线 | 适用 | 做法 | 校验 |
+|---|---|---|---|
+| **WebView 壳**（默认） | 单文件 HTML 装进 APK，如清心记、鑫乐关心 | APK 里放 `assets/app/index.html`，壳只做容器与系统集成 | 本文清单 + `node scripts/audit.mjs` |
+| **Compose 原生**（可选） | 需要原生控件、原生性能的页面 | 令牌取 `android/DSTheme.kt`，组件按令牌自绘 | `node scripts/check-android.mjs` |
+
+两条路线可以并存（壳内页面 + 少量原生页），但必须使用同一套令牌值。
+
+## WebView 壳职责
+
+- 壳是**容器**：不注入自己的标题栏、底栏、启动页文字或主题色；页面长什么样由 HTML 决定。
+- 壳负责系统集成：状态栏 / 导航栏外观、返回键、字体缩放、深色主题同步、安全区、键盘避让、窗口背景。
+- 页面负责视觉与交互：`.sc-*` 组件、底栏、弹层、`window.dsBack()` 钩子。
+
+## 壳配置清单
+
+| 项 | 要求 | 原因 |
+|---|---|---|
+| 页面 viewport | `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` | 让 `env(safe-area-inset-*)` 生效，否则底栏会贴到手势条上 |
+| 色彩模式声明 | `<meta name="color-scheme" content="light dark">` | 系统控件与滚动条跟随深浅 |
+| 边缘到边 | `WindowCompat.setDecorFitsSystemWindows(window, false)`；系统栏透明 | 页面背景铺满屏幕，内容不被状态栏遮挡 |
+| 安全区 | 顶 `padding-top: env(safe-area-inset-top)`；底栏 `bottom: calc(14px + env(safe-area-inset-bottom))`；页面底部留 96 | 避开状态栏与手势导航条 |
+| 状态栏图标 | 浅色主题 `isAppearanceLightStatusBars = true`，深色为 `false`；导航栏图标同理 | 浅底用深色图标，深底用浅色图标 |
+| 窗口背景 | 启动时窗口背景 = `#F4F6F5`（深色 `#0F1210`）；WebView `setBackgroundColor` 同色 | 消除冷启动白闪与深色模式闪白 |
+| 深色主题 | 不用 `WebSettings.setForceDark`（禁止强制反色）；用系统 `uiMode` 或 `prefers-color-scheme` 设 `document.documentElement.dataset.theme`，与页面手动切换共用同一令牌 | 强制反色会破坏对比度与阴影层级 |
+| 字体缩放 | `settings.textZoom = 100`；`fontScale ≥ 1.15` 时给 `<html>` 加 `data-bigfont`，`< 1.15` 时移除 | 大字模式只放大 `--ui-fs-*`（约 +15%）；任由 WebView 放大 40% 会撑破卡片与底栏 |
+| 返回键 | `OnBackPressedDispatcher` → 执行 `window.dsBack()`，返回 `true` 才消费，否则退出 | 弹层、二级页逐级返回，不直接退出应用 |
+| 键盘 | `android:windowSoftInputMode="adjustResize"`；页面用 `flex` 布局，不用 `position: fixed` 输入框 | 键盘弹起时收缩页面，输入框可见 |
+| 必开设置 | `javaScriptEnabled = true`、`domStorageEnabled = true` | 交互、主题与大字偏好需要 localStorage |
+| 关闭缩放 | `setSupportZoom(false)`、`builtInZoomControls = false`、`displayZoomControls = false` | 页面自己按 320–520 布局；避免双指缩放破坏圆角与固定底栏 |
+| 滚动 | `overScrollMode = View.OVER_SCROLL_NEVER`；页面 `overscroll-behavior-y: contain` | 去掉 Android 边缘光晕，与克制风格一致 |
+| 权限 | 离线应用不申请网络、存储、定位；确需联网只加 `INTERNET` | 离线优先与隐私承诺 |
+| 无障碍 | 不禁用 WebView 无障碍（让 TalkBack 读 `aria-label` / `role`）；触控热区 ≥ 44px，主要操作 ≥ 48px | 系统读屏可逐项朗读，手指可点中 |
+| 页面性能 | 只用 `transform` / `opacity` 动画（见 `references/motion.md`）；不加载外部字体与脚本 | 60fps 与离线可用 |
+
+## 返回键约定
+
+页面必须提供全局函数 `window.dsBack()`，按以下顺序判断，返回布尔值：
+
+| 页面状态 | `dsBack()` 行为 | 返回 |
+|---|---|---|
+| 弹层（`.sc-sheet`）打开 | 关闭弹层，焦点还原到触发按钮 | `true` |
+| 当前在二级页（`.sc-subhead`） | 回到上一级页面（不跳回首页） | `true` |
+| 一级页 | 不处理 | `false` |
+
+```js
+// 页面内的最小实现示例（按项目自己的弹层 / 二级页状态改写）
+window.dsBack = function () {
+  if (typeof closeSheet === 'function' && closeSheet()) return true; // 关弹层
+  if (typeof goBack === 'function' && goBack()) return true;         // 回上一级
+  return false;                                                      // 交给系统退出
+};
+```
+
+- 壳只认返回值字符串 `"true"`；不要用 `prompt()` 弹原生对话框。
+- 破坏性确认弹层同样响应返回键，等同「取消」，不直接确认。
+
+## 最小壳代码
+
+```kotlin
+package design.softcard.shell
+
+import android.annotation.SuppressLint
+import android.os.Bundle
+import android.view.View
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
+
+class MainActivity : ComponentActivity() {
+    private lateinit var web: WebView
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+
+        web = WebView(this).apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.textZoom = 100            // 大字走 data-bigfont，不靠 textZoom
+            settings.setSupportZoom(false)
+            settings.builtInZoomControls = false
+            settings.displayZoomControls = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+            setBackgroundColor(0xFFF4F6F5.toInt()) // 与 --ui-bg 浅色一致，防白闪
+            webViewClient = WebViewClient()
+            loadUrl("file:///android_asset/app/index.html")
+        }
+        setContentView(web)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                web.evaluateJavascript("window.dsBack ? String(window.dsBack()) : 'false'") { result ->
+                    if (result != "\"true\"") finish()
+                }
+            }
+        })
+    }
+}
+```
+
+- 布局文件里给 WebView 设 `android:fitsSystemWindows="false"`，宽高 `match_parent`。
+- 系统字体变化时（`onConfigurationChanged`）补一句：`fontScale >= 1.15` → `document.documentElement.setAttribute('data-bigfont','')`，否则 `removeAttribute('data-bigfont')`。
+- 深色切换同理：`document.documentElement.dataset.theme = isDark ? 'dark' : 'light'`，或在页面里只靠 `@media (prefers-color-scheme: dark)` 跟随（两者选一，不混用）。
+
+## Compose 原生（可选）
+
+令牌对象在 `android/DSTheme.kt`，与 `tokens.css` 一一对应；改完令牌跑 `node scripts/check-android.mjs`。
+
+| 页面元素 | Compose 写法（取 `val c = dsColors()`） |
+|---|---|
+| 页面底 | `Surface(color = c.bg) { ... }` + 内容列 `padding(horizontal = DSSpace.gutter)` |
+| 卡片 | `Surface(shape = RoundedCornerShape(DSRadius.lg), color = c.surface, shadowElevation = 6.dp) { Column(Modifier.padding(18.dp, 20.dp)) }` |
+| 主按钮 | `Button(onClick, shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = c.primaryStrong, contentColor = c.onPrimary)) { Text("保存", style = DSType.body) }`，最小高 48dp |
+| 次按钮 | `FilledTonalButton(shape = CircleShape, colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.surfaceMuted, contentColor = c.ink2))` |
+| 底栏 | 自绘 `Surface(shape = RoundedCornerShape(31.dp), color = c.surface.copy(alpha = .8f))` 高 62dp；不用 Material `NavigationBar` |
+| 弹层 | `ModalBottomSheet(shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp), containerColor = c.surface, scrimColor = c.overlay)` |
+| 动效 | `tween(DSMotion.page, easing = DSMotion.easeStandard)`；回弹用 `easing = DSMotion.easeSpring`；系统「移除动画」开启时直接切到终态 |
+| 大字 | 读 `LocalDensity.current.fontScale`；≥ 1.15 时字号乘 1.15（对应 `data-bigfont`），圆角、间距、底栏高度不变 |
+
+## 验收清单
+
+- [ ] 返回键逐级返回：弹层 → 关闭；二级页 → 上一级；一级页 → 退出
+- [ ] 系统字体调到 1.3 后页面进入大字模式，320px 宽无横向滚动、无文字裁切
+- [ ] 系统深色切换后页面跟随，无白底闪烁；状态栏图标颜色正确
+- [ ] 边缘到边：底栏位于手势条上方 14px，内容不被状态栏遮挡
+- [ ] 键盘弹起时输入框可见，提交按钮不被遮住
+- [ ] 无边缘光晕；双指无法缩放页面；`localStorage` 可持久化
+- [ ] 点击热区 ≥ 44px，主要操作 ≥ 48px；TalkBack 能读出图标按钮名称
+- [ ] `node scripts/audit.mjs` 对页面 HTML 无 P0；`node scripts/check-android.mjs` 通过（用了 Compose 令牌时）

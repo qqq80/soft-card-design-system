@@ -42,12 +42,14 @@
 | `--ui-alert-soft` | `#F4DFD9` | `#4C312C` | 异常、失败、错误的浅底 |
 | `--ui-alert-ink` | `#A34B35` | `#E89A86` | 异常、失败、错误的文字 |
 | `--ui-knob` | `#FFFFFF` | `#FFFFFF` | 开关圆点等中性小件 |
+| `--ui-overlay` | `rgba(16,20,26,.38)` | `rgba(0,0,0,.55)` | 弹层 / 二级页遮罩（可叠 `blur(8px)`）；不用于卡片或正文 |
 
 规则：
 
 - 颜色一律写 `var(--ui-*)`，组件和页面样式不出现 hex / rgb / hsl 字面量。工具类阴影允许用 `color-mix` 从令牌派生。
 - 主色只有一组：`primary`（图形）→ `primary-strong`（文字/按钮）→ `primary-soft`（底）。不要在 `primary` 上放 15px 正文：浅色下仅 3.35:1（推导，见下）。
 - `heat-*` 只表示数量/程度；失败和异常走 `alert-soft` + `alert-ink`，不用色阶或纯红表达。
+- 遮罩只走 `--ui-overlay`（浅色 38% 墨、深色 55% 黑）；弹层内文字与按钮仍用表面令牌，不要为遮罩单独写半透明色。
 - 深色主题只换令牌，不重写组件样式；深色主色提亮，`on-primary` 改为深墨。
 
 ## 换主色的算法
@@ -62,11 +64,45 @@
 | `--ui-primary-soft` | 选中底、图标底、横幅底 | 与 `primary-strong` 文字 ≥ 4.5:1（浅色需很浅，深色需很暗） |
 | `--ui-on-primary` | 主色底上的文字 | 浅色通常 `#FFFFFF`，深色取深墨（如 `#08130E`） |
 
-同时更新 `--ui-focus`（深色可同 `primary-2`）和 `--ui-heat-*`、`--ui-gold`、`--ui-warn`、`--ui-info` 的对应档，再跑：
+同时更新 `--ui-focus`（深色可同 `primary-2`）和 `--ui-heat-*`、`--ui-gold`、`--ui-warn`、`--ui-info` 的对应档，并把新色值同步进 `android/DSTheme.kt`（深浅两套），再跑：
 
 ```bash
 node scripts/contrast.mjs
+node scripts/check-android.mjs
 ```
+
+## 动效与层级
+
+动效令牌只负责「曲线 + 时长」两件事，`soft-card.css` 与页面自定义动画都引用它们；语义与场景见 `references/motion.md`。
+
+| 令牌 | 值 | 用途 |
+|---|---|---|
+| `--ui-ease-standard` | `cubic-bezier(.2,.8,.2,1)` | 默认：位移、淡入淡出、内容切换、页切换、卡片入场 |
+| `--ui-ease-spring` | `cubic-bezier(.34,1.56,.64,1)` | 按压松手回弹、开关圆点、图标弹跳、折叠箭头 |
+| `--ui-ease-decelerate` | `cubic-bezier(.22,1,.36,1)` | 整页级滑入（二级页），尾巴更长更稳 |
+| `--ui-ease-indicator` | `cubic-bezier(.3,1.25,.45,1)` | 底栏指示器位移与宽度 |
+| `--ui-ease-pop` | `cubic-bezier(.22,1.18,.34,1)` | 底部弹层、顶部浮现胶囊 |
+| `--ui-dur-press` | `.1s` | 按压缩小到 0.95 / 0.985 |
+| `--ui-dur-fast` | `.25s` | 颜色、背景、阴影等轻过渡 |
+| `--ui-dur-base` | `.3s` | 组件回弹、内容切换、折叠展开 |
+| `--ui-dur-page` | `.32s` | 页头底色过渡、一级页切换 |
+| `--ui-dur-subpage` | `.38s` | 二级页滑入 |
+| `--ui-dur-spring` | `.42s` | 松手回弹、指示器、开关圆点 |
+| `--ui-dur-sheet` | `.46s` | 底部弹层上滑 |
+| `--ui-dur-enter` | `.5s` | 卡片入场、页签图标选中弹一次 |
+
+| 令牌 | 值 | 用途 |
+|---|---|---|
+| `--ui-z-base` | `0` | 普通内容、指示器底层 |
+| `--ui-z-raised` | `1` | 压在指示器上的页签按钮等 |
+| `--ui-z-sticky` | `10` | 吸顶条、顶栏页名胶囊 |
+| `--ui-z-tabbar` | `20` | 悬浮底栏外壳 |
+| `--ui-z-overlay` | `40` | 弹层遮罩 |
+| `--ui-z-modal` | `50` | 弹层 / 二级页 |
+| `--ui-z-toast` | `60` | Toast |
+
+- 只允许使用这七档层级，不写 `z-index: 9999`；同层元素不靠加大 z-index 抢位置。
+- 安卓端：`android/DSTheme.kt` 的 `DSMotion` 与本表的时长、曲线一一对应（秒 → 毫秒）；改完跑 `node scripts/check-android.mjs`。
 
 ## 字阶
 
