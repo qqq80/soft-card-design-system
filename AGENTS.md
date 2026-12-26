@@ -44,6 +44,16 @@
 
 4. 涉及视觉改动时同步 `examples/example.html` 与 `soft-card.css`，并跑 `node scripts/check-css.mjs`（不得写死圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index`）；改了 `DESIGN.md` 再跑 `npx @google/design.md lint DESIGN.md`；新增用例写进 `evals/cases.json`。新增组件 / 动效前先查 `references/upstream.md` 与现有组件，不造轮子；从上游取用只把提炼后的规则写进本仓库，不复制上游文件。
 
+## 分支与发布
+
+`main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不频繁发版**：日常改动都在分支上提交与推送，攒够一版再合入 `main`。
+
+1. **开分支**：从最新 `main` 切出，一版一条（如 `feat/v3.4`）。切之前同步本地 `main`：不在 `main` 分支时跑 `git fetch origin main:main`，再 `git switch -c feat/v3.4`。
+2. **开发中**：在分支上随时 commit / push（`git push -u origin feat/v3.4`）。推分支**不会**更新线上页面，可放心把分支推送当远端备份，也可在分支上强推整理提交。
+3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-refs` / `node --test` / `npx @google/design.md lint DESIGN.md`），全绿才继续。
+4. **合入 `main`**：个人项目直接快进 `git push origin HEAD:main`，或开 PR 合并；**禁止强推 `main`**。推上去即发版，Actions 完成后 1–2 分钟 GitHub Pages 自动重建上线。
+5. **收尾**：打标签 `git tag vX.Y && git push origin vX.Y`；分支可留可删；顺手把本地 `main` 指到最新（`git branch -f main HEAD`，不在 `main` 分支时）。
+
 ## 许可
 
 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。使用、分发与衍生前请先读 `LICENSE`。

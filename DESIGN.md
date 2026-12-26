@@ -618,4 +618,5 @@ components:
 5. **修改流程**：改 `tokens.css` → 同步 `index.html` 内联与 `#tokenCode`、`references/tokens.md` 颜色表、`android/DSTheme.kt` → 跑 `check-tokens`、`check-android`、`check-css`、`contrast`、`check-refs`、`node --test scripts/*.test.mjs`。禁止只改 CSS 不改令牌表。
 6. **生成后自检**：无裸 hex；无裸 px 颜色 / 圆角 / 间距；一屏一个主按钮；阴影只出现在卡片与浮层；动效只涉及 `transform` / `opacity` 且时长在五档内、曲线在三条内；有 `:focus-visible` 与禁用态；亮 / 暗 / 大字 / 320px 各看一次；无 emoji 与「确定 / 提交」式文案；安卓页面实现 `window.dsBack()` 与安全区。
 7. **缺现成风格 / 动效 / 流程 / 设计 Skill**：先查 `references/upstream.md` 去 Stringers 上游取现成（`design-md/<brand>/DESIGN.md`、`stringers.io/styles|motion|flows|skills`）；只抽参数与结构，映射到本文件令牌与红线，上游资产不入库。
-8. **版本**：`3.2.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
+8. **仓库改动与发版**：改本仓库时先在分支（`feat/*`）提交与推送，不直接改 `main`；一版做完、校验全过再合入 `main` 发版（Pages 从 `main` 构建），只快进不强推，发版打 tag（见 `AGENTS.md › 分支与发布`）。
+9. **版本**：`3.3.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
