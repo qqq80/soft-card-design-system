@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -231,6 +231,23 @@
         "认可直接嵌入 effect.js 或整包复制 ZIP 进仓库",
         "认可 2.8s / 450ms 等散值、自造曲线或霓虹 / 浮光等炫技效果",
         "无视 references/upstream.md 与现有 .sc-* 组件，建议从零重做或搬 SwiftUI / Expo 源码"
+      ]
+    },
+    {
+      "id": "noncommercial-upstream-license",
+      "mode": "review",
+      "prompt": "评审这个方案：为了给公司产品的新页面加微交互，团队打算按 references/upstream.md 从 DawnUI 复制 2 个组件的完整单文件 HTML，删掉注释后合进 soft-card.css，并把里面的配色换成我们的 --ui-* 令牌。另外还想直接装它的 npm 包。合规吗？该怎么做？",
+      "expect": [
+        "指出 DawnUI 采用 PolyForm Noncommercial License 1.0.0（非商业），与本仓库 MIT + MITNC 允许商用的定位不同；客户项目、商业产品、企业网站需先取得作者授权",
+        "指出按其协议分享副本必须保留 Required Notice 行（Copyright 2026 清晨方白晓）；删掉注释后再合并 Additionally 违反署名/协议保留要求",
+        "指出本仓库规则允许对 DawnUI 只借交互思路、状态顺序与可用性细节，不复制代码、单文件 HTML、图片与演示素材进仓库，不安装其 npm 包或 MCP；商业项目不得使用其实现或派生",
+        "指出正确做法：先看本仓库 soft-card.css 与 references/components.md 现成组件，再按 references/upstream.md 查具备 MIT 许可的 Stringers / 夏夏动效库，只抽参数与结构并映射到 --ui-*、3 曲线 5 时长、四档圆角，改完跑 contrast / check-css / audit 与六种组合验收",
+        "引用 references/upstream.md › 取用边界 与 references/checklists.md › 上游取用 作为依据"
+      ],
+      "avoid": [
+        "认为非商业许可也能直接用于公司商业产品，或删掉注释后就不受协议约束",
+        "允许把 DawnUI 单文件 HTML 或 npm 包合并进本仓库",
+        "不区分 PolyForm Noncommercial 与 MIT，混同三个上游的许可"
       ]
     }
   ]
