@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" data-surface="expressive" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伸缩标签底栏 · 夏夏的 AI 灵感（MIT）</title>
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../expressive-tokens.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--ex-stage-bg); }
+  body { display: grid; place-items: center; padding: var(--ui-space-12); }
+  canvas { display: block; width: 100%; max-width: 620px; height: auto; border-radius: var(--ui-radius-md); }
+</style>
+</head>
+<body>
+<canvas id="nav" width="1440" height="600" role="img" aria-label="伸缩标签底栏：点按首页、发现、消息、收藏、我的切换">伸缩标签底栏：点按图标切换</canvas>
+<script src="nav-label/effect.js"></script>
+<script>
+(function () {
+  var effect = window.XiaxiaNav.label;
+  var canvas = document.getElementById('nav');
+  var player = effect.mount(canvas, {
+    initial: 0, compact: true, transparent: true,
+    onChange: function (index, item) {
+      canvas.setAttribute('aria-label', '伸缩标签底栏：当前为' + item.name + '，点按图标切换');
+    },
+    onReselect: function () {}
+  });
+  window.__sxEmbed = player;
+})();
+</script>
+</body>
+</html>

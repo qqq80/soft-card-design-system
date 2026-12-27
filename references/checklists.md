@@ -87,6 +87,9 @@
 - [ ] 涉及 DawnUI 时只借交互思路，未复制代码 / 单文件 HTML / 素材；商业项目未取用其实现或派生，来源与 PolyForm 非商业许可已注明
 - [ ] 取用只抽参数 / 结构并换成 `--ui-*` 令牌与三曲线五时长；注明来源（项目 / 路径 / MIT）
 - [ ] 仓库与交付物中无上游源码、ZIP、风格卡、截图、提示词原文或素材；无 SwiftUI / Expo 依赖与逐帧画布运行库，无霓虹 / 浮光 / 拟物粒子炫技
+- [ ] 表现层页面（`data-surface="expressive"`）：只用 `expressive/vendor/` 现成组件与核心 `.sc-*`，未手搓微交互；同屏 ≤ 2 个主动动效（演示页 ≤ 3 个）
+- [ ] 表现层令牌只用 `--ex-*`（5 时长 + 3 曲线 + 错峰 70ms），未覆盖 `--ui-*`；`prefers-reduced-motion` 下关闭动效，滚动揭示默认可见
+- [ ] 商业交付已删除 `expressive/vendor/dawnui/`（或取得授权）；夏夏保留 `LICENSE.txt`；DawnUI 保留 `Required Notice` 与 `LICENSE.md`
 
 ### 交付前命令
 
@@ -96,6 +99,7 @@ node scripts/audit.mjs <css|html 文件...>        # 审计外部项目
 node scripts/check-tokens.mjs                    # 改过本仓库
 node scripts/check-css.mjs                       # 组件与示例页无字面量 / 无裸写 ease
 node scripts/check-refs.mjs                      # 改过本仓库文档
+node scripts/check-expressive.mjs                # 改过表现层 / vendor / showcase
 node --test scripts/*.test.mjs                   # 脚本自身测试
 ```
 

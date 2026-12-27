@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-surface="expressive" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>回弹滚字 · 夏夏的 AI 灵感（MIT）</title>
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../expressive-tokens.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--ex-stage-bg); }
+  body { display: grid; place-items: center; padding: var(--ui-space-12); }
+  canvas { display: block; width: 100%; max-width: 560px; height: auto; border-radius: var(--ui-radius-md); }
+</style>
+</head>
+<body>
+<canvas id="counter" width="1440" height="680" role="img" aria-label="回弹滚字计数器：点按加减，0 到 99">回弹滚字计数器：点按加减</canvas>
+<script src="count-roll/effect.js"></script>
+<script>
+(function () {
+  var effect = window.XiaxiaCount.roll;
+  var canvas = document.getElementById('counter');
+  var player = effect.mount(canvas, {
+    initial: 1, compact: true, transparent: true,
+    onChange: function (value) {
+      canvas.setAttribute('aria-label', '回弹滚字计数器：当前数值 ' + value + '，点按加减');
+    }
+  });
+  window.__sxEmbed = player;
+})();
+</script>
+</body>
+</html>

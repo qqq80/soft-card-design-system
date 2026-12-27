@@ -1,0 +1,142 @@
+# 表现层（Expressive Tier）
+
+默认柔和卡片层负责业务界面；本册负责**按需开启的表现层**：演示、汇报、落地页、活动页与产品高光时刻。核心 `tokens.css` / `soft-card.css` 保持原样，表现层用自己的 `--ex-*` 命名空间，`<html data-surface="expressive">` 显式启用才生效。
+
+## 何时用 / 不用
+
+| 场景 | 选择 | 说明 |
+|---|---|---|
+| HTML 演示 / 汇报 / 分享页 | 表现层 | 章节转场、关键数字、开场标题、收束按钮 |
+| 落地页 / 活动页首屏 | 表现层 | 一个主视觉 + 一个主按钮；环境光一次性 |
+| 启动 / 空态 / 成就 / 完成反馈 | 表现层（局部） | 只给高光时刻，不整站切换 |
+| 表单、设置、列表、明细、结算 | **核心层** | 不启用 `data-surface="expressive"`，不取 vendor 组件 |
+| 需要长时间阅读 / 高频操作的页面 | **核心层** | 动效越少越好；不要用表现层包业务页 |
+
+## 启用方式
+
+```html
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="soft-card.css">
+<link rel="stylesheet" href="expressive-tokens.css">
+<link rel="stylesheet" href="expressive.css">
+
+<html lang="zh-CN" data-surface="expressive" data-theme="light">
+```
+
+- 页面外壳用 `.sx-*`（`.sx-wrap` / `.sx-topbar` / `.sx-hero` / `.sx-chapter` / `.sx-grid` / `.sx-tile` / `.sx-footer`）。
+- 按钮、卡片、标签、徽标继续用核心 `.sc-btn-primary` / `.sc-btn-ghost` / `.sc-card` / `.sc-badge`，在同屏里只放一个 `.sc-btn-primary`。
+- 深色只改 `data-theme="dark"`，大字只改 `html[data-bigfont]`；不要为表现层另写一套主题覆盖。
+
+## 表现层令牌（`expressive-tokens.css`）
+
+### 五档时长 + 错峰
+
+| 令牌 | 值 | 用途 |
+|---|---|---|
+| `--ex-dur-tap` | `.12s` | 按压、点按即时回应 |
+| `--ex-dur-step` | `.24s` | 小位移、状态替换、卡片轻浮 |
+| `--ex-dur-scene` | `.48s` | 翻转、贴纸、场景切换、弹性落位 |
+| `--ex-dur-hero` | `.76s` | 首屏入场、章节揭示 |
+| `--ex-dur-cinematic` | `1.2s` | 长叙事、滚动驱动 |
+| `--ex-stagger` | `70ms` | 错峰延迟间隔，不是时长档 |
+
+### 三条曲线
+
+| 令牌 | 值 | 用途 |
+|---|---|---|
+| `--ex-ease-glide` | `cubic-bezier(.16,1,.3,1)` | 入场、揭示、滚动推进（Ease Out Expo） |
+| `--ex-ease-sweep` | `cubic-bezier(.65,0,.35,1)` | 翻转、往返、环境光漂移（Ease In Out Cubic） |
+| `--ex-ease-pop` | `cubic-bezier(.34,1.56,.64,1)` | 单次弹性落位，过冲 9.8%（上限 12%；来源 DawnUI shared spring） |
+
+### 舞台与光
+
+| 令牌 | 说明 |
+|---|---|
+| `--ex-stage-bg` / `--ex-stage-ink` | 深色展台底与舞台文字；两种主题下都保持深色 |
+| `--ex-stage-line` / `--ex-stage-highlight` | 舞台描边与内高光 |
+| `--ex-glow-primary/gold/info` | 由核心 `--ui-primary` / `--ui-gold` / `--ui-info` 用 `color-mix()` 派生 |
+| `--ex-grad-aurora` | 三层径向光，用于首屏与环境光 |
+| `--ex-grad-sheen` | 舞台单次高光 |
+| `--ex-shadow-stage` | 展台深投影 + 内高光 |
+| `--ex-perspective` / `--ex-lift` / `--ex-tilt` | 透视、抬升、倾角（视觉语言令牌，供组件/动效引用） |
+| `--ex-z-aurora` | 唯一新增层级值 `-1`，背景光在内容之后 |
+
+换主色只改核心 5 个主色值，光感自动跟随；`expressive-tokens.css` 不允许定义任何 `--ui-*`。
+
+## 现成组件（`expressive/vendor/`）
+
+表现层**不自造复杂微交互**，从上游组件库取现成实现，放在 `expressive/vendor/` 并保留许可：
+
+| 组件 | 文件 | 来源 / 许可 | 交互与适合场景 |
+|---|---|---|---|
+| 流体玻璃卡片 | `dawnui/glass-metrics.html` | DawnUI / PolyForm NC | drag；首屏主视觉、指标卡组 |
+| 立体卡片 | `dawnui/pop-up-card.html` | DawnUI / PolyForm NC | drag；首屏权益揭示、章节开场 |
+| 坠字片头 | `dawnui/free-fall.html` | DawnUI / PolyForm NC | drag；3 秒标题时刻、片头 |
+| 揭开贴纸 | `dawnui/peel-reveal.html` | DawnUI / PolyForm NC | drag；隐藏权益、优惠码展示 |
+| 成功率 | `dawnui/success-rate.html` | DawnUI / PolyForm NC | tap；数据汇报、指标变化 |
+| 运行计数 | `dawnui/run-counters.html` | DawnUI / PolyForm NC | tap；任务状态、实时计数 |
+| 入场取景框 | `dawnui/viewfinder.html` | DawnUI / PolyForm NC | drag；章节转场、场景进入 |
+| 晨光粒阵 | `dawnui/dawn-signal.html` | DawnUI / PolyForm NC | drag；完成页一次性环境光 |
+| 伸缩标签底栏 | `xiaxia/nav-label.html` + `nav-label/effect.js` | 夏夏 / MIT | tap + 键盘；底部导航替代 |
+| 回弹滚字 | `xiaxia/count-roll.html` + `count-roll/effect.js` | 夏夏 / MIT | tap + 键盘；计数、步进、结果确认 |
+
+- 展台标准写法：`.sx-tile > .sx-tile-head + .sx-tile-stage > iframe[src="expressive/vendor/..."] + .sx-tile-note + .sx-tile-foot`。
+- 直接复用上游 `README.md` 的嵌入 API 与参数（`effect.mount(canvas, options)`）；不修改 canvas 绘制逻辑。
+- 同屏最多 2 个主动动效组件（演示/汇报可 3 个）；深色舞台一次只放 1 个主组件。
+- 新增组件：先查上游索引有没有现成，再放入 `vendor/` 并更新 `vendor/README.md`、`THIRD-PARTY-NOTICES.md`，跑 `node scripts/check-expressive.mjs`。
+
+## 组合配方
+
+- **演示 / 汇报**：`viewfinder` 做章节转场 → `success-rate` / `count-roll` 揭示一个真实数字 → `.sc-btn-primary` 收束。
+- **落地页 / 活动页**：`pop-up-card` 或 `peel-reveal` 揭示权益 → `dawn-signal` 一次性点亮 → `.sc-btn-primary` 转化；页面其余部分回落到核心卡片。
+- **产品高光**：`count-roll` 确认结果 → `run-counters` 或轻量光效 → 不弹全屏遮罩、不打断下一步。
+
+## 实现约束
+
+1. 表现层样式只动 `transform` / `opacity`；滚动揭示用 `animation-timeline: view()` / `scroll()` 渐进增强，不支持时内容默认可见。
+2. 禁止无限循环装饰、错误抖动闪烁、倒数脉冲、用动效掩盖加载失败或假紧迫。
+3. `@media (prefers-reduced-motion: reduce)` 下本层 `animation` / `transition` 全部关闭；上游组件保持其自带 reducedMotion 行为。
+4. 同屏一个 `.sc-btn-primary`；所有可点区域 ≥ 44px；焦点可见；iframe 加 `title`。
+5. 不引外部字体 / 脚本 / CDN / 第三方动效库；上游组件全部本地文件。
+6. 展示页数据必须真实；没有真实数据就写静态说明，不造指标、徽章、倒计时。
+
+## 安卓接入
+
+- **WebView 壳**：与网页共用 `showcase.html` 与 `expressive/vendor/`，无外部请求；开启硬件加速、`viewport-fit=cover`、安全区；不在壳里再套一层滚动容器。
+- **Compose 原生**：见 `android/DSExpress.kt` —— `DSExpressMotion` 对应 5 时长 / 3 曲线 / 错峰 70ms；`DSExpressSpring` 取自 Stringers（MIT）`elastic-quantity-stepper`（response 0.42 / damping 0.68）与 `wallet-stack-card-peek`（response 0.50 / zeta 0.85）。
+- **弱机降级**：同屏组件减到 1 个、关闭环境光、只保留一次性的状态反馈。
+- 系统返回不因 iframe 或动效被拦截；需要返回语义的浮层继续用核心 `window.dsBack()`。
+
+## 许可边界（必须保留）
+
+| 目录 | 许可 | 商业项目 |
+|---|---|---|
+| `expressive/vendor/dawnui/` | PolyForm Noncommercial 1.0.0 | **不可用**（需作者授权或删除该目录） |
+| `expressive/vendor/xiaxia/` | MIT | 可用，再分发保留 `LICENSE.txt` |
+| `expressive-tokens.css` / `expressive.css` / 文档 / 嵌入壳 | MIT + MITNC | 可用（按仓库 LICENSE） |
+
+DawnUI 必须保留文件头 `Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)` 与 `dawnui/LICENSE.md`；商业交付删除 `vendor/dawnui/` 并移除 `showcase.html` 中对应 iframe。
+
+## 自检
+
+```bash
+node scripts/check-expressive.mjs     # 令牌 / 隔离 / 字面量 / showcase / 许可 / 安卓 / 文档
+node scripts/contrast.mjs             # 核心对比度 54 对
+node scripts/check-tokens.mjs         # 核心令牌一致
+node scripts/check-css.mjs            # 核心组件无字面量
+node scripts/audit.mjs showcase.html  # 外部页面审计（如适用）
+```
+
+浏览器看 320 / 390 / 1280 × 浅 / 深 / 大字；试玩每个展台组件：可点、可拖、松手可取消、键盘可达，`prefers-reduced-motion: reduce` 下无动效。
+
+## 提示词模板（表现层）
+
+```text
+读取 DESIGN-EXPRESSIVE.md、references/expressive.md、expressive-tokens.css 与 expressive.css。
+页面显式启用：<html data-surface="expressive">；业务内容仍用核心 .sc-card/.sc-btn-*/.sc-badge。
+只从 expressive/vendor/ 选现成组件，最多 2 个主动动效（演示页可 3 个）；不手写新的微交互脚本。
+使用 --ex-* 令牌（5 时长 + 3 曲线 + 错峰 70ms），不写死颜色 / 时长 / 曲线 / 圆角 / 字号。
+先写一个主视觉 + 一个 .sc-btn-primary + 一句结果说明；其余内容回落到核心卡片。
+保留 prefers-reduced-motion 降级、iframe title、键盘可达与来源脚注（DawnUI 标 PolyForm NC，夏夏标 MIT）。
+交付前跑 node scripts/check-expressive.mjs；320 / 390 / 1280 与浅 / 深 / 大字无溢出。
+```

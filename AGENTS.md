@@ -8,7 +8,7 @@
 - 评审 / 新建 / 审计 UI 之前先读 `SKILL.md`；一次最多加载 5 个参考文件（`references/tokens.md` 与 `references/accessibility.md` 必读）。
 - 所有数值以 `tokens.css` 为准；对比度必须计算；不要发明令牌、圆角或曲线。
 - 安卓任务先读 `references/platforms.md` 与 `references/android.md`；改令牌后同步 `android/DSTheme.kt` 并跑 `node scripts/check-android.mjs`。
-- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`；上游源码 / ZIP / 素材不入库，不搬逐帧画布，商业项目不取用 DawnUI 实现。
+- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`；核心层不 vendor 上游源码 / ZIP / 素材，不搬逐帧画布，商业项目不取用 DawnUI 实现；唯一例外是表现层 `expressive/vendor/` 的白名单现成组件（DawnUI 8 个隔离非商业、夏夏 2 个 MIT，保留许可）。
 
 ## 目录
 
@@ -16,14 +16,21 @@
 |---|---|
 | `SKILL.md` | Agent 入口：模式、参考索引、红线、命令 |
 | `DESIGN.md` | Google DESIGN.md（alpha）兼容入口：YAML 令牌 + 固定章节，可 lint / export |
-| `index.html` | 规范说明页（单文件、零依赖，12 章，含第 12 章「网页与安卓」） |
-| `tokens.css` | 唯一数值来源（浅 / 深 / 大字，74 条 `--ui-*`，含遮罩、3 条曲线、5 档时长、层级） |
-| `soft-card.css` | 组件样式（`.sc` 作用域），曲线与时长走令牌 |
-| `android/DSTheme.kt` | 安卓令牌映射（Compose）：颜色 / 间距 / 圆角 / 字号 / 动效 |
-| `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的样板页 |
-| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`） |
-| `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-refs.mjs`、`audit.mjs` 与测试 |
-| `evals/` | 16 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用用例 |
+| `DESIGN-EXPRESSIVE.md` | 表现层子规范（Google DESIGN.md 兼容）：显式开启的炫酷层、`--ex-*` 令牌、现成组件清单、许可边界 |
+| `index.html` | 核心规范说明页（单文件、零依赖，13 章，含第 12 章「网页与安卓」与第 13 章「表现层」） |
+| `showcase.html` | 表现层实机展台（零外链）：首屏 1 个 + 展台 9 个共 10 个上游现成组件 iframe（DawnUI 8 + 夏夏 2）+ 规则 + 配方 |
+| `tokens.css` | 核心唯一数值来源（浅 / 深 / 大字，74 条 `--ui-*`，含遮罩、3 条曲线、5 档时长、层级） |
+| `soft-card.css` | 核心组件样式（`.sc` 作用域），曲线与时长走令牌 |
+| `expressive-tokens.css` | 表现层令牌（`--ex-*`，仅 `[data-surface="expressive"]` 生效，不覆盖 `--ui-*`） |
+| `expressive.css` | 表现层舞台与版式（`.sx-*`），按钮 / 卡片继续复用 `.sc-*` |
+| `expressive/vendor/` | 表现层现成组件：DawnUI 8 个（PolyForm 非商业，隔离）、夏夏 2 个（MIT）；保留许可 |
+| `THIRD-PARTY-NOTICES.md` | 第三方组件与许可告知 |
+| `android/DSTheme.kt` | 安卓核心令牌映射（Compose）：颜色 / 间距 / 圆角 / 字号 / 动效 |
+| `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion` + `DSExpressSpring`（Stringers 弹簧参数） |
+| `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的核心样板页 |
+| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`） |
+| `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`audit.mjs` 与测试 |
+| `evals/` | 20 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层用例 |
 
 ## 改动约定
 
@@ -38,11 +45,15 @@
    node scripts/check-tokens.mjs
    node scripts/check-android.mjs
    node scripts/check-css.mjs
+   node scripts/check-expressive.mjs
    node scripts/check-refs.mjs
    node --test scripts/*.test.mjs
+   npx @google/design.md lint DESIGN.md
+   npx @google/design.md lint DESIGN-EXPRESSIVE.md
    ```
 
-4. 涉及视觉改动时同步 `examples/example.html` 与 `soft-card.css`，并跑 `node scripts/check-css.mjs`（不得写死圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index`）；改了 `DESIGN.md` 再跑 `npx @google/design.md lint DESIGN.md`；新增用例写进 `evals/cases.json`。新增组件 / 动效前先查 `references/upstream.md` 与现有组件，不造轮子；从上游取用只把提炼后的规则写进本仓库，不复制上游文件。
+4. 涉及视觉改动时同步 `examples/example.html` 与 `soft-card.css`，并跑 `node scripts/check-css.mjs`（不得写死圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index`）；改了 `DESIGN.md` 再跑 `npx @google/design.md lint DESIGN.md`；新增用例写进 `evals/cases.json`。新增组件 / 动效前先查 `references/upstream.md` 与现有组件，不造轮子；核心层从上游取用只把提炼后的规则写进本仓库，不复制上游文件。
+5. **表现层改动**：核心 `tokens.css` / `soft-card.css` 保持零 `--ex-*` 引用；改表现层只动 `expressive-tokens.css` / `expressive.css` / `expressive/vendor/` / `showcase.html` / `DESIGN-EXPRESSIVE.md` / `references/expressive.md` / `android/DSExpress.kt` / `THIRD-PARTY-NOTICES.md`，并同步 `README` / `SKILL` / `index` 入口；不手搓微交互，优先取 `expressive/vendor/` 或上游现成组件；新增上游组件必须保留许可与 `Required Notice`、更新告知文件。跑 `node scripts/check-expressive.mjs`、`node --test scripts/*.test.mjs`、`npx @google/design.md lint DESIGN-EXPRESSIVE.md`。
 
 ## 分支与发布
 
@@ -50,10 +61,10 @@
 
 1. **开分支**：从最新 `main` 切出，一版一条（如 `feat/v3.4`）。切之前同步本地 `main`：不在 `main` 分支时跑 `git fetch origin main:main`，再 `git switch -c feat/v3.4`。
 2. **开发中**：在分支上随时 commit / push（`git push -u origin feat/v3.4`）。推分支**不会**更新线上页面，可放心把分支推送当远端备份，也可在分支上强推整理提交。
-3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-refs` / `node --test` / `npx @google/design.md lint DESIGN.md`），全绿才继续。
+3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），全绿才继续。
 4. **合入 `main`**：个人项目直接快进 `git push origin HEAD:main`，或开 PR 合并；**禁止强推 `main`**。推上去即发版，Actions 完成后 1–2 分钟 GitHub Pages 自动重建上线。
 5. **收尾**：打标签 `git tag vX.Y && git push origin vX.Y`；分支可留可删；顺手把本地 `main` 指到最新（`git branch -f main HEAD`，不在 `main` 分支时）。
 
 ## 许可
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。使用、分发与衍生前请先读 `LICENSE`。
+核心与表现层代码（`tokens.css`、`soft-card.css`、`expressive-tokens.css`、`expressive.css`、文档与脚本）采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。`expressive/vendor/dawnui/` 为 DawnUI 的 **PolyForm Noncommercial 1.0.0**（仅非商业，保留 `Required Notice` 与 `LICENSE.md`），不并入 MITNC；`expressive/vendor/xiaxia/` 为 MIT（保留 `LICENSE.txt`）。完整清单见 `THIRD-PARTY-NOTICES.md`。

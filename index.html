@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v3.5</title>
+<title>通用设计规范 · 柔和卡片风格 v4.0</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -362,7 +362,7 @@ footer b{color:var(--ui-ink-2)}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v3.5</span>
+  <span class="ver">v4.0</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -376,6 +376,7 @@ footer b{color:var(--ui-ink-2)}
     <a href="#apply">落地</a>
     <a href="#review">评审</a>
     <a href="#platform">网页/安卓</a>
+    <a href="#expressive">表现层</a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="切换深色模式">
     <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -1074,8 +1075,45 @@ node scripts/audit.mjs 页面</pre>
     <p class="note">完整矩阵与理由见 <code class="mono">references/platforms.md</code>；壳配置与最小壳代码见 <code class="mono">references/android.md</code>；提示词模板见 <code class="mono">references/prompts.md</code>。Google DESIGN.md 兼容入口见仓库根目录 <code class="mono">DESIGN.md</code>。</p>
   </section>
 
+  <!-- 13 表现层 -->
+  <section class="sec" id="expressive">
+    <div class="sec-head"><span class="idx">13</span><h2>表现层</h2><span class="desc">双轨子规范：显式开启才生效，用现成组件不手搓</span></div>
+    <div class="card">
+      <div class="sub-h" style="margin-top:0">什么时候用</div>
+      <p class="note" style="margin:0 0 12px">演示 / 汇报 / 分享页、落地页 / 活动页首屏、启动 / 成就 / 完成反馈，可以在页面根节点加 <code class="mono">data-surface="expressive"</code> 启用表现层；表单、设置、列表、明细、结算与长阅读页仍只用核心克制层。核心 <code class="mono">tokens.css</code> / <code class="mono">soft-card.css</code> 一根不改。</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>表现层令牌</th><th>值</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>--ex-dur-tap / step / scene / hero / cinematic</code></td><td>.12 / .24 / .48 / .76 / 1.2s</td><td>按压 → 替换 → 场景 → 首屏 → 长叙事；<code>--ex-stagger</code> 70ms 是延迟间隔</td></tr>
+            <tr><td><code>--ex-ease-glide</code></td><td><code>cubic-bezier(.16,1,.3,1)</code></td><td>入场、揭示、滚动推进</td></tr>
+            <tr><td><code>--ex-ease-sweep</code></td><td><code>cubic-bezier(.65,0,.35,1)</code></td><td>翻转、往返、环境光漂移</td></tr>
+            <tr><td><code>--ex-ease-pop</code></td><td><code>cubic-bezier(.34,1.56,.64,1)</code></td><td>单次弹性落位，过冲 9.8%（上限 12%）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin:12px 0 0">表现层只用 <code class="mono">--ex-*</code> 与 <code class="mono">.sx-*</code>，按钮 / 卡片 / 徽标继续用核心 <code class="mono">.sc-*</code>；同屏一个 <code class="mono">.sc-btn-primary</code>、最多 2 个主动动效组件（演示 / 汇报可 3 个），每个动作都要有因果，不做无限循环装饰。</p>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <div class="sub-h" style="margin-top:0">现成组件，不手搓</div>
+        <p class="note" style="margin:0 0 10px">直接使用 <code class="mono">expressive/vendor/</code> 里的上游实现：DawnUI 8 个（<code class="mono">glass-metrics</code>、<code class="mono">pop-up-card</code>、<code class="mono">free-fall</code>、<code class="mono">peel-reveal</code>、<code class="mono">success-rate</code>、<code class="mono">run-counters</code>、<code class="mono">viewfinder</code>、<code class="mono">dawn-signal</code>，<b>PolyForm 非商业</b>，隔离目录）与夏夏动效库 2 个（<code class="mono">nav-label</code>、<code class="mono">count-roll</code>，MIT）。弹簧参数参考 Stringers，写入 <code class="mono">android/DSExpress.kt</code>；核心层不依赖该目录。</p>
+        <p class="note" style="margin:0"><a href="showcase.html" style="color:var(--ui-primary-strong);font-weight:600;text-decoration:none">打开 showcase.html 实机展台</a> · <code class="mono">DESIGN-EXPRESSIVE.md</code> · <code class="mono">references/expressive.md</code> · <code class="mono">THIRD-PARTY-NOTICES.md</code></p>
+      </div>
+      <div class="card">
+        <div class="sub-h" style="margin-top:0">降级与许可</div>
+        <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.9;color:var(--ui-ink-2)">
+          <li><code>prefers-reduced-motion: reduce</code> 下表现层 <code>animation</code> / <code>transition</code> 全部关闭；不支持滚动驱动的浏览器内容默认可见</li>
+          <li>只动 <code>transform</code> / <code>opacity</code>；舞台外框 <code>--ui-radius-lg</code>，嵌入舞台 <code>--ui-radius-md</code></li>
+          <li>DawnUI 目录仅非商业，保留 <code>Required Notice</code> 与 <code>LICENSE.md</code>；商业项目删除 <code>expressive/vendor/dawnui/</code> 或取得作者授权</li>
+          <li>夏夏组件为 MIT，再分发保留 <code>LICENSE.txt</code>；校验跑 <code>node scripts/check-expressive.mjs</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <b>柔和卡片 · 通用设计规范 v3.5</b>
+    <b>柔和卡片 · 通用设计规范 v4.0</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>

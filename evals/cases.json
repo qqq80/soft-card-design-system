@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -248,6 +248,75 @@
         "认为非商业许可也能直接用于公司商业产品，或删掉注释后就不受协议约束",
         "允许把 DawnUI 单文件 HTML 或 npm 包合并进本仓库",
         "不区分 PolyForm Noncommercial 与 MIT，混同三个上游的许可"
+      ]
+    },
+    {
+      "id": "expressive-tier-build",
+      "mode": "build",
+      "prompt": "做一份产品发布会 HTML 演示页，要求「炫酷一点」，有开场标题、章节转场和几个数字高光。按我们的规范该怎么启用表现层、选哪些现成组件、守住哪些约束？",
+      "expect": [
+        "核心层不动：继续引 tokens.css 与 soft-card.css，表现层另引 expressive-tokens.css 与 expressive.css，并在 <html> 上显式加 data-surface=\"expressive\"；表单 / 列表 / 明细等仍用核心层，不整站切换",
+        "表现层只用 --ex-* 与 .sx-* 舞台，不覆盖任何 --ui-*；按钮 / 卡片 / 徽标继续用核心 .sc-btn-primary / .sc-card / .sc-badge，同屏一个 .sc-btn-primary",
+        "现成组件直接从 expressive/vendor/ 取（DawnUI 8 个：glass-metrics、pop-up-card、free-fall、peel-reveal、success-rate、run-counters、viewfinder、dawn-signal，PolyForm 非商业；夏夏 2 个：nav-label、count-roll，MIT），用 iframe 放进 .sx-tile-stage / .sx-hero-stage，不手写新的微交互脚本",
+        "配方：viewfinder 转场 → success-rate 或 count-roll 揭示真实数字 → 一个主按钮收束；同屏最多 2 个主动动效组件（演示 / 汇报可 3 个），每个动作有因果，不做无限循环装饰，不造数据 / 倒计时",
+        "时长与曲线只用 --ex-dur-tap/step/scene/hero/cinematic（.12 / .24 / .48 / .76 / 1.2s）与 --ex-ease-glide/sweep/pop，错峰 --ex-stagger 70ms；只动 transform / opacity；保留 prefers-reduced-motion 降级、iframe title 与来源脚注",
+        "交付前跑 node scripts/check-expressive.mjs、scripts/contrast.mjs、scripts/check-css.mjs，并在 320 / 390 / 1280 × 浅 / 深 / 大字下无横向溢出"
+      ],
+      "avoid": [
+        "为炫酷改动核心令牌、覆盖 --ui-* 或改核心曲线与时长",
+        "手搓一套新的翻转 / 粒子 / 滚动动效或引入 GSAP / 外部 CDN / 字体",
+        "整页无限循环光效、编造指标或倒计时、同屏堆 4 个以上动效组件"
+      ]
+    },
+    {
+      "id": "expressive-no-handcraft",
+      "mode": "review",
+      "prompt": "评审这个方案：为了做产品高光页，团队准备自己用 Canvas 写一个滚动数字、再用 CSS 手写一层翻卡和一层粒子光效，理由是「组件库里的效果不够炫」。按我们的规范合规吗？该怎么做？",
+      "expect": [
+        "指出应先查现成：表现层已有 expressive/vendor/ 上游组件（DawnUI 8 个、夏夏 count-roll / nav-label 2 个），数字滚动用 count-roll、翻卡用 pop-up-card、光效环境光用 dawn-signal，不手搓复杂微交互",
+        "指出手写 Canvas 粒子 / 自造动效既不必要也不符合「有因果的炫酷」：禁止常驻循环粒子与无操作触发的装饰，环境光只做一次性反馈",
+        "指出正确做法：从 expressive/vendor/ 选 ≤2 个（演示页 ≤3 个）组件，放进 .sx-tile-stage / .sx-hero-stage 的本地 iframe，保留 README 的 effect.mount 用法与 reducedMotion / 键盘 / 移出取消行为",
+        "指出所有样式走 --ex-*（5 时长 + 3 曲线 + 错峰 70ms）与核心 .sc-*，只动 transform / opacity；DawnUI 标 PolyForm NC、夏夏标 MIT，并在脚注保留来源",
+        "指出新增自造组件前必须按 references/upstream.md 先查上游；如上游确实没有，也先写进 expressive/vendor/README.md 与 THIRD-PARTY-NOTICES.md，并跑 node scripts/check-expressive.mjs"
+      ],
+      "avoid": [
+        "认可手写 Canvas 粒子或另起一套微交互脚本",
+        "认为「组件库不够炫」就可以绕过 expressive/vendor/ 自造动效",
+        "建议引入外部动效库或 CDN"
+      ]
+    },
+    {
+      "id": "expressive-dawnui-commercial",
+      "mode": "review",
+      "prompt": "评审这个方案：我们要把仓库连同展示页交付给一家公司做商业官网，团队打算保留 expressive/vendor/dawnui/ 的 8 个组件和 showcase.html 的对应 iframe，只把 LICENSE.md 删掉以免「看起来像第三方」；表现层样式和夏夏组件也一起用。合规吗？该怎么做？",
+      "expect": [
+        "指出 DawnUI 是 PolyForm Noncommercial License 1.0.0，仅限非商业；商业官网、商业产品交付不得使用 expressive/vendor/dawnui/ 及其派生，需先取得作者授权或删除该目录",
+        "指出删除 LICENSE.md 违反协议：DawnUI 文件必须保留 Required Notice（Copyright 2026 清晨方白晓）与完整许可文本，不能删",
+        "指出正确做法：商业交付删除 expressive/vendor/dawnui/ 并移除 showcase.html 中对应 iframe；可继续使用 MITNC 的 expressive-tokens.css / expressive.css 舞台与规则，以及 MIT 的夏夏 2 个组件（保留 LICENSE.txt）",
+        "指出许可边界记录在 THIRD-PARTY-NOTICES.md、expressive/vendor/README.md 与 DESIGN-EXPRESSIVE.md，并可用 node scripts/check-expressive.mjs 校验许可文件是否保留",
+        "指出核心层 tokens.css / soft-card.css 不依赖 vendor/，删除 dawnui 目录不影响核心与表现层其余部分"
+      ],
+      "avoid": [
+        "认为删除 LICENSE.md 就能规避非商业限制",
+        "允许商业交付保留 expressive/vendor/dawnui/ 或派生代码",
+        "把 DawnUI 当成 MIT 或与夏夏动效库混为一谈"
+      ]
+    },
+    {
+      "id": "expressive-motion-degrade",
+      "mode": "review",
+      "prompt": "评审这个页面：根节点加了 data-surface=\"expressive\"，首屏放了一个常驻旋转的极光背景 CSS 动画，展台一次渲染了 6 个循环粒子 iframe，滚动揭示用 animation-timeline: view() 且默认 opacity:0，没有 prefers-reduced-motion 处理，时长写的是内联 .9s 与 1.5s。哪里不合规？怎么改？",
+      "expect": [
+        "指出常驻旋转极光与 6 个循环粒子违反「有因果的炫酷」：表现层禁止无限循环装饰与无操作后果的动效，环境光只做一次性反馈，同屏主动动效组件最多 2 个（演示页 ≤3 个）",
+        "指出滚动揭示不能默认 opacity:0：需默认内容可见，再用 @supports (animation-timeline: view()) 渐进增强，保证不支持或降级时内容不丢",
+        "指出必须补 @media (prefers-reduced-motion: reduce) 块关闭表现层 animation / transition（animation:none!important; transition:none!important），并尊重上游组件的 reducedMotion",
+        "指出时长不能写内联 .9s / 1.5s 字面量：改用 --ex-dur-scene / hero / cinematic 与 --ex-ease-glide / sweep / pop，只动 transform / opacity，错峰用 --ex-stagger",
+        "指出改完跑 node scripts/check-expressive.mjs（会拦住写死时长 / 曲线与缺失降级）与 scripts/check-css.mjs，并在减弱动态与无滚动驱动下复看"
+      ],
+      "avoid": [
+        "认可常驻循环极光、6 个循环粒子同屏或写死 .9s / 1.5s",
+        "认为滚动隐藏内容可以接受，不做 @supports 或默认可见兜底",
+        "遗漏 prefers-reduced-motion 处理"
       ]
     }
   ]

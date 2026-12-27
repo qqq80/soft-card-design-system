@@ -4,6 +4,8 @@
 
 缺现成风格 / 动效 / 流程时，先按 `references/upstream.md` 去 Stringers 上游取 1–3 个候选，只抽参数与结构并换成本系统令牌；不要自己造新曲线 / 时长 / 圆角，也不要把上游源码或素材粘进交付。
 
+演示 / 汇报 / 落地页等需要「炫酷」时，走表现层模板（模板三，见文末）：显式加 `data-surface="expressive"`，从 `expressive/vendor/` 直接取现成组件（DawnUI 非商业隔离、夏夏 MIT），不手搓微交互，核心 `tokens.css` / `soft-card.css` 不改。
+
 ## 模板一：网页端
 
 ```text
@@ -66,6 +68,25 @@
 6. 交付前运行 node scripts/check-android.mjs，并列出用到的令牌。
 ```
 
+## 模板三：表现层（演示 / 汇报 / 落地页）
+
+```text
+你正在做一份演示 / 汇报 / 落地页。核心克制层不变，按表现层（Expressive Tier）执行。动手前读：
+- DESIGN-EXPRESSIVE.md、references/expressive.md、expressive-tokens.css、expressive.css
+- expressive/vendor/README.md、THIRD-PARTY-NOTICES.md
+
+规则
+1. <html> 显式加 data-surface="expressive"；引 tokens.css → soft-card.css → expressive-tokens.css → expressive.css。表单 / 明细 / 列表仍只用核心层。
+2. 页面外壳用 .sx-wrap / .sx-hero / .sx-chapter / .sx-grid / .sx-tile / .sx-footer；按钮、卡片、徽标继续用核心 .sc-btn-primary / .sc-btn-ghost / .sc-card / .sc-badge，同屏一个 .sc-btn-primary。
+3. 不自造复杂微交互：直接从 expressive/vendor/ 选现成组件放进 iframe（DawnUI 8 个：glass-metrics、pop-up-card、free-fall、peel-reveal、success-rate、run-counters、viewfinder、dawn-signal；夏夏 2 个：nav-label、count-roll）；同屏主动动效组件 ≤ 2 个（演示页 ≤ 3 个），每个都有因果、可停。
+4. 只写 var(--ex-*) 与 var(--ui-*)；不写 hex / rgb / hsl、散值时长或 cubic-bezier；时长用 --ex-dur-tap / step / scene / hero / cinematic，曲线用 --ex-ease-glide / sweep / pop，错峰 --ex-stagger；只动 transform / opacity。
+5. 滚动揭示用 @supports (animation-timeline: view()) 渐进增强，默认可见；@media (prefers-reduced-motion: reduce) 下关闭本层全部 animation / transition。
+6. 组件脚注标来源与许可（DawnUI 标 PolyForm NC，夏夏标 MIT）；不编数据、不造倒计时、不放大段讲解文字。
+7. 交付前跑 node scripts/check-expressive.mjs、node scripts/contrast.mjs、node scripts/check-css.mjs，并确认 320 / 390 / 1280 × 浅 / 深 / 大字无横向溢出。
+
+输出：完整可运行的单文件 HTML（上游组件 iframe 指向 expressive/vendor/ 本地文件），不引入外部字体 / 脚本 / CDN。
+```
+
 ## 常见失败与修正
 
 | 失败现象 | 修正 |
@@ -79,3 +100,5 @@
 | 安卓页面没写 `window.dsBack` | 按 `references/android.md › 返回键约定` 补三态判断 |
 | 用 `setForceDark` 让深色变正常 | 关掉强制反色；页面用 `data-theme` 或 `prefers-color-scheme` 跟随 |
 | 大字模式把整页放大、圆角间距跟着变 | 只放大 `--ui-fs-*`（`html[data-bigfont]`），圆角、间距、底栏高度不变 |
+| 为了「炫酷」手写 Canvas / 粒子或改核心曲线 | 改用表现层：`data-surface="expressive"` + `expressive/vendor/` 现成组件 + `--ex-*` 令牌；核心层不动 |
+| 商业交付仍保留 `expressive/vendor/dawnui/` | 删除该目录并移除 `showcase.html` 对应 iframe，或取得作者授权；保留夏夏 MIT 组件与 `LICENSE.txt` |

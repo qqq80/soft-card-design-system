@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-surface="expressive" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>表现层 · 柔和卡片 v4.0</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="soft-card.css">
+<link rel="stylesheet" href="expressive-tokens.css">
+<link rel="stylesheet" href="expressive.css">
+</head>
+<body>
+
+<div class="sx-topbar">
+  <span class="sx-dot"></span>
+  <span class="sx-brand">柔和卡片 · 表现层</span>
+  <span class="sx-ver">v4.0</span>
+  <nav class="sx-topnav" aria-label="表现层章节">
+    <a href="#stage">现成组件</a>
+    <a href="#rules">表现层规则</a>
+    <a href="#recipes">场景配方</a>
+    <a href="#android">安卓接入</a>
+    <a href="index.html">核心规范</a>
+  </nav>
+  <button class="sx-iconbtn" id="themeBtn" type="button" aria-label="切换深色模式">
+    <svg class="sx-ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sx-ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+
+<main class="sx-wrap">
+
+  <header class="sx-hero">
+    <div class="sx-aurora" aria-hidden="true"></div>
+    <div>
+      <p class="sx-kicker">Soft Card · Expressive Tier</p>
+      <h1 class="sx-hero-title">有因果的<br><em>炫酷</em>。</h1>
+      <p class="sx-lead">默认层克制，表现层负责高光时刻：演示、汇报、落地页与产品庆祝。这里不自造动效组件——现成的从 DawnUI、夏夏动效库直接取，弹簧与节奏参考 Stringers；核心令牌一根不改。</p>
+      <div class="sx-actions">
+        <a class="sc-btn-primary" href="#stage">看现成组件实机</a>
+        <a class="sc-btn-ghost" href="DESIGN-EXPRESSIVE.md">读表现层规范</a>
+      </div>
+      <div class="sx-meta">
+        <span class="sc-badge">显式开启 data-surface</span>
+        <span class="sc-badge">5 时长 · 3 曲线</span>
+        <span class="sc-badge">只动 transform / opacity</span>
+        <span class="sc-badge gold">DawnUI 仅非商业</span>
+      </div>
+    </div>
+    <div class="sx-hero-stage">
+      <iframe src="expressive/vendor/dawnui/glass-metrics.html" title="流体玻璃卡片 · DawnUI 现成组件" loading="eager"></iframe>
+    </div>
+  </header>
+
+  <section class="sx-chapter" id="stage">
+    <div class="sx-chapter-head">
+      <p class="sx-chapter-no">01 / COMPONENTS</p>
+      <h2>现成组件 · 实机展台</h2>
+      <p>展台 9 个加首屏 1 个，共 10 个组件直接来自上游库（DawnUI 8 个、夏夏动效库 2 个），原样保留实现与许可；每个都可点、可拖、可松手取消。表现层只提供舞台、排版与令牌。</p>
+    </div>
+
+    <div class="sx-grid">
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D01 / DAWNUI</p><h3>立体卡片</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/pop-up-card.html" title="立体卡片 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">像立体书一样翻开，松手时按角度与速度决定合上还是打开——打开动作有明确因果。</p>
+        <div class="sx-tile-foot"><span>drag · hands</span><a href="expressive/vendor/dawnui/pop-up-card.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D02 / DAWNUI</p><h3>坠字片头</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/free-fall.html" title="坠字片头 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">字母随重力散落、碰撞，可用手指逐个抓起抛出；适合开场 3 秒的标题时刻。</p>
+        <div class="sx-tile-foot"><span>drag · hands</span><a href="expressive/vendor/dawnui/free-fall.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D03 / DAWNUI</p><h3>揭开贴纸</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/peel-reveal.html" title="揭开贴纸 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">贴纸沿折线翻起并高光，揭过一半自动整张脱落；用于权益、优惠码与隐藏内容的揭示。</p>
+        <div class="sx-tile-foot"><span>drag · hands</span><a href="expressive/vendor/dawnui/peel-reveal.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D04 / DAWNUI</p><h3>成功率</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/success-rate.html" title="成功率 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">成功率达到新值时数字滚动、阶梯折线重新描出、斜纹柱升起——数值变化驱动三层反馈。</p>
+        <div class="sx-tile-foot"><span>tap · hands</span><a href="expressive/vendor/dawnui/success-rate.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D05 / DAWNUI</p><h3>运行计数</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/run-counters.html" title="运行计数 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">任务开始、结束或失败时数字跟随滚动，用真实状态变化讲故事，不造紧迫倒计时。</p>
+        <div class="sx-tile-foot"><span>tap · hands</span><a href="expressive/vendor/dawnui/run-counters.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D06 / DAWNUI</p><h3>入场取景框</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/viewfinder.html" title="入场取景框 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">取景框合拢、对焦、按下快门，把“进入新场景”变成一次取景动作；适合章节转场。</p>
+        <div class="sx-tile-foot"><span>drag · hands</span><a href="expressive/vendor/dawnui/viewfinder.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D07 / DAWNUI</p><h3>晨光粒阵</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/dawn-signal.html" title="晨光粒阵 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">光点按操作聚拢、散开，用于品牌首屏与完成页的环境光；仍属一次性反馈，不做常驻循环粒子。</p>
+        <div class="sx-tile-foot"><span>drag · hands</span><a href="expressive/vendor/dawnui/dawn-signal.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X01 / 夏夏</p><h3>伸缩标签底栏</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nav-label.html" title="伸缩标签底栏 · 夏夏动效库" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点按图标标签展开、露出名称；支持方向键、数字键与移出取消，可直接替换底部导航实现。</p>
+        <div class="sx-tile-foot"><span>tap · 键盘可达</span><a href="expressive/vendor/xiaxia/nav-label.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X02 / 夏夏</p><h3>回弹滚字</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/count-roll.html" title="回弹滚字 · 夏夏动效库" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点按加减，数字滚过窗口后轻轻回弹；支持 0–99、键盘方向键与复位，适合计数、步进与结果反馈。</p>
+        <div class="sx-tile-foot"><span>tap · 键盘可达</span><a href="expressive/vendor/xiaxia/count-roll.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+    </div>
+
+    <p class="sx-license-note"><b>许可提示：</b>DawnUI 的 8 个组件采用 PolyForm Noncommercial 1.0.0，仅限非商业使用，已隔离在 <code>expressive/vendor/dawnui/</code>，不纳入本仓库 MIT + MITNC 许可；商业项目请删除该目录或先取得作者授权。夏夏动效库的 2 个组件为 MIT，可商用，再分发保留 <code>LICENSE.txt</code>。</p>
+  </section>
+
+  <section class="sx-chapter" id="rules">
+    <div class="sx-chapter-head">
+      <p class="sx-chapter-no">02 / RULES</p>
+      <h2>表现层规则</h2>
+      <p>表现层是独立命名空间：<code>--ex-*</code> 令牌 + <code>.sx-*</code> 舞台。它不覆盖任何 <code>--ui-*</code>，只在显式开启时生效；默认层组件照旧克制。</p>
+    </div>
+
+    <div class="sx-grid-2">
+      <div class="sc-card sx-rule-card">
+        <h3>五档时长与三条曲线</h3>
+        <div class="sx-table-wrap">
+          <table class="sx-table">
+            <thead><tr><th>令牌</th><th>值</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>--ex-dur-tap</code></td><td>.12s</td><td>按压、点按即时回应</td></tr>
+              <tr><td><code>--ex-dur-step</code></td><td>.24s</td><td>小位移、替换、卡片轻浮</td></tr>
+              <tr><td><code>--ex-dur-scene</code></td><td>.48s</td><td>场景切换、贴纸与翻卡</td></tr>
+              <tr><td><code>--ex-dur-hero</code></td><td>.76s</td><td>首屏入场、章节揭示</td></tr>
+              <tr><td><code>--ex-dur-cinematic</code></td><td>1.2s</td><td>长叙事、滚动驱动</td></tr>
+              <tr><td><code>--ex-stagger</code></td><td>70ms</td><td>错峰延迟间隔，不是时长档</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="sx-list" style="margin-top: 14px;">
+          <li><b>glide</b> <code>cubic-bezier(.16,1,.3,1)</code>：入场、揭示、滚动推进。</li>
+          <li><b>sweep</b> <code>cubic-bezier(.65,0,.35,1)</code>：翻转、往返、环境光漂移。</li>
+          <li><b>pop</b> <code>cubic-bezier(.34,1.56,.64,1)</code>：仅单次弹性落位，过冲 9.8%（上限 12%）。</li>
+        </ul>
+      </div>
+
+      <div class="sc-card sx-rule-card">
+        <h3>可以炫酷，但不许空转</h3>
+        <ul class="sx-list">
+          <li><b>有因果</b>：每次动效回应一个操作、一次数值变化或一段滚动；不做常驻漂浮、呼吸、旋转光球。</li>
+          <li><b>只动合成属性</b>：<code>transform</code> / <code>opacity</code> 为主；滤镜与模糊只做一次性舞台光感，不做逐帧布局属性。</li>
+          <li><b>可关闭</b>：所有自绘舞台动效在 <code>prefers-reduced-motion: reduce</code> 下直接到终态；上游组件用其自带 reducedMotion。</li>
+          <li><b>同屏预算</b>：最多 2 个主动动效组件（演示/汇报页 3 个）；同屏只有一个主按钮。</li>
+          <li><b>不污染核心</b>：核心 <code>tokens.css</code> / <code>soft-card.css</code> 零改动；配色和光感用 <code>color-mix()</code> 从 <code>--ui-*</code> 派生。</li>
+          <li><b>场景白名单</b>：演示、汇报、落地页、启动/成就/完成时刻；表单、设置、列表、结算等业务界面保持默认层。</li>
+        </ul>
+      </div>
+
+      <div class="sc-card sx-rule-card">
+        <h3>舞台令牌（节选）</h3>
+        <ul class="sx-list">
+          <li><code>--ex-stage-bg</code>：深色展台底，两种主题下都稳定。</li>
+          <li><code>--ex-grad-aurora</code>：三层径向光，由主色 / 金色 / 信息色派生。</li>
+          <li><code>--ex-grad-sheen</code>、<code>--ex-shadow-stage</code>：舞台高光与悬浮投影。</li>
+          <li><code>--ex-perspective</code>、<code>--ex-lift</code>、<code>--ex-tilt</code>：透视、抬升与倾角。</li>
+          <li>换主色时只改核心 5 个主色值，表现层光感自动跟随。</li>
+        </ul>
+      </div>
+
+      <div class="sc-card sx-rule-card">
+        <h3>安卓与性能</h3>
+        <ul class="sx-list">
+          <li>WebView 直接复用同一份 HTML / CSS / iframe；壳层开启硬件加速，保留 <code>viewport-fit=cover</code>。</li>
+          <li>Compose 原生用 <code>android/DSExpress.kt</code>：五档时长、三条曲线，弹簧参数取自 Stringers（response 0.42 / damping 0.68；叠卡 0.50 / 0.85）。</li>
+          <li>中低端机降级：减少同屏组件到 1 个、关闭环境光、保留一次性的状态反馈。</li>
+          <li>交付前跑 <code>node scripts/check-expressive.mjs</code> 与 320px 六组合验收。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-chapter" id="recipes">
+    <div class="sx-chapter-head">
+      <p class="sx-chapter-no">03 / RECIPES</p>
+      <h2>场景配方</h2>
+      <p>把表现层组件与核心 <code>.sc-*</code> 组件拼起来，而不是重造一套按钮与卡片。下列配方直接可用。</p>
+    </div>
+
+    <div class="sx-grid">
+      <div class="sc-card sx-recipe">
+        <span class="sx-recipe-tag">场景 A · 演示 / 汇报</span>
+        <h3>开场叙事 → 数据揭示 → 收束</h3>
+        <p>章节转场用入场取景框，关键数字交给成功率或回弹滚字，收束只留一个主操作；页面骨架仍用核心卡片与底栏。</p>
+        <div class="sx-recipe-use">
+          <span class="sc-badge">viewfinder</span>
+          <span class="sc-badge">success-rate</span>
+          <span class="sc-badge">count-roll</span>
+          <span class="sc-badge">.sc-card</span>
+        </div>
+      </div>
+
+      <div class="sc-card sx-recipe">
+        <span class="sx-recipe-tag">场景 B · 落地页 / 活动页</span>
+        <h3>标题时刻 → 权益揭示 → 转化</h3>
+        <p>首屏只放一个立体卡片或贴纸揭示，环境光用晨光粒阵一次点亮；主按钮沿用核心 <code>.sc-btn-primary</code>，整屏一个。</p>
+        <div class="sx-recipe-use">
+          <span class="sc-badge">pop-up-card</span>
+          <span class="sc-badge">peel-reveal</span>
+          <span class="sc-badge">dawn-signal</span>
+          <span class="sc-badge">.sc-btn-primary</span>
+        </div>
+      </div>
+
+      <div class="sc-card sx-recipe">
+        <span class="sx-recipe-tag">场景 C · 产品高光时刻</span>
+        <h3>完成 → 计数 → 庆祝</h3>
+        <p>任务完成、导出成功或达成目标时，用回弹滚字确认结果，配一次轻量光效；不弹全屏遮罩，不打断下一步。</p>
+        <div class="sx-recipe-use">
+          <span class="sc-badge">count-roll</span>
+          <span class="sc-badge">run-counters</span>
+          <span class="sc-badge">nav-label</span>
+          <span class="sc-badge">.sc-badge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-chapter" id="android">
+    <div class="sx-chapter-head">
+      <p class="sx-chapter-no">04 / ANDROID</p>
+      <h2>网页 + 安卓，一套组件</h2>
+      <p>WebView 壳直接复用；Compose 原生用 <code>DSExpress.kt</code> 对照表现层令牌，只映射参数，不引第三方动效库。</p>
+    </div>
+
+    <div class="sc-card">
+      <h3 style="margin:0 0 8px;font-size:var(--ui-fs-body);font-weight:800;">表现层最小用法</h3>
+      <p style="margin:0;font-size:var(--ui-fs-caption);line-height:1.7;color:var(--ui-ink-3);">引入四个文件，把 <code>data-surface="expressive"</code> 加在 <code>html</code> 上；页面骨架用核心 <code>.sc-*</code> 组件，炫酷组件按配方放进 <code>.sx-tile-stage</code> 或 <code>.sx-hero-stage</code>。</p>
+      <pre class="sx-code"><code>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="soft-card.css"&gt;
+&lt;link rel="stylesheet" href="expressive-tokens.css"&gt;
+&lt;link rel="stylesheet" href="expressive.css"&gt;
+
+&lt;html lang="zh-CN" data-surface="expressive" data-theme="light"&gt;</code></pre>
+    </div>
+  </section>
+
+  <footer class="sx-footer">
+    <span><b>柔和卡片 · 表现层 v4.0</b>　默认克制，按需炫酷；组件来自上游，规则来自本仓库。</span>
+    <span><a href="DESIGN-EXPRESSIVE.md">DESIGN-EXPRESSIVE.md</a>　·　<a href="references/expressive.md">references/expressive.md</a>　·　<a href="index.html">核心规范</a></span>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  try {
+    var saved = localStorage.getItem('ui_expressive_theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ui_expressive_theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

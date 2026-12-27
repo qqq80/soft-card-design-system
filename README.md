@@ -3,11 +3,11 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`。
 
-- 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v3.5**（2026-12）
-- 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
+- 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
+- 当前版本：**v4.0**（2026-12）
+- 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`；表现层展台：`showcase.html`（显式启用 `data-surface="expressive"`，含现成组件实机）
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
 
@@ -17,20 +17,28 @@
 |---|---|
 | `SKILL.md` | **AI 代理入口**：模式（评审 / 改进 / 新建 / 安卓 / 审计 / 换肤 / 提示词）、参考索引、使用规则、红线、常用命令 |
 | `DESIGN.md` | **Google DESIGN.md（alpha）兼容入口**：YAML 令牌 + 固定章节，可 `npx @google/design.md lint` 校验并 `export` 为 CSS 变量 / Tailwind / DTCG |
+| `DESIGN-EXPRESSIVE.md` | **表现层子规范**（Google DESIGN.md 兼容，lint 0 error）：显式开启的炫酷层；舞台 / 排版 / 表现层五时长三曲线 / 组件清单 / 许可边界 |
+| `showcase.html` | **表现层实机展台**（零外链，直接打开）：首屏 1 个 + 展台 9 个共 10 个上游现成组件 iframe（DawnUI 8 + 夏夏 2）+ 表现层规则 + 场景配方；支持深浅色切换 |
 | `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
-| `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。12 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
-| `tokens.css` | 全部设计令牌（**唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **74** 条 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、7 档层级），可直接复制进项目 |
-| `soft-card.css` | 组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距与动效全部走 `var(--ui-*)`；阴影走 `--ui-shadow-*` 令牌，组件局部柔影用 `color-mix` 从令牌派生（`check-css.mjs` 校验，不检查 `box-shadow`） |
-| `android/DSTheme.kt` | 安卓令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应（`DSType` 8 档字阶、`DSMotion` 3 曲线 5 时长） |
+| `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。13 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓 / 表现层；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
+| `tokens.css` | 核心设计令牌（**核心唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **74** 条 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、7 档层级），可直接复制进项目 |
+| `soft-card.css` | 核心组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距与动效全部走 `var(--ui-*)`；阴影走 `--ui-shadow-*` 令牌，组件局部柔影用 `color-mix` 从令牌派生（`check-css.mjs` 校验，不检查 `box-shadow`） |
+| `expressive-tokens.css` | 表现层令牌（`--ex-*` 独立命名空间，仅 `[data-surface="expressive"]` 生效）：5 时长 + 1 错峰 + 3 曲线 + 舞台 / 光感 / 展示字号；不覆盖任何 `--ui-*` |
+| `expressive.css` | 表现层舞台与版式（`.sx-*`）：首屏 / 章节 / 展台卡 / 规则表 / 滚动揭示；不手搓微交互，按钮 / 卡片 / 标签继续用 `.sc-*`；内置减弱动态降级 |
+| `expressive/vendor/` | 表现层现成组件（**核心不依赖**）：`dawnui/` 8 个交互组件（**PolyForm Noncommercial 1.0.0，隔离且仅非商业**）、`xiaxia/` 2 个 MIT 组件（`nav-label` / `count-roll` + 嵌入壳）；保留各自许可与 `Required Notice` |
+| `android/DSTheme.kt` | 安卓核心令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应（`DSType` 8 档字阶、`DSMotion` 3 曲线 5 时长） |
+| `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion`（5 时长 / 3 曲线 / 错峰 70ms）与 `DSExpressSpring`（Stringers MIT 弹簧 response 0.42 / damping 0.68；叠卡 0.50 / 0.85），由 `check-expressive.mjs` 校验 |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
-| `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`prompts.md`（提示词）、`upstream.md`（上游取用：Stringers，不造轮子）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
+| `THIRD-PARTY-NOTICES.md` | 第三方组件与许可告知：DawnUI 非商业边界、夏夏 MIT、Stringers 参数来源 |
+| `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`expressive.md`（表现层落地、现成组件与配方）、`prompts.md`（提示词）、`upstream.md`（上游取用：Stringers，不造轮子）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
 | `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
 | `scripts/check-tokens.mjs` | 令牌一致性：`tokens.css` ↔ `index.html` 内联与 `#tokenCode` ↔ `references/tokens.md` 颜色表；组件与示例页不得写死颜色 |
 | `scripts/check-android.mjs` | 安卓映射一致性：`tokens.css` ↔ `android/DSTheme.kt`（颜色含遮罩 ARGB、间距、圆角、字号、动效时长与曲线） |
 | `scripts/check-css.mjs` | 字面量检查：`soft-card.css` 与 `examples/*.html` 不得写死圆角 / 字号 / 间距 / 颜色、动效时长与曲线、裸写 `ease` / `linear`、`z-index`，也不得写非 45ms 的延迟（须走 `var(--ui-*)`） |
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
+| `scripts/check-expressive.mjs` | 表现层校验（8 项）：`--ex-*` 令牌、与核心隔离、舞台/嵌入壳字面量、作用域与减弱动态、showcase 本地 iframe、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
-| `evals/cases.json` | 14 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用用例（含期望与禁止项） |
+| `evals/cases.json` | 20 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例（含期望与禁止项） |
 | `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
 `scripts/*.test.mjs` 是上述脚本的 `node --test` 自测。
@@ -39,7 +47,7 @@
 
 ### 1. 人读
 
-浏览器直接打开 `index.html`（或在线 Pages）。先看 01 原则与 06 组件；要落地看 10；要评审看 11；做安卓看 12。
+浏览器直接打开 `index.html`（或在线 Pages）。先看 01 原则与 06 组件；要落地看 10；要评审看 11；做安卓看 12。想看炫酷层与现成组件实机打开 `showcase.html`，规则读 `DESIGN-EXPRESSIVE.md`。
 
 ### 2. 用到项目里
 
@@ -60,6 +68,13 @@
 3. **拼三件套** — 页面 = 大标题页头（`.sc-head`）+ 28 圆角卡片（`.sc-card`）+ 底部悬浮胶囊（`.sc-tabbar`，高 64、胶囊圆角）；其余组件按 `references/components.md` 用 `.sc-*` 类。整页骨架照抄 `examples/example.html`。
 4. **按清单验收** — `references/checklists.md`：字号下限 12px、触控区 ≥ 44px、对比度（正文 ≥ 4.5:1，图形 ≥ 3:1）、减弱动态、深色与大字在 320px 下不溢出。
 5. **缺现成模式先取上游** — 新风格、新动效、新流程或专项设计 Skill 不在本仓库时，按 `references/upstream.md` 去 Stringers 取现成的，只抽参数与结构并换成 `--ui-*` 令牌；上游资产不入库，也不自造曲线 / 时长 / 圆角。
+
+**表现层（演示 / 汇报 / 落地页 / 高光时刻，可选）**
+
+1. **显式启用** — 在 `html` 上加 `data-surface="expressive"`，按顺序引 `tokens.css` → `soft-card.css` → `expressive-tokens.css` → `expressive.css`；业务内容继续用 `.sc-*`。
+2. **取现成组件** — 从 `expressive/vendor/` 直接选（DawnUI 8 个、夏夏 2 个），放进 `.sx-tile-stage` / `.sx-hero-stage`；**不手搓复杂微交互**。参考 `showcase.html` 与 `references/expressive.md › 组合配方`。
+3. **守住边界** — 同屏 2 个主动动效组件（演示页可 3 个）、一个 `.sc-btn-primary`；只在白名单场景用；DawnUI 目录仅非商业（商业项目删除该目录或取得授权），详见 `THIRD-PARTY-NOTICES.md`。
+4. **验收** — `node scripts/check-expressive.mjs`；浏览器看 320 / 390 / 1280 × 浅 / 深 / 大字，且 `prefers-reduced-motion: reduce` 下无动效。
 
 **安卓**
 
@@ -87,7 +102,8 @@
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
 - 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android` / `check-css`。
 - 安卓页面必须逐级返回（`window.dsBack()`），系统字体放大只切 `data-bigfont`，深色不强制反色。
-- 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（**PolyForm 非商业许可，只借思路、商业项目禁用其源码与派生**）；只取参数、结构与检查项，上游文件不入库。
+- 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（**PolyForm 非商业许可**）；核心层只取参数、结构与检查项，资产不入库；表现层可直接使用 `expressive/vendor/` 现成组件（DawnUI 目录隔离、仅非商业，夏夏 MIT）。
+- 表现层双轨：核心 `tokens.css` / `soft-card.css` 不引用 `--ex-*` 与 `expressive`；表现层只在 `data-surface="expressive"` 下生效、不覆盖 `--ui-*`，复杂微交互取现成组件不手搓，所有自绘动效可被 `prefers-reduced-motion` 关闭。
 - 分支开发、`main` 发版：日常改动留在分支（推分支不触发 Pages），攒够一版且校验全过再合入 `main`；`main` 只快进、不强推，发版打标签。
 
 ## 自检命令
@@ -98,23 +114,33 @@ node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
 node scripts/check-tokens.mjs                  # tokens.css ↔ index.html ↔ tokens.md
 node scripts/check-android.mjs                 # tokens.css ↔ android/DSTheme.kt
 node scripts/check-css.mjs                     # soft-card.css 与示例页令牌化（无字面量）
+node scripts/check-expressive.mjs              # 表现层令牌 / 隔离 / 许可 / showcase / 安卓映射（8 项）
 node scripts/check-refs.mjs                    # 引用与路径
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
 node --test scripts/*.test.mjs                 # 脚本自测
-npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验（0 error）
+npx @google/design.md lint DESIGN.md           # 核心 DESIGN.md 兼容校验（0 error）
+npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 error）
 ```
 
 ## 分支与发布
 
 `main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不想频繁发版，就把改动留在分支上**：推分支不会更新线上页面；攒够一版、全量校验通过，再推 `main` 发版。
 
-1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v3.5`（一版一条）。
-2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v3.5`），可当远端备份；推分支不影响线上。
-3. 发版前：跑完上面的全部自检命令（含 Google lint），全绿。
+1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.0`（一版一条）。
+2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.0`），可当远端备份；推分支不影响线上。
+3. 发版前：跑完上面的全部自检命令（含两个 Google lint），全绿。
 4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。推送后 1–2 分钟 Pages 自动重建上线。
-5. 收尾：`git tag v3.5 && git push origin v3.5`；分支可留可删。
+5. 收尾：`git tag v4.0 && git push origin v4.0`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v4.0 改了什么
+
+- **双轨子规范**：核心柔和卡片层（`tokens.css` / `soft-card.css` / `DESIGN.md`）零改动；新增表现层 `expressive-tokens.css`（`--ex-*` 独立命名空间：5 时长 + 错峰 70ms + 3 曲线 + 舞台 / 光感 / 展示字号）与 `expressive.css`（`.sx-*` 舞台 / 章节 / 展台 / 滚动揭示），只在 `<html data-surface="expressive">` 显式启用；核心样式不引用 `--ex-*`；
+- **用现成组件，不手搓**：新增 `expressive/vendor/`，直接收录上游现成实现——DawnUI 8 个交互组件（`glass-metrics`、`pop-up-card`、`free-fall`、`peel-reveal`、`success-rate`、`run-counters`、`viewfinder`、`dawn-signal`）与夏夏动效库 2 个 MIT 组件（`nav-label` 伸缩标签底栏、`count-roll` 回弹滚字）；`showcase.html` 实机 iframe 展台 + 规则 + 场景配方；
+- **许可隔离**：DawnUI 保留完整 `LICENSE.md`、`Required Notice` 与许可头，**PolyForm Noncommercial 1.0.0 仅非商业**，隔离在 `vendor/dawnui/` 不并入 MITNC，商业项目删除该目录或取得授权；夏夏保留各自 `LICENSE.txt`（MIT）；新增 `THIRD-PARTY-NOTICES.md` 与 `expressive/vendor/README.md`；
+- **安卓映射**：新增 `android/DSExpress.kt`（`DSExpressMotion` 5 时长 / 3 曲线 / 错峰，`DSExpressSpring` 取自 Stringers MIT 弹簧参数 response 0.42 / damping 0.68 与叠卡 0.50 / 0.85），由新脚本校验；
+- **校验与文档**：新增 `scripts/check-expressive.mjs`（8 项：令牌 / 隔离 / 字面量 / 作用域与减弱动态 / showcase / 许可 / 安卓 / 文档入口）与测试；新增 `DESIGN-EXPRESSIVE.md`（Google lint 0 error）、`references/expressive.md`；README / SKILL / AGENTS / index / upstream / motion / prompts / checklists / evals 同步，用例 16 → 20（`version: 7`）；`index.html` 升 v4.0 并新增第 13 节表现层入口。
 
 ## v3.5 改了什么
 
@@ -196,9 +222,9 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 | Open Props | MIT | `--ease-elastic-out-1`（`.5,.75,.75,1.25`，过冲 6.5%）作为 `spring` |
 | shadcn/ui | MIT | 按钮 / 输入高度与水平内边距的尺寸基准 |
 | Radix Themes | MIT | 间距 4 / 8 / 12 / 16 / 24 与圆角 3–16 的量级参考 |
-| Stringers（什么值得做） | MIT | 上游现成库：300+ 风格卡（`design-md/`）、100 个 60fps 动效、160 组流程卡、780+ 设计 Skill；另有 Craft Floor 与 60fps 纪律（v3.1）。需要时按 `references/upstream.md` 取，不 vendor（v3.2） |
-| 夏夏的 AI 灵感动效库 | MIT | 网页动效上游：38 期、362 组独立动效、265 组真实交互 + 中文提示词，纯网页实现，与 WebView 直接匹配；只借交互状态与节奏，`catalog.json` 现取，资产不入库（v3.5） |
-| DawnUI | **PolyForm Noncommercial 1.0.0（非商业）** | 网页微交互上游：387 个组件、单文件导出与只读 MCP；只借交互思路与状态顺序，不复制代码或资源，商业项目禁用其源码与派生（v3.5） |
+| Stringers（什么值得做） | MIT | 上游现成库：300+ 风格卡（`design-md/`）、100 个 60fps 动效、160 组流程卡、780+ 设计 Skill；另有 Craft Floor 与 60fps 纪律（v3.1）。需要时按 `references/upstream.md` 取，不 vendor（v3.2）；表现层 `DSExpress.kt` 取其弹簧数值 response 0.42 / damping 0.68、叠卡 0.50 / 0.85（v4.0） |
+| 夏夏的 AI 灵感动效库 | MIT | 网页动效上游：38 期、362 组独立动效、265 组真实交互 + 中文提示词，纯网页实现，与 WebView 直接匹配；表现层直接收录 `37-nav-label`（伸缩标签底栏）与 `38-count-roll`（回弹滚字）现成实现并保留 `LICENSE.txt`（v4.0） |
+| DawnUI | **PolyForm Noncommercial 1.0.0（非商业）** | 网页微交互上游：387 个组件、单文件导出与只读 MCP；表现层原样收录 8 个交互组件于 `expressive/vendor/dawnui/`，保留 `Required Notice` 与 `LICENSE.md`；**仅非商业**，商业项目不得使用该目录，需作者授权（v4.0） |
 
 ## 致谢
 
@@ -208,8 +234,9 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 - **动效与组件尺寸对标**：[Material 3 / AndroidX](https://github.com/androidx/androidx)（Apache-2.0）、[Fluent 2](https://github.com/microsoft/fluentui)（MIT）、[Carbon](https://github.com/carbon-design-system/carbon)（Apache-2.0）、[Shopify Polaris](https://github.com/Shopify/polaris)（MIT）、[Open Props](https://github.com/argyleink/open-props)（MIT）、[shadcn/ui](https://github.com/shadcn-ui/ui)（MIT）、[Radix Themes](https://github.com/radix-ui/themes)（MIT）。
 - **规范格式与色板**：[Google DESIGN.md](https://github.com/google-labs-code/design.md)（`@google/design.md` 的格式、lint 与 export 工具链）、[Radix Colors](https://github.com/radix-ui/colors)（12 阶色板，MIT）。
 - **上游现成库与工艺底线**：[Stringers · 什么值得做](https://github.com/komako-workshop/stringers)（MIT）—— 需要新视觉风格、动效手感、交互流程或专项设计 Skill 时先去它那里取现成的（300+ 风格卡、100 个 60fps 动效、160 组流程、780+ 开源设计 Skill），只抽参数与结构再映射进本系统（见 `references/upstream.md`）；其 `craft-floor.md` 的反 AI 味底线与 `motion.md` 的 60fps / 减弱动态纪律已按网页 + 安卓改写进检查清单。上游资产不入库；不引入 SwiftUI / Expo 依赖，不采用付费墙 / 过审 / ASO 结论（超出本规范范围）。
-- **网页动效上游**：[夏夏的 AI 灵感动效库](https://github.com/xiaxia-motion/xiaxia-motion-library)（MIT）—— 纯网页交互动效源码、中文提示词与交互接入细节（`onChange` / 拖拽取消 / 键盘 / `reducedMotion` / `aria-live`），按 `references/upstream.md` 现取现用，只借参数、结构与检查项，不复制 ZIP / 源码 / 提示词入库。
-- **网页微交互参考**：[DawnUI](https://github.com/csuyincs-creator/dawnui)（**PolyForm Noncommercial License 1.0.0**）—— 387 个纯 HTML / CSS / JS 微交互、单文件导出与只读 MCP；仅作非商业项目与交互思路参考，不复制代码或演示素材，商业用途需作者授权，分发起码保留 `Required Notice`。
+- **网页动效上游**：[夏夏的 AI 灵感动效库](https://github.com/xiaxia-motion/xiaxia-motion-library)（MIT）—— 纯网页交互动效源码、中文提示词与交互接入细节（`onChange` / 拖拽取消 / 键盘 / `reducedMotion` / `aria-live`）；表现层直接收录 `37-nav-label`（伸缩标签底栏）与 `38-count-roll`（回弹滚字）的 `effect.js` 现成实现，嵌入壳按上游 README 的 `effect.mount()` 示例接入，保留 `LICENSE.txt`。
+- **网页微交互参考**：[DawnUI](https://github.com/csuyincs-creator/dawnui)（**PolyForm Noncommercial License 1.0.0**）—— 387 个纯 HTML / CSS / JS 微交互、单文件导出与只读 MCP；表现层在 `expressive/vendor/dawnui/` 原样收录 8 个交互组件并保留 `Required Notice` 与 `LICENSE.md`，**仅限非商业使用**，商业项目需作者授权或删除该目录。
+- **弹簧仓库**：[Stringers · 什么值得做](https://github.com/komako-workshop/stringers)（MIT）—— 表现层 `android/DSExpress.kt` 的弹簧参数取自其 `motion/elastic-quantity-stepper`（response 0.42 / damping 0.68）与 `motion/wallet-stack-card-peek`（response 0.50 / zeta 0.85），只取数值与出处，不复制 SwiftUI / Expo 源码。
 - **文档组织启发**：`awesome-design-md`（getdesign.md）的 DESIGN.md 集合思路。
 
 ## 许可
@@ -217,3 +244,5 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
 
 除 Anthropic, PBC 及其关联方、员工、外包与 Claude 系列产品 / 爬虫 / 内部研究模型外，任何个人、组织与 AI 工具均可免费使用、修改、分发与商用，衍生作品须保留同样的排除条款。该协议属于 source-available（源代码可用），不是 OSI 认证的标准开源许可。协议原文见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
+
+**混合许可提示**：`expressive/vendor/dawnui/` 下的 DawnUI 组件沿用 **PolyForm Noncommercial 1.0.0**，不属于上述 MITNC 授予范围，仅限非商业使用；完整清单与边界见 `THIRD-PARTY-NOTICES.md` 与 `expressive/vendor/README.md`。`expressive/vendor/xiaxia/` 为 MIT，可商用（保留 `LICENSE.txt`）。

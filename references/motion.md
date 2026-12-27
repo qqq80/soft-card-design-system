@@ -86,6 +86,10 @@
 - 自动轮播 / 自动播放的内容在减弱动态下不自动开始。
 - 在 `soft-card.css` 中已对 `.sc` 作用域内置上述规则。
 
+## 表现层（Expressive Tier）
+
+以上 3 曲线 5 时长（100–500ms）是**核心层**的唯一动效语言。演示 / 汇报 / 落地页等需要更强张力的场景走独立的**表现层**：`<html data-surface="expressive">` 显式启用，使用 `--ex-*` 命名空间（5 时长 `.12 / .24 / .48 / .76 / 1.2s` + 错峰 `70ms` + 3 曲线 glide / sweep / pop），闭式过冲上限 12%（`--ex-ease-pop` 实测 9.78%）；核心层不得引用 `--ex-*`，表现层不得覆盖 `--ui-*`。规则、现成组件与安卓映射见 `DESIGN-EXPRESSIVE.md` 与 `references/expressive.md`，校验 `node scripts/check-expressive.mjs`。
+
 ## 禁止
 
 - 用弹跳 / 抖动 / 闪烁强调错误或提醒。
