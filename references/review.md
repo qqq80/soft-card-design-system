@@ -19,7 +19,7 @@
 
    | 画面里有什么 | 接着读 |
    |---|---|
-   | 按钮、标签、徽标、分段、开关、输入框 | `references/components.md` |
+   | 按钮、标签、徽标、分段、开关、输入框、步进器 | `references/components.md` |
    | 列表、二级页、弹层、底栏、页头、空 / 错误态 | `references/layout.md`、`references/components.md` |
    | 有入场、切换、弹层动画或滚动效果 | `references/motion.md` |
    | 只给源码 / 要给代码级修改 | `references/audit.md` |

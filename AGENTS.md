@@ -20,7 +20,7 @@
 | `index.html` | 核心规范说明页（单文件、零依赖，13 章，含第 12 章「网页与安卓」与第 13 章「表现层」） |
 | `showcase.html` | 表现层实机展台（零外链）：首屏 1 个 + 展台 9 个共 10 个上游现成组件 iframe（DawnUI 8 + 夏夏 2）+ 规则 + 配方 |
 | `tokens.css` | 核心唯一数值来源（浅 / 深 / 大字，74 条 `--ui-*`，含遮罩、3 条曲线、5 档时长、层级） |
-| `soft-card.css` | 核心组件样式（`.sc` 作用域），曲线与时长走令牌 |
+| `soft-card.css` | 核心组件样式（`.sc` 作用域，含按钮 / 输入 / 步进器等），曲线与时长走令牌 |
 | `expressive-tokens.css` | 表现层令牌（`--ex-*`，仅 `[data-surface="expressive"]` 生效，不覆盖 `--ui-*`） |
 | `expressive.css` | 表现层舞台与版式（`.sx-*`），按钮 / 卡片继续复用 `.sc-*` |
 | `expressive/vendor/` | 表现层现成组件：DawnUI 8 个（PolyForm 非商业，隔离）、夏夏 2 个（MIT）；保留许可 |
@@ -30,7 +30,7 @@
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的核心样板页 |
 | `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`） |
 | `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`audit.mjs` 与测试 |
-| `evals/` | 20 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层用例 |
+| `evals/` | 21 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器用例 |
 
 ## 改动约定
 

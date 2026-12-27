@@ -37,11 +37,33 @@
 - **徽标** `.sc-badge`：12px / 700、内边距 8 12、`primary-soft` 底 + `primary-strong` 字。变体 `.gold`（金色 16% 混 `surface` 底 + `gold-ink` 字）、`.warn`（警示 14% 混 `surface` 底 + `warn-ink` 字）。
 - **横幅** `.sc-banner`：圆角 28、内边距 12 16、13px / 1.5、`primary-soft` 底 + `primary-strong` 字；内嵌按钮为 `surface` 底、12px / 700、胶囊。横幅只用于「告知 + 一个动作」，不叠加多个操作。
 
-## 分段 · 开关 · 输入
+## 分段 · 开关 · 输入 · 步进器
 
 - **分段** `.sc-seg`：`surface-muted` 胶囊槽、内边距 4、间隙 0；按钮等分、内边距 12 0、13px / 600、`ink-3`；选中按钮 `surface` 底 + `primary-strong` 字 / 700 + `shadow-sm`。2–4 项；超过 4 项改用标签或列表。
 - **开关** `.sc-switch`：42×24 轨道、圆点 18（`--ui-knob`）、`::before` 透明热区 48×48、`role="switch"` + `aria-checked`；关 = `line` 底，开 = `primary` 底，圆点右移 18px（`0.40s` spring）。
 - **输入框** `.sc-input`：无边框、`surface-muted` 底、圆角 16、内边距 12 16、13px；占位符 `ink-3`；聚焦 `2px primary-2` 外框偏移 2。多行用 `textarea.sc-input`；输入区不只靠占位符说明（要有可见标签或 `aria-label`）。
+- **数字输入**：`.sc-input[type="number"]` 与 `.sc-step-input` 隐藏浏览器自带的上下 spinner（`appearance: textfield`，并隐藏 `::-webkit-inner-spin-button` / `::-webkit-outer-spin-button`）；不把原生 spinner 当步进器用。需要加减调节时用 `.sc-stepper`。
+- **步进器** `.sc-stepper`：数量、份数、随机数范围等小整数微调，替代原生 number spinner 与自拼加减按钮。
+  - **外观**：`inline-flex`、高 48、胶囊圆角（`--ui-radius-full`）、`surface-muted` 底、内边距 4、间隙 4，整组宽约 144。两侧 `.sc-step-btn` 40×40 圆形、`surface` 底 + `primary-strong` 线性图标（18px / stroke 2 / 圆头）、`shadow-sm`、`::before` 透明热区补到 44×44（`inset: -2px`）；中间 `.sc-step-input` 48×40、透明底、数字 15px / 700、居中、`font-variant-numeric: tabular-nums`、无边框。
+  - **结构**（`data-min` / `data-max` / `data-step` 写在根上）：
+
+    ```html
+    <div class="sc-stepper" role="group" aria-label="生成数量" data-min="1" data-max="20" data-step="1">
+      <button class="sc-step-btn" type="button" data-dir="-1" aria-label="减少数量">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <input class="sc-step-input" type="text" inputmode="numeric" pattern="[0-9]*"
+        role="spinbutton" aria-label="生成数量" aria-valuemin="1" aria-valuemax="20" aria-valuenow="5" value="5">
+      <button class="sc-step-btn" type="button" data-dir="1" aria-label="增加数量">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    ```
+
+  - **行为**：点按按钮 ±`step`；`↑` / `↓` ±`step`，`PageUp` / `PageDown` ±10×`step`；聚焦全选便于直接键入；`Enter` 或失焦时解析并夹紧到 `[min, max]`，空值 / 非数字恢复上一个有效值；`aria-valuenow` 随值同步。允许负数时把输入改为 `inputmode="decimal"` 并去掉 `pattern`。
+  - **边界与禁用**：值 ≤ `min` 时减号 `disabled`，值 ≥ `max` 时加号 `disabled`；整组禁用时按钮与输入全部 `disabled`，各自 `opacity: .45` 且 `cursor: not-allowed`，不换颜色。禁用按钮去掉阴影。
+  - **动效**：按压 `scale(.95)` 走 `--ui-dur-press`（`.1s`）`standard`，松手走 `--ui-dur-slow`（`.4s`）`spring` 回弹；不写额外时长 / 曲线。不做长按连发（避免无节制变化与误触），大跨度用 PageUp/PageDown 或直接键入。
+  - **禁止**：用原生 number spinner 或自拼 32px 文字按钮、写死颜色 / 圆角 / 间距、到界限仍可点、越界或空值提交。参考实现见 `examples/example.html` 的 `initStepper`。
 
 ## 列表与二级页头
 
@@ -92,3 +114,4 @@
 | `.tabbar` / `.tab-ind` | `.sc-tabbar` / `.sc-tab-ind` |
 | `.toppill` | `.sc-toppill` |
 | `.input-demo` | `.sc-input` |
+| `.stepper` / `.step-btn` / `.step-input` | `.sc-stepper` / `.sc-step-btn` / `.sc-step-input` |

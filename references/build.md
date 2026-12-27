@@ -63,6 +63,7 @@
 | 2–4 项切换 | `.sc-seg` |
 | 二态设置 | `.sc-switch`（`role="switch"` + `aria-checked`） |
 | 输入 | `.sc-input`（有可见标签或 `aria-label`） |
+| 数量 / 数字微调 | `.sc-stepper`（`role="group"` + `role="spinbutton"`，到上下限禁用按钮，失焦夹紧） |
 | 设置项 / 菜单 | `.sc-list` + `.sc-row` |
 | 二级页面 | `.sc-subhead` + `.sc-back`，内容用 `.sc-card` |
 | 新建 / 确认 | `.sc-sheet`，从底部滑入 |

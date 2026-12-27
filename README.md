@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`。v4.1 补齐核心层**数字步进器** `.sc-stepper`（48 高胶囊槽 + 两个 40 圆按钮 + 等宽数字输入），并隐藏数字输入的原生 number spinner。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.0**（2026-12）
+- 当前版本：**v4.1**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`；表现层展台：`showcase.html`（显式启用 `data-surface="expressive"`，含现成组件实机）
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -22,13 +22,13 @@
 | `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
 | `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。13 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓 / 表现层；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
 | `tokens.css` | 核心设计令牌（**核心唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **74** 条 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、7 档层级），可直接复制进项目 |
-| `soft-card.css` | 核心组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距与动效全部走 `var(--ui-*)`；阴影走 `--ui-shadow-*` 令牌，组件局部柔影用 `color-mix` 从令牌派生（`check-css.mjs` 校验，不检查 `box-shadow`） |
+| `soft-card.css` | 核心组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、步进器、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距与动效全部走 `var(--ui-*)`；阴影走 `--ui-shadow-*` 令牌，组件局部柔影用 `color-mix` 从令牌派生（`check-css.mjs` 校验，不检查 `box-shadow`） |
 | `expressive-tokens.css` | 表现层令牌（`--ex-*` 独立命名空间，仅 `[data-surface="expressive"]` 生效）：5 时长 + 1 错峰 + 3 曲线 + 舞台 / 光感 / 展示字号；不覆盖任何 `--ui-*` |
 | `expressive.css` | 表现层舞台与版式（`.sx-*`）：首屏 / 章节 / 展台卡 / 规则表 / 滚动揭示；不手搓微交互，按钮 / 卡片 / 标签继续用 `.sc-*`；内置减弱动态降级 |
 | `expressive/vendor/` | 表现层现成组件（**核心不依赖**）：`dawnui/` 8 个交互组件（**PolyForm Noncommercial 1.0.0，隔离且仅非商业**）、`xiaxia/` 2 个 MIT 组件（`nav-label` / `count-roll` + 嵌入壳）；保留各自许可与 `Required Notice` |
 | `android/DSTheme.kt` | 安卓核心令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应（`DSType` 8 档字阶、`DSMotion` 3 曲线 5 时长） |
 | `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion`（5 时长 / 3 曲线 / 错峰 70ms）与 `DSExpressSpring`（Stringers MIT 弹簧 response 0.42 / damping 0.68；叠卡 0.50 / 0.85），由 `check-expressive.mjs` 校验 |
-| `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
+| `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层、步进器交互（`initStepper`） |
 | `THIRD-PARTY-NOTICES.md` | 第三方组件与许可告知：DawnUI 非商业边界、夏夏 MIT、Stringers 参数来源 |
 | `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`expressive.md`（表现层落地、现成组件与配方）、`prompts.md`（提示词）、`upstream.md`（上游取用：Stringers，不造轮子）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
 | `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
@@ -38,7 +38,7 @@
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
 | `scripts/check-expressive.mjs` | 表现层校验（8 项）：`--ex-*` 令牌、与核心隔离、舞台/嵌入壳字面量、作用域与减弱动态、showcase 本地 iframe、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
-| `evals/cases.json` | 20 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例（含期望与禁止项） |
+| `evals/cases.json` | 21 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器用例（含期望与禁止项） |
 | `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
 `scripts/*.test.mjs` 是上述脚本的 `node --test` 自测。
@@ -94,7 +94,7 @@
 - 颜色一律走 `var(--ui-*)`，不写死色值；深色主题只替换令牌，不为深色单独写样式。
 - 强调色只有一个（主色）；金色只用于荣誉/提示，暖色只用于警示与错误。
 - 卡片不描边、不重投影；用留白和 28 圆角分组，卡片间距 12px。
-- 圆角只有四档：12 / 16 / 28 / 999（按钮与分段滑块走 999，输入走 16，横幅与底部弹层顶角走 28）；间距走 4px 网格。
+- 圆角只有四档：12 / 16 / 28 / 999（按钮、分段、开关、步进器走 999，输入走 16，横幅与底部弹层顶角走 28）；间距走 4px 网格。
 - 动效只解释因果：只用 `transform` / `opacity` 与 3 条曲线（`--ui-ease-standard/emphasized/spring`）、5 档时长（`--ui-dur-press/fast/base/slow/enter`）；过冲只限 `spring` 且峰值 6.5%（图标选中 0.82 → 1.065 → 1）；45ms 错峰步进只作延迟间隔，不算时长档；全部可被 `prefers-reduced-motion` 关闭。
 - 组件与示例页不写死圆角、字号、间距、颜色、时长、曲线与 `z-index`，一律走 `var(--ui-*)`；不裸写 `ease` / `linear` 缓动关键字；由 `node scripts/check-css.mjs` 拦截。
 - 底栏常驻，不因滚动收缩、隐藏或改变高度。
@@ -133,6 +133,13 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 5. 收尾：`git tag v4.0 && git push origin v4.0`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v4.1 改了什么
+
+- **新增核心步进器 `.sc-stepper`**：48 高胶囊槽（`surface-muted`、内边距 4、间隙 4）+ 两个 `.sc-step-btn`（40×40 圆形、`surface` 底 + `primary-strong` 图标、`shadow-sm`、透明热区 44）+ `.sc-step-input`（48×40、15px / 700 等宽数字居中）；按压 `scale(.95)` + 0.40s `spring` 回弹；到 `min` / `max` 对应按钮禁用；`role="group"` + 输入 `role="spinbutton"` + `aria-valuemin/max/now`。不新增令牌，全部复用现有 `--ui-*`；
+- **隐藏原生 number spinner**：`.sc-input[type="number"]` 与 `.sc-step-input` 统一 `appearance: textfield` 并隐藏 `::-webkit-inner-spin-button` / `::-webkit-outer-spin-button`，不再出现浏览器默认的上下箭头；
+- **示例与规范页**：`examples/example.html` 与 `index.html` 第 06 节加入可交互步进器（`initStepper`：按钮 / ↑↓ / PageUp / PageDown / 直接输入 / 失焦与回车夹紧 / 边界禁用）；`index.html` 升 v4.1；
+- **文档与用例**：`DESIGN.md` 升 `4.1.0`（新增 `stepper` YAML 组件与 Do / Don't，Google lint 0 error）；`references/components.md`、`accessibility.md`、`checklists.md`、`prompts.md`、`build.md`、`review.md`、README / SKILL / AGENTS 同步；`evals/cases.json` 加第 21 条步进器用例（`version: 8`）；`soft-card.css` 与示例通过 `check-css`。
 
 ## v4.0 改了什么
 

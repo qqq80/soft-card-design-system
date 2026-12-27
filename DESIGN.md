@@ -247,14 +247,14 @@ spacing:
 
 ## Shapes
 
-**四档圆角**：全局只用 12 / 16 / 28 / 999（圆形用 50%）；按钮、标签、底栏走 999，内嵌组件与输入框 16，图标底 12，卡片 / 弹层 / 横幅 / 列表 28。不允许自行发明 6 / 10 / 14 / 18 / 20 / 22 / 24 / 32 等值。
+**四档圆角**：全局只用 12 / 16 / 28 / 999（圆形用 50%）；按钮、标签、分段、开关、步进器、底栏走 999，内嵌组件与输入框 16，图标底 12，卡片 / 弹层 / 横幅 / 列表 28。不允许自行发明 6 / 10 / 14 / 18 / 20 / 22 / 24 / 32 等值。
 
 | 令牌 | 值 | 适用范围 |
 |---|---|---|
 | `sm` | 12px | 行内图标底 `.sc-r-ico`、小徽章、check 方块 |
 | `md` | 16px | 内嵌小组件、输入框 `.sc-input`、输入聚焦外框 |
 | `lg` | 28px | 卡片、列表容器、横幅、底部弹层上两角 |
-| `full` | 999px | 按钮、标签、徽标、分段、开关、底栏、顶栏胶囊、头像 |
+| `full` | 999px | 按钮、标签、徽标、分段、开关、步进器槽与按钮、底栏、顶栏胶囊、头像 |
 
 **嵌套同心**：内层圆角 = 外层圆角 − 内外边距（例：卡片圆角 28、内边距 16–20 → 内部图片 / 区块取 12）。同一层级的按钮、输入框、卡片必须使用相同圆角。
 
@@ -431,6 +431,24 @@ components:
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     height: 48px
+  stepper:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    height: 48px
+    padding: 4px
+  stepper-button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    height: 40px
+  stepper-input:
+    backgroundColor: "{colors.surface-muted}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.full}"
+    height: 40px
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -480,7 +498,8 @@ components:
 | 主按钮 | `.sc-btn-primary`：高 48、胶囊圆角、内边距 0 24、15px / 700、`primary-strong` 底 + `on-primary` 字、主色柔影 | 按下 `scale(.95)` 0.10s、松手 0.40s 回弹；一屏只能有一个；禁用 `opacity:.45` 且 `cursor:not-allowed` |
 | 次按钮 / 危险按钮 | `.sc-btn-ghost` 高 44 胶囊（透明热区 48）、内边距 0 20、`surface-muted` 底 + `ink-2` 字；`.sc-btn-warn` 高 48 胶囊、内边距 0 16、`warn-ink` 字 | 危险按钮不用满屏红色；禁用同主按钮 |
 | 标签 / 徽标 / 横幅 | `.sc-chip`（选中 `.on`）、`.sc-badge`（`.gold` / `.warn`）、`.sc-banner` | 标签 2–8 个，可换行；横幅只做「告知 + 一个动作」 |
-| 分段 / 开关 / 输入 | `.sc-seg`（2–4 项，选中 `surface` 底 + `shadow-sm`）；`.sc-switch`（42×24、透明热区 48×48、`role="switch"` + `aria-checked`）；`.sc-input`（无边框、`surface-muted` 底、圆角 16、内边距 12 16、聚焦 2px `primary-2`） | 输入必须有可见标签或 `aria-label`；错误经 `aria-describedby` 关联 |
+| 分段 / 开关 / 输入 | `.sc-seg`（2–4 项，选中 `surface` 底 + `shadow-sm`）；`.sc-switch`（42×24、透明热区 48×48、`role="switch"` + `aria-checked`）；`.sc-input`（无边框、`surface-muted` 底、圆角 16、内边距 12 16、聚焦 2px `primary-2`） | 输入必须有可见标签或 `aria-label`；错误经 `aria-describedby` 关联；数字输入隐藏原生 spinner |
+| 步进器 | `.sc-stepper`：高 48 胶囊槽（`surface-muted`、内边距 4、间隙 4）+ 两个 `.sc-step-btn`（40 圆、`surface` 底 + `primary-strong` 图标、`shadow-sm`、透明热区 44）+ `.sc-step-input`（48×40、数字 15 / 700 等宽居中、无边框底透明） | 输入 `role="spinbutton"` + `aria-valuemin/max/now`；按钮 `aria-label`；到上下限对应按钮 `disabled`；失焦 / 回车夹紧；↑↓ ±step、PageUp/PageDown ±10 step；按压 `scale(.95)` 0.10s、松手 0.40s `spring` |
 | 卡片 / 列表 | `.sc-card`（`surface`、28 圆角、`shadow-card`、内边距 16 20）；`.sc-list` + `.sc-row`（最小高 62、1px `line` 分隔） | 卡片不描边、不嵌套；行内 `34×34` 图标底 `.sc-r-ico`、右箭头 `.sc-chev` |
 | 二级页头 | `.sc-subhead`：返回按钮 `.sc-back` 40×40 圆形 + 标题 23 / 800 + 副标 12 `ink-3` | 返回按钮必须有 `aria-label="返回"`；逐级返回 |
 | 底部弹层 | `.sc-sheet`：`surface`、顶角 28、把手 36×4 `line-strong`、上滑 0.50s emphasized、遮罩 `overlay` 淡入 0.20s | 点遮罩 / `Esc` / 返回键可关；破坏性确认点遮罩不关；焦点移入并还原 |
@@ -501,6 +520,7 @@ components:
 - Do 动效只用 `transform` / `opacity` 与 `--ui-dur-*` / `--ui-ease-*`，并实现 `prefers-reduced-motion`。
 - Do 六种组合验收：浅 / 深 × 标准 / 大字 × 320px，无横向滚动、无文字裁切、底栏不遮主操作。
 - Do 数字用等宽数字，文案说清对象与结果。
+- Do 数字调节用 `.sc-stepper`（独立数字输入用 `.sc-input[type="number"]` 并隐藏原生 spinner）；到上下限禁用对应按钮，输入越界夹紧并同步 `aria-valuenow`。
 
 **AI 生成界面禁止行为清单（Don't，逐条硬约束）**
 
@@ -533,6 +553,8 @@ components:
 27. Don't 用渐变文字、装饰性进度环、迷你趋势图或「大数字指标」盒代替真实内容；不用皇冠 / 钻石 / 闪光贴纸暗示 Pro。
 28. Don't 为每一行列表都贴彩色圆角方块图标（`.sc-r-ico` 只给需要扫读区分的行）；不在每个标题上方叠 kicker / eyebrow 小标签。
 29. Don't 用 emoji 当界面图标；统一一套线性图标，装饰图标 `aria-hidden="true"`。
+30. Don't 把原生 `<input type="number">` 的上下 spinner 当步进器，或自己拼两个风格不一的加减按钮；数字步进统一用 `.sc-stepper`，原生数字输入隐藏 spinner（`appearance: textfield` + `::-webkit-*-spin-button`）。
+31. Don't 让步进器允许越界或空值提交、到界限仍可点击；失焦 / 回车夹紧到 `[min, max]`，到限按钮 `disabled`，并同步 `aria-valuenow` 与按钮可访问名。
 
 ## Platform Interaction Matrix
 
@@ -621,4 +643,4 @@ components:
 6. **生成后自检**：无裸 hex；无裸 px 颜色 / 圆角 / 间距；一屏一个主按钮；阴影只出现在卡片与浮层；动效只涉及 `transform` / `opacity` 且时长在五档内、曲线在三条内；有 `:focus-visible` 与禁用态；亮 / 暗 / 大字 / 320px 各看一次；无 emoji 与「确定 / 提交」式文案；安卓页面实现 `window.dsBack()` 与安全区。
 7. **缺现成风格 / 动效 / 流程 / 设计 Skill**：先查 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers（`design-md/<brand>/DESIGN.md`、`stringers.io/styles|motion|flows|skills`），网页动效与交互细节查夏夏动效库（`catalog.json`、`notes/`、`zips/` 的 README 与提示词），网页成品微交互查 DawnUI（`dawnui.csuyincs.dpdns.org/components/`、只读 MCP；**PolyForm 非商业许可，核心层只借思路**）；核心层只抽参数与结构，映射到本文件令牌与红线，上游源码 / ZIP / 素材不入核心，商业项目不取用 DawnUI 实现。表现层（`data-surface="expressive"`）例外：可直接用 `expressive/vendor/` 隔离收录的现成组件（DawnUI 8 个仅非商业、夏夏 2 个 MIT），规则见 `DESIGN-EXPRESSIVE.md` 与 `THIRD-PARTY-NOTICES.md`。
 8. **仓库改动与发版**：改本仓库时先在分支（`feat/*`）提交与推送，不直接改 `main`；一版做完、校验全过再合入 `main` 发版（Pages 从 `main` 构建），只快进不强推，发版打 tag（见 `AGENTS.md › 分支与发布`）。
-9. **版本**：`4.0.0`（schema `alpha`）。表现层子规范见 `DESIGN-EXPRESSIVE.md`（独立 `--ex-*` 令牌，不改变本文件）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
+9. **版本**：`4.1.0`（schema `alpha`）。表现层子规范见 `DESIGN-EXPRESSIVE.md`（独立 `--ex-*` 令牌，不改变本文件）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。

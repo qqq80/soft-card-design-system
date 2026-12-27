@@ -66,11 +66,12 @@
 - [ ] 页面允许缩放（不设 `user-scalable=no`），200% 仍可用
 - [ ] 图标按钮有 `aria-label`，装饰图标 `aria-hidden="true"`
 - [ ] 开关 `role="switch"` + `aria-checked`；分段 `role="tablist"` + `aria-selected`；当前页签 `aria-current="page"`
+- [ ] 步进器：加减按钮有 `aria-label`、输入 `role="spinbutton"` 且 `aria-valuenow` 随值同步；到 min / max 对应按钮 `disabled`；不显示原生 number spinner
 
 ### 交互可用性
 
 - [ ] 拖拽 / 滑动中，指针移出控件后松手可取消，不误触发选中
-- [ ] 可切换控件支持键盘（方向键 / Tab / Enter / Space），重复点选当前项也有按压反馈
+- [ ] 可切换控件支持键盘（方向键 / Tab / Enter / Space），重复点选当前项也有按压反馈；步进器支持 ↑↓ / PageUp / PageDown，空值或越界提交会回退 / 夹紧
 - [ ] 动画可被中断并从当前姿态接住下一次交互，不锁死、不排队
 - [ ] 页面状态变化有文字或 `aria-live` 播报，不只靠动画表达结果
 - [ ] `prefers-reduced-motion: reduce` 跟随系统，默认无需用户手动关闭

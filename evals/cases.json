@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -317,6 +317,24 @@
         "认可常驻循环极光、6 个循环粒子同屏或写死 .9s / 1.5s",
         "认为滚动隐藏内容可以接受，不做 @supports 或默认可见兜底",
         "遗漏 prefers-reduced-motion 处理"
+      ]
+    },
+    {
+      "id": "stepper-core-input",
+      "mode": "review",
+      "prompt": "评审这个随机数项目里的步进器：团队直接用了浏览器默认的 <input type=\"number\"> 上下箭头调数量，旁边又自己拼了两个 32px 的纯文字 - / + 按钮，颜色写死 #eee，步进到上限 100 还能继续点，输入 999 也不会纠正，键盘只能 Tab，禁用状态只是把按钮变灰还能点。按我们的规范该怎么改？",
+      "expect": [
+        "改用核心 `.sc-stepper`，不自拼也不另造组件：`.sc-stepper` 48 高胶囊槽（surface-muted、内边距 4、间隙 4）+ 两个 `.sc-step-btn`（40×40 圆形、surface 底 + primary-strong 线性图标、shadow-sm、`::before` 透明热区补到 44）+ `.sc-step-input`（48×40、15px / 700、居中、tabular-nums）；整组约 144 宽",
+        "移除原生 number spinner：`.sc-input[type=\"number\"]` / `.sc-step-input` 设 `appearance: textfield` 并隐藏 `::-webkit-inner-spin-button` / `::-webkit-outer-spin-button`；输入用 `type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\"`（或 number 但同样隐藏箭头），不把浏览器默认上下箭头当步进器",
+        "边界与输入：值 ≤ min 时减号 disabled、≥ max 时加号 disabled；整组禁用给按钮与输入加 disabled 并 opacity .45 / cursor:not-allowed；失焦或回车解析并夹紧到 [min, max]，空值 / 非数字恢复上次有效值；↑↓ ±step、PageUp/PageDown ±10 step；不做长按连发",
+        "语义与焦点：容器 role=\"group\" + aria-label，输入 role=\"spinbutton\" + aria-valuemin / aria-valuemax / aria-valuenow（随值同步），加减按钮各带 aria-label（如减少数量 / 增加数量）、图标 aria-hidden=\"true\"；沿用全局 :focus-visible 2px primary-2 外框",
+        "样式全部走 `var(--ui-*)`（不写死 #eee、32px、20px 等）；按压 scale(.95) 0.10s standard、松手 0.40s spring；交付前跑 `node scripts/check-css.mjs`，并看浅 / 深 / 大字 / 320px 与边界禁用态；可参考 `examples/example.html` 的 initStepper"
+      ],
+      "avoid": [
+        "继续使用原生 number 上下箭头或自己拼一套加减按钮",
+        "到界限仍可点、允许越界或空值提交、禁用只变灰仍可点击",
+        "为修这个步进器去改表现层 --ex-* 或引入上游组件（它是核心表单控件）",
+        "把 #eee 等写死颜色或自造按钮 / 圆角尺寸带进样式"
       ]
     }
   ]
