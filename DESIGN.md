@@ -595,6 +595,7 @@ components:
 | **Fluent 2 / Material 3 / Open Props** | 动效三条曲线与五档时长的开源出处（过冲峰值 6.5%，时长梯度 100–500ms） | 16 档时长、9 条曲线、逐点弹簧 |
 | **shadcn/ui / Radix Themes** | 4 / 8 / 12 间距与输入框尺寸基线；中性灰 + 单一强调色 | 默认 36px 控件高度与 shadcn 中性灰板 |
 | **Stringers · 什么值得做** | 上游现成库（300+ 风格卡、100 个 60fps 动效、160 组流程、780+ 开源设计 Skill，按 `references/upstream.md` 需要时现取）；反 AI 味 Craft Floor（真实数据、不造紧迫、不隐藏价格、不拿装饰凑版面）与 60fps 动效纪律 | 直接套用 iOS 皮肤、把风格卡 / 源码 / 素材复制进仓库、引入 SwiftUI / Expo 依赖、付费墙 / 过审 / ASO 结论 |
+| **夏夏的 AI 灵感动效库** | 网页动效上游（MIT，38 期 362 组独立动效、265 组真实交互 + 中文提示词）；只借交互状态顺序、手势与落点节奏、拖拽取消 / 键盘 / `reducedMotion` / `aria-live` 等可用性做法 | Canvas / SVG / WebGL 逐帧源码与 ZIP 整包入库、霓虹 / 浮光 / 拟物粒子等炫技效果、第三方运行库依赖 |
 
 **本系统落点**：限制变量数量而不是增加样式——有彩色 2 个（墨 + 主色，状态色除外）、圆角 4 档、时长 5 档、曲线 3 条、字重 4 档、阴影 5 档。变量越少，AI 生成时的漂移面越小。
 
@@ -617,6 +618,6 @@ components:
    `lint` 的对比度问题只输出 warning、退出码仍为 0；需要 CI 拦截时解析 JSON 输出。`orphaned-tokens` warning 属正常（深色覆盖令牌与 border / overlay 等规范未提供组件属性的令牌），不要为消警删除令牌。
 5. **修改流程**：改 `tokens.css` → 同步 `index.html` 内联与 `#tokenCode`、`references/tokens.md` 颜色表、`android/DSTheme.kt` → 跑 `check-tokens`、`check-android`、`check-css`、`contrast`、`check-refs`、`node --test scripts/*.test.mjs`。禁止只改 CSS 不改令牌表。
 6. **生成后自检**：无裸 hex；无裸 px 颜色 / 圆角 / 间距；一屏一个主按钮；阴影只出现在卡片与浮层；动效只涉及 `transform` / `opacity` 且时长在五档内、曲线在三条内；有 `:focus-visible` 与禁用态；亮 / 暗 / 大字 / 320px 各看一次；无 emoji 与「确定 / 提交」式文案；安卓页面实现 `window.dsBack()` 与安全区。
-7. **缺现成风格 / 动效 / 流程 / 设计 Skill**：先查 `references/upstream.md` 去 Stringers 上游取现成（`design-md/<brand>/DESIGN.md`、`stringers.io/styles|motion|flows|skills`）；只抽参数与结构，映射到本文件令牌与红线，上游资产不入库。
+7. **缺现成风格 / 动效 / 流程 / 设计 Skill**：先查 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers（`design-md/<brand>/DESIGN.md`、`stringers.io/styles|motion|flows|skills`），网页动效与交互细节查夏夏动效库（`catalog.json`、`notes/`、`zips/` 的 README 与提示词）；只抽参数与结构，映射到本文件令牌与红线，上游源码 / ZIP / 素材不入库。
 8. **仓库改动与发版**：改本仓库时先在分支（`feat/*`）提交与推送，不直接改 `main`；一版做完、校验全过再合入 `main` 发版（Pages 从 `main` 构建），只快进不强推，发版打 tag（见 `AGENTS.md › 分支与发布`）。
-9. **版本**：`3.4.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
+9. **版本**：`3.5.0`（schema `alpha`）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。

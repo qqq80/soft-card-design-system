@@ -8,7 +8,7 @@
 - 评审 / 新建 / 审计 UI 之前先读 `SKILL.md`；一次最多加载 5 个参考文件（`references/tokens.md` 与 `references/accessibility.md` 必读）。
 - 所有数值以 `tokens.css` 为准；对比度必须计算；不要发明令牌、圆角或曲线。
 - 安卓任务先读 `references/platforms.md` 与 `references/android.md`；改令牌后同步 `android/DSTheme.kt` 并跑 `node scripts/check-android.mjs`。
-- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 去 Stringers 取现成，只抽参数与结构并映射到 `--ui-*`；上游资产不入库。
+- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT）；只抽参数与结构并映射到 `--ui-*`；上游源码 / ZIP / 素材不入库，不搬逐帧画布。
 
 ## 目录
 
@@ -23,7 +23,7 @@
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的样板页 |
 | `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`） |
 | `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-refs.mjs`、`audit.mjs` 与测试 |
-| `evals/` | 14 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用用例 |
+| `evals/` | 15 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用用例 |
 
 ## 改动约定
 

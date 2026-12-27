@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入第二个上游「夏夏动效库」（MIT，纯网页交互动效），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库。
 
 - 在线预览：https://qqq80.github.io/soft-card-design-system/
-- 当前版本：**v3.4**（2026-12）
+- 当前版本：**v3.5**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -87,7 +87,7 @@
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
 - 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android` / `check-css`。
 - 安卓页面必须逐级返回（`window.dsBack()`），系统字体放大只切 `data-bigfont`，深色不强制反色。
-- 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去 Stringers 上游取（MIT），只取参数、结构与检查项；上游文件不入库。
+- 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT）；只取参数、结构与检查项，上游文件不入库。
 - 分支开发、`main` 发版：日常改动留在分支（推分支不触发 Pages），攒够一版且校验全过再合入 `main`；`main` 只快进、不强推，发版打标签。
 
 ## 自检命令
@@ -108,13 +108,20 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 
 `main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不想频繁发版，就把改动留在分支上**：推分支不会更新线上页面；攒够一版、全量校验通过，再推 `main` 发版。
 
-1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v3.4`（一版一条）。
-2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v3.4`），可当远端备份；推分支不影响线上。
+1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v3.5`（一版一条）。
+2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v3.5`），可当远端备份；推分支不影响线上。
 3. 发版前：跑完上面的全部自检命令（含 Google lint），全绿。
 4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。推送后 1–2 分钟 Pages 自动重建上线。
-5. 收尾：`git tag v3.4 && git push origin v3.4`；分支可留可删。
+5. 收尾：`git tag v3.5 && git push origin v3.5`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v3.5 改了什么
+
+- **接入网页动效上游**：`references/upstream.md` 新增第二个上游 [夏夏的 AI 灵感动效库](https://github.com/xiaxia-motion/xiaxia-motion-library)（MIT）—— 38 期、362 组独立动效、265 组真实交互，纯网页实现，与网页 + 安卓 WebView 直接匹配；与移动端上游 Stringers 互补，取用映射表、索引下载命令、取用流程与边界同步更新；
+- **明确取用边界**：只借状态顺序、手势与落点节奏、交互可用性做法与中文提示词写法；不搬 Canvas / SVG / WebGL 逐帧源码、ZIP 或提示词原文；霓虹 / 浮光 / 拟物粒子等炫技效果不进入柔和卡片体系；数值仍落回 3 曲线 5 时长、过冲 ≤6.5%、只 `transform` / `opacity`；
+- **交互可用性检查**：`references/checklists.md › 上线前检查清单` 新增「拖拽取消、键盘操作、`reducedMotion` 跟随系统、状态播报」四项，`references/review.md` 与 `references/motion.md` 同步；
+- **文档与用例**：`README.md`「开源对标」「致谢」补夏夏动效库，`SKILL.md` / `AGENTS.md` / `DESIGN.md`（`3.5.0`）/ `index.html` 版本 v3.5；`evals/cases.json` 加第 15 条网页动效上游取用用例（`version: 5`）。
 
 ## v3.4 改了什么
 
@@ -190,6 +197,7 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 | shadcn/ui | MIT | 按钮 / 输入高度与水平内边距的尺寸基准 |
 | Radix Themes | MIT | 间距 4 / 8 / 12 / 16 / 24 与圆角 3–16 的量级参考 |
 | Stringers（什么值得做） | MIT | 上游现成库：300+ 风格卡（`design-md/`）、100 个 60fps 动效、160 组流程卡、780+ 设计 Skill；另有 Craft Floor 与 60fps 纪律（v3.1）。需要时按 `references/upstream.md` 取，不 vendor（v3.2） |
+| 夏夏的 AI 灵感动效库 | MIT | 网页动效上游：38 期、362 组独立动效、265 组真实交互 + 中文提示词，纯网页实现，与 WebView 直接匹配；只借交互状态与节奏，`catalog.json` 现取，资产不入库（v3.5） |
 
 ## 致谢
 
@@ -199,6 +207,7 @@ npx @google/design.md lint DESIGN.md           # Google DESIGN.md 兼容校验�
 - **动效与组件尺寸对标**：[Material 3 / AndroidX](https://github.com/androidx/androidx)（Apache-2.0）、[Fluent 2](https://github.com/microsoft/fluentui)（MIT）、[Carbon](https://github.com/carbon-design-system/carbon)（Apache-2.0）、[Shopify Polaris](https://github.com/Shopify/polaris)（MIT）、[Open Props](https://github.com/argyleink/open-props)（MIT）、[shadcn/ui](https://github.com/shadcn-ui/ui)（MIT）、[Radix Themes](https://github.com/radix-ui/themes)（MIT）。
 - **规范格式与色板**：[Google DESIGN.md](https://github.com/google-labs-code/design.md)（`@google/design.md` 的格式、lint 与 export 工具链）、[Radix Colors](https://github.com/radix-ui/colors)（12 阶色板，MIT）。
 - **上游现成库与工艺底线**：[Stringers · 什么值得做](https://github.com/komako-workshop/stringers)（MIT）—— 需要新视觉风格、动效手感、交互流程或专项设计 Skill 时先去它那里取现成的（300+ 风格卡、100 个 60fps 动效、160 组流程、780+ 开源设计 Skill），只抽参数与结构再映射进本系统（见 `references/upstream.md`）；其 `craft-floor.md` 的反 AI 味底线与 `motion.md` 的 60fps / 减弱动态纪律已按网页 + 安卓改写进检查清单。上游资产不入库；不引入 SwiftUI / Expo 依赖，不采用付费墙 / 过审 / ASO 结论（超出本规范范围）。
+- **网页动效上游**：[夏夏的 AI 灵感动效库](https://github.com/xiaxia-motion/xiaxia-motion-library)（MIT）—— 纯网页交互动效源码、中文提示词与交互接入细节（`onChange` / 拖拽取消 / 键盘 / `reducedMotion` / `aria-live`），按 `references/upstream.md` 现取现用，只借参数、结构与检查项，不复制 ZIP / 源码 / 提示词入库。
 - **文档组织启发**：`awesome-design-md`（getdesign.md）的 DESIGN.md 集合思路。
 
 ## 许可

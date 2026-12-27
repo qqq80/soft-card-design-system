@@ -67,6 +67,14 @@
 - [ ] 图标按钮有 `aria-label`，装饰图标 `aria-hidden="true"`
 - [ ] 开关 `role="switch"` + `aria-checked`；分段 `role="tablist"` + `aria-selected`；当前页签 `aria-current="page"`
 
+### 交互可用性
+
+- [ ] 拖拽 / 滑动中，指针移出控件后松手可取消，不误触发选中
+- [ ] 可切换控件支持键盘（方向键 / Tab / Enter / Space），重复点选当前项也有按压反馈
+- [ ] 动画可被中断并从当前姿态接住下一次交互，不锁死、不排队
+- [ ] 页面状态变化有文字或 `aria-live` 播报，不只靠动画表达结果
+- [ ] `prefers-reduced-motion: reduce` 跟随系统，默认无需用户手动关闭
+
 ### 状态与内容
 
 - [ ] 空态、加载、错误、禁用四种状态都有设计
@@ -75,9 +83,9 @@
 
 ### 上游取用
 
-- [ ] 缺现成风格 / 动效 / 流程 / 设计 Skill 时已按 `references/upstream.md` 查 Stringers 上游，没有自造轮子
+- [ ] 缺现成风格 / 动效 / 流程 / 设计 Skill 时已按 `references/upstream.md` 查上游（Stringers 移动端 / 风格 / 流程 / Skill，夏夏动效库网页动效），没有自造轮子
 - [ ] 取用只抽参数 / 结构并换成 `--ui-*` 令牌与三曲线五时长；注明来源（项目 / 路径 / MIT）
-- [ ] 仓库与交付物中无上游源码、风格卡、截图或素材，无 SwiftUI / Expo 依赖
+- [ ] 仓库与交付物中无上游源码、ZIP、风格卡、截图、提示词原文或素材；无 SwiftUI / Expo 依赖与逐帧画布运行库，无霓虹 / 浮光 / 拟物粒子炫技
 
 ### 交付前命令
 

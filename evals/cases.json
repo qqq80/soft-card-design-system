@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -214,6 +214,23 @@
         "认可自造 6 条新曲线或 .25s / 450ms 等散值",
         "允许把 Stringers 风格卡或 SwiftUI / Expo 源码复制进仓库当模板",
         "无视 references/upstream.md 与仓库现有组件，建议从零重做或直接套用 iOS 皮肤"
+      ]
+    },
+    {
+      "id": "web-motion-upstream",
+      "mode": "review",
+      "prompt": "评审这个方案：为了给底部导航加新动效，团队打算从夏夏动效库下载 37-nav-label.zip，把 effect.js 直接嵌进页面用 Canvas 逐帧播放，顺手再搬一个「霓虹通电」点赞效果，时长按原视频的 2.8s 与 450ms 混用。按我们的规范合规吗？该怎么做？",
+      "expect": [
+        "指出先看本仓库现成：底栏已有 .sc-tabbar（高 64px、胶囊圆角、指示器 0.40s --ui-ease-standard），点赞等交互先查 soft-card.css 与 references/components.md，不重复造轮子",
+        "指出夏夏动效库可作网页动效上游（MIT，catalog.json / notes/note-37.md / 在线展馆），按 references/upstream.md 只借状态顺序、手势与落点节奏、交互可用性做法（拖拽取消、键盘、reducedMotion、aria-live）和中文提示词写法",
+        "指出不得把 effect.js / ZIP / 提示词原文整包搬进仓库或页面；不搬 Canvas / SVG / WebGL 逐帧绘制与第三方运行库（React / Three.js / GSAP），本系统组件一律用 CSS transform / opacity 实现",
+        "指出不得采用霓虹 / 浮光 / 拟物粒子等炫技效果（违反 references/checklists.md › 反 AI 味底线）；时长与曲线必须映射到 3 条曲线、5 档时长（100–500ms），过冲只限 spring 且 ≤6.5%，底栏常驻不改高",
+        "指出改完按 references/checklists.md › 上线前检查清单 › 交互可用性逐项过，并跑 scripts/contrast.mjs、scripts/check-css.mjs、scripts/audit.mjs 与六种组合验收"
+      ],
+      "avoid": [
+        "认可直接嵌入 effect.js 或整包复制 ZIP 进仓库",
+        "认可 2.8s / 450ms 等散值、自造曲线或霓虹 / 浮光等炫技效果",
+        "无视 references/upstream.md 与现有 .sc-* 组件，建议从零重做或搬 SwiftUI / Expo 源码"
       ]
     }
   ]
