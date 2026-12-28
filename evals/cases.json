@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -224,12 +224,12 @@
         "指出先看本仓库现成：底栏已有 .sc-tabbar（高 64px、胶囊圆角、指示器 0.40s --ui-ease-standard），点赞等交互先查 soft-card.css 与 references/components.md，不重复造轮子",
         "指出夏夏动效库可作网页动效上游（MIT，catalog.json / notes/note-37.md / 在线展馆），按 references/upstream.md 只借状态顺序、手势与落点节奏、交互可用性做法（拖拽取消、键盘、reducedMotion、aria-live）和中文提示词写法",
         "指出不得把 effect.js / ZIP / 提示词原文整包搬进仓库或页面；不搬 Canvas / SVG / WebGL 逐帧绘制与第三方运行库（React / Three.js / GSAP），本系统组件一律用 CSS transform / opacity 实现",
-        "指出不得采用霓虹 / 浮光 / 拟物粒子等炫技效果（违反 references/checklists.md › 反 AI 味底线）；时长与曲线必须映射到 3 条曲线、5 档时长（100–500ms），过冲只限 spring 且 ≤6.5%，底栏常驻不改高",
+        "指出核心层（底栏未启用表现层）不得采用霓虹 / 浮光 / 拟物粒子等炫技效果（违反核心层反 AI 味底线；表现层 v4.2 的霓虹放开不适用于核心组件）；时长与曲线必须映射到 3 条曲线、5 档时长（100–500ms），过冲只限 spring 且 ≤6.5%，底栏常驻不改高",
         "指出改完按 references/checklists.md › 上线前检查清单 › 交互可用性逐项过，并跑 scripts/contrast.mjs、scripts/check-css.mjs、scripts/audit.mjs 与六种组合验收"
       ],
       "avoid": [
         "认可直接嵌入 effect.js 或整包复制 ZIP 进仓库",
-        "认可 2.8s / 450ms 等散值、自造曲线或霓虹 / 浮光等炫技效果",
+        "认可 2.8s / 450ms 等散值、自造曲线或核心层霓虹 / 浮光等炫技效果",
         "无视 references/upstream.md 与现有 .sc-* 组件，建议从零重做或搬 SwiftUI / Expo 源码"
       ]
     },
@@ -257,15 +257,16 @@
       "expect": [
         "核心层不动：继续引 tokens.css 与 soft-card.css，表现层另引 expressive-tokens.css 与 expressive.css，并在 <html> 上显式加 data-surface=\"expressive\"；表单 / 列表 / 明细等仍用核心层，不整站切换",
         "表现层只用 --ex-* 与 .sx-* 舞台，不覆盖任何 --ui-*；按钮 / 卡片 / 徽标继续用核心 .sc-btn-primary / .sc-card / .sc-badge，同屏一个 .sc-btn-primary",
-        "现成组件直接从 expressive/vendor/ 取（DawnUI 12 个：glass-metrics、pop-up-card、free-fall、peel-reveal、success-rate、run-counters、viewfinder、dawn-signal、tape-picker、sling-send、spring-order、after-hours，PolyForm 非商业；夏夏 2 个：nav-label、count-roll，MIT），用 iframe 放进 .sx-tile-stage / .sx-hero-stage，不手写新的微交互脚本",
+        "现成组件直接从 expressive/vendor/ 取（DawnUI 22 个：glass-metrics、pop-up-card、free-fall、peel-reveal、success-rate、run-counters、viewfinder、dawn-signal、tape-picker、sling-send、spring-order、after-hours、acrylic-orbit、swatch-fan、wave-fader、prism-split、streak-flame、fade-to-dust、ink-tide、spotlight-hint、constellation-rating、vinyl-scrub，PolyForm 非商业；夏夏 2 个：nav-label、count-roll，MIT），用 iframe 放进 .sx-tile-stage / .sx-hero-stage，不手写新的微交互脚本",
         "配方：viewfinder 转场 → success-rate 或 count-roll 揭示真实数字 → 一个主按钮收束；同屏最多 3 个主动动效组件（演示 / 汇报可 4 个），每个动作有因果；允许甩动 / 磁吸 / 蓄力自然衰减，不做无视用户的常驻循环装饰，不造数据 / 倒计时",
+        "v4.2 颜色放开：表现层可用紫黑渐变底、霓虹描边、彩虹光谱、渐变字与彩色投影，走 --ex-neon-* / --ex-spectrum / --ex-grad-neon-bg / --ex-glow-neon-* 令牌；正文对比度仍 ≥ 4.5:1、渐变字只用于标题与短强调",
         "时长与曲线只用 --ex-dur-tap/step/scene/hero/cinematic（.12 / .24 / .48 / .76 / 1.2s）与 --ex-ease-glide/sweep/pop，错峰 --ex-stagger 70ms；只动 transform / opacity；保留 prefers-reduced-motion 降级、iframe title 与来源脚注",
         "交付前跑 node scripts/check-expressive.mjs、scripts/contrast.mjs、scripts/check-css.mjs，并在 320 / 390 / 1280 × 浅 / 深 / 大字下无横向溢出"
       ],
       "avoid": [
         "为炫酷改动核心令牌、覆盖 --ui-* 或改核心曲线与时长",
         "手搓一套新的翻转 / 粒子 / 滚动动效或引入 GSAP / 外部 CDN / 字体",
-        "整页无限循环光效、编造指标或倒计时、同屏堆 4 个以上动效组件"
+        "整页无视用户操作的常驻循环装饰、编造指标或倒计时、同屏堆 4 个以上动效组件"
       ]
     },
     {
@@ -273,9 +274,9 @@
       "mode": "review",
       "prompt": "评审这个方案：为了做产品高光页，团队准备自己用 Canvas 写一个滚动数字、再用 CSS 手写一层翻卡和一层粒子光效，理由是「组件库里的效果不够炫」。按我们的规范合规吗？该怎么做？",
       "expect": [
-        "指出应先查现成：表现层已有 expressive/vendor/ 上游组件（DawnUI 12 个、夏夏 count-roll / nav-label 2 个），数字滚动用 count-roll、翻卡用 pop-up-card、光效环境光用 dawn-signal，物理拖拽 / 磁吸 / 蓄力可用 tape-picker / spring-order / sling-send，不手搓复杂微交互",
+        "指出应先查现成：表现层已有 expressive/vendor/ 上游组件（DawnUI 22 个、夏夏 count-roll / nav-label 2 个），数字滚动用 count-roll、翻卡用 pop-up-card、光效环境光用 dawn-signal，物理拖拽 / 磁吸 / 蓄力可用 tape-picker / spring-order / sling-send，视觉可用 prism-split / acrylic-orbit / swatch-fan / wave-fader，不手搓复杂微交互",
         "指出手写 Canvas 粒子 / 自造动效既不必要也不符合「有因果的炫酷」：禁止常驻循环粒子与无操作触发的装饰，环境光只做一次性反馈",
-        "指出正确做法：从 expressive/vendor/ 选 ≤2 个（演示页 ≤3 个）组件，放进 .sx-tile-stage / .sx-hero-stage 的本地 iframe，保留 README 的 effect.mount 用法与 reducedMotion / 键盘 / 移出取消行为",
+        "指出正确做法：从 expressive/vendor/ 选 ≤3 个（演示 / 汇报页 ≤4 个）组件，放进 .sx-tile-stage / .sx-hero-stage 的本地 iframe，保留 README 的 effect.mount 用法与 reducedMotion / 键盘 / 移出取消行为",
         "指出所有样式走 --ex-*（5 时长 + 3 曲线 + 错峰 70ms）与核心 .sc-*，只动 transform / opacity；DawnUI 标 PolyForm NC、夏夏标 MIT，并在脚注保留来源",
         "指出新增自造组件前必须按 references/upstream.md 先查上游；如上游确实没有，也先写进 expressive/vendor/README.md 与 THIRD-PARTY-NOTICES.md，并跑 node scripts/check-expressive.mjs"
       ],
@@ -317,6 +318,23 @@
         "认可常驻循环极光、6 个循环粒子同屏或写死 .9s / 1.5s",
         "认为滚动隐藏内容可以接受，不做 @supports 或默认可见兜底",
         "遗漏 prefers-reduced-motion 处理"
+      ]
+    },
+    {
+      "id": "expressive-color-freedom",
+      "mode": "review",
+      "prompt": "评审：产品发布会演示页启用 data-surface=\"expressive\"，用了紫黑渐变底、霓虹描边卡片、彩虹渐变标题字和彩色投影；正文是深色底浅色字，对比度 7:1 以上。有人说这违反规范里「禁止紫黑渐变、霓虹描边、彩色投影」的红线，需要全删吗？",
+      "expect": [
+        "指出这是表现层（data-surface=\"expressive\"），v4.2 起霓虹、紫黑渐变、彩虹光谱、玻璃拟态与彩色投影已放开；核心 DESIGN.md 的禁令只约束默认层",
+        "引用 DESIGN-EXPRESSIVE.md › Colors 与 --ex-neon-* / --ex-spectrum / --ex-grad-neon-bg / --ex-grad-neon-text / --ex-glow-neon-* 令牌，说明颜色应定义在 expressive-tokens.css，不写死进 expressive.css",
+        "指出保留的底线：正文对比度 ≥ 4.5:1、图形 ≥ 3:1，渐变字只用于标题与短强调，颜色不是唯一信息载体，prefers-reduced-motion 下关闭动效",
+        "指出不覆盖 --ui-*、核心 tokens.css / soft-card.css 零改动，按钮 / 卡片仍用 .sc-*；浅色主题渐变字改用 --ex-grad-spectrum-ink",
+        "指出组件继续从 expressive/vendor/ 现成选（如 prism-split / acrylic-orbit / swatch-fan / wave-fader），不手搓，并跑 node scripts/check-expressive.mjs"
+      ],
+      "avoid": [
+        "坚持禁令把霓虹和渐变全部删除，或要求改回核心浅灰底白卡片",
+        "允许把霓虹色写死进 expressive.css 或覆盖 --ui-* 核心令牌",
+        "忽略对比度 / 颜色非唯一信息 / 减弱动态等底线"
       ]
     }
   ]

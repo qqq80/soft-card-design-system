@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>表现层 · 柔和卡片 v4.1</title>
+<title>表现层 · 柔和卡片 v4.2</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="soft-card.css">
 <link rel="stylesheet" href="expressive-tokens.css">
@@ -14,7 +14,7 @@
 <div class="sx-topbar">
   <span class="sx-dot"></span>
   <span class="sx-brand">柔和卡片 · 表现层</span>
-  <span class="sx-ver">v4.1</span>
+  <span class="sx-ver">v4.2</span>
   <nav class="sx-topnav" aria-label="表现层章节">
     <a href="#stage">现成组件</a>
     <a href="#rules">表现层规则</a>
@@ -35,13 +35,14 @@
     <div>
       <p class="sx-kicker">Soft Card · Expressive Tier</p>
       <h1 class="sx-hero-title">有惯性的<br><em>炫酷</em>。</h1>
-      <p class="sx-lead">默认层克制，表现层负责高光与物理反馈：演示、汇报、落地页与产品庆祝。这里不自造动效组件——现成的从 DawnUI、夏夏动效库直接取，甩动、磁吸、蓄力、回弹都可上手；核心令牌一根不改。</p>
+      <p class="sx-lead">默认层克制，表现层负责高光、颜色与物理反馈：演示、汇报、落地页与产品庆祝。霓虹、光谱、玻璃与渐变在 v4.2 全部放开；这里不自造动效组件——现成的从 DawnUI、夏夏动效库直接取，甩动、磁吸、蓄力、回弹都可上手；核心令牌一根不改。</p>
       <div class="sx-actions">
         <a class="sc-btn-primary" href="#stage">看现成组件实机</a>
         <a class="sc-btn-ghost" href="DESIGN-EXPRESSIVE.md">读表现层规范</a>
       </div>
       <div class="sx-meta">
         <span class="sc-badge">惯性 · 磁吸 · 蓄力</span>
+        <span class="sc-badge">霓虹 · 光谱 · 玻璃</span>
         <span class="sc-badge">5 时长 · 3 曲线</span>
         <span class="sc-badge">只动 transform / opacity</span>
         <span class="sc-badge gold">DawnUI 仅非商业</span>
@@ -56,7 +57,7 @@
     <div class="sx-chapter-head">
       <p class="sx-chapter-no">01 / COMPONENTS</p>
       <h2>现成组件 · 实机展台</h2>
-      <p>展台 13 个加首屏 1 个，共 14 个组件直接来自上游库（DawnUI 12 个、夏夏动效库 2 个），原样保留实现与许可；每个都可点、可拖、可松手取消，其中 4 个物理交互带惯性、吸附与蓄力。表现层只提供舞台、排版与令牌。</p>
+      <p>展台 23 个加首屏 1 个，共 24 个组件直接来自上游库（DawnUI 22 个、夏夏动效库 2 个），原样保留实现与许可；每个都可点、可拖、可松手取消。其中 4 个物理交互带惯性、吸附与蓄力，10 个视觉组件负责霓虹、光谱、玻璃与粒子。表现层只提供舞台、排版与令牌。</p>
     </div>
 
     <div class="sx-grid">
@@ -170,6 +171,107 @@
         <div class="sx-tile-foot"><span>drag · 摆锤 + 回弹</span><a href="expressive/vendor/dawnui/after-hours.html" target="_blank" rel="noopener">单独打开</a></div>
       </article>
 
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D12 / DAWNUI</p><h3>亚克力环形卡片</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/acrylic-orbit.html" title="亚克力环形卡片 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">十二张半透明亚克力卡片围成一圈，选中的那张抬起并放大——玻璃叠层与环形视角一起转动。</p>
+        <div class="sx-tile-foot"><span>drag · 玻璃 + 环形视角</span><a href="expressive/vendor/dawnui/acrylic-orbit.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D13 / DAWNUI</p><h3>折扇色卡</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/swatch-fan.html" title="折扇色卡 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">色卡像折扇一样展开，抽出一片即可复制 HEX；饱和度与纸张高光都跟着翻动。</p>
+        <div class="sx-tile-foot"><span>tap · 色彩 + 复制</span><a href="expressive/vendor/dawnui/swatch-fan.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D14 / DAWNUI</p><h3>潮汐音量</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/wave-fader.html" title="潮汐音量 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">液体随数值起伏，拖动时液面倾斜、松手后晃荡回稳——高饱和蓝绿渐变直接当刻度。</p>
+        <div class="sx-tile-foot"><span>drag · 液面 + 晃荡</span><a href="expressive/vendor/dawnui/wave-fader.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D15 / DAWNUI</p><h3>棱镜分账</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/prism-split.html" title="棱镜分账 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">一束白光穿过棱镜散成彩带，拖动滑块把份额分成 1–4 条，总数始终对得上。</p>
+        <div class="sx-tile-foot"><span>drag · 光谱分束</span><a href="expressive/vendor/dawnui/prism-split.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D16 / DAWNUI</p><h3>连续打卡</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/streak-flame.html" title="连续打卡 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">每天打卡火焰长大一档，跳一天会熄成余烬——火焰渐变与火星是数值的直观颜色反馈。</p>
+        <div class="sx-tile-foot"><span>tap · 火焰渐变</span><a href="expressive/vendor/dawnui/streak-flame.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D17 / DAWNUI</p><h3>片场短讯</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/fade-to-dust.html" title="片场短讯 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">消息被撤下时先碎成粒子再散开，松手可回卷；彩色卡片与碎屑一起下落。</p>
+        <div class="sx-tile-foot"><span>tap · 粒子碎屑</span><a href="expressive/vendor/dawnui/fade-to-dust.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D18 / DAWNUI</p><h3>潮墨字浪</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/ink-tide.html" title="潮墨字浪 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">手指划过文字，墨色笔画像潮水一样起伏再落回原位，适合做彩色标题字。</p>
+        <div class="sx-tile-foot"><span>drag · 墨浪字形</span><a href="expressive/vendor/dawnui/ink-tide.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D19 / DAWNUI</p><h3>聚光提示</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/spotlight-hint.html" title="聚光提示 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">除目标控件外全部压暗，聚光圈随指针移动并按控件形状张开——暗场里的霓虹描边。</p>
+        <div class="sx-tile-foot"><span>drag · 聚光 + 暗场</span><a href="expressive/vendor/dawnui/spotlight-hint.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D20 / DAWNUI</p><h3>星砂评分</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/constellation-rating.html" title="星砂评分 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点选半星或整星，松手时星屑从指尖炸开；金色光点与深色背景形成高对比。</p>
+        <div class="sx-tile-foot"><span>drag · 星光迸散</span><a href="expressive/vendor/dawnui/constellation-rating.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D21 / DAWNUI</p><h3>唱片搓碟</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/vinyl-scrub.html" title="唱片搓碟 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">黑胶唱片带光泽与唱纹，拖动可以搓碟定位、甩一下带惯性快进，转盘靠摩擦停下。</p>
+        <div class="sx-tile-foot"><span>drag · 摩擦 + 搓碟</span><a href="expressive/vendor/dawnui/vinyl-scrub.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
       <article class="sx-tile sx-reveal">
         <div class="sx-tile-head">
           <div><p class="sx-tile-idx">X01 / 夏夏</p><h3>伸缩标签底栏</h3></div>
@@ -191,14 +293,14 @@
       </article>
     </div>
 
-    <p class="sx-license-note"><b>许可提示：</b>DawnUI 的 12 个组件采用 PolyForm Noncommercial 1.0.0，仅限非商业使用，已隔离在 <code>expressive/vendor/dawnui/</code>，不纳入本仓库 MIT + MITNC 许可；商业项目请删除该目录或先取得作者授权。夏夏动效库的 2 个组件为 MIT，可商用，再分发保留 <code>LICENSE.txt</code>。</p>
+    <p class="sx-license-note"><b>许可提示：</b>DawnUI 的 22 个组件采用 PolyForm Noncommercial 1.0.0，仅限非商业使用，已隔离在 <code>expressive/vendor/dawnui/</code>，不纳入本仓库 MIT + MITNC 许可；商业项目请删除该目录或先取得作者授权。夏夏动效库的 2 个组件为 MIT，可商用，再分发保留 <code>LICENSE.txt</code>。</p>
   </section>
 
   <section class="sx-chapter" id="rules">
     <div class="sx-chapter-head">
       <p class="sx-chapter-no">02 / RULES</p>
       <h2>表现层规则</h2>
-      <p>表现层是独立命名空间：<code>--ex-*</code> 令牌 + <code>.sx-*</code> 舞台。它不覆盖任何 <code>--ui-*</code>，只在显式开启时生效；默认层组件照旧克制。</p>
+      <p>表现层是独立命名空间：<code>--ex-*</code> 令牌 + <code>.sx-*</code> 舞台。它不覆盖任何 <code>--ui-*</code>，只在显式开启时生效；默认层组件照旧克制，表现层的颜色与动效不设限。</p>
     </div>
 
     <div class="sx-grid-2">
@@ -232,7 +334,7 @@
           <li><b>可关闭</b>：所有自绘舞台动效在 <code>prefers-reduced-motion: reduce</code> 下直接到终态；上游组件用其自带 reducedMotion。</li>
           <li><b>同屏预算</b>：最多 3 个主动动效组件（演示/汇报页 4 个）；同屏只有一个主按钮。</li>
           <li><b>物理优先</b>：拖拽 / 惯性 / 弹簧组件用 <code>response</code> 0.25–0.6s、<code>damping ratio</code> 0.35–0.85 描述，允许过冲至 25% 与中途打断续接；CSS 过渡仍只用三曲线五时长。</li>
-          <li><b>不污染核心</b>：核心 <code>tokens.css</code> / <code>soft-card.css</code> 零改动；配色和光感用 <code>color-mix()</code> 从 <code>--ui-*</code> 派生。</li>
+          <li><b>不污染核心</b>：核心 <code>tokens.css</code> / <code>soft-card.css</code> 零改动；主色光感用 <code>color-mix()</code> 从 <code>--ui-*</code> 派生，霓虹 / 光谱走独立的 <code>--ex-neon-*</code> 与 <code>--ex-spectrum</code>。</li>
           <li><b>场景白名单</b>：演示、汇报、落地页、启动/成就/完成时刻；表单、设置、列表、结算等业务界面保持默认层。</li>
         </ul>
       </div>
@@ -242,9 +344,14 @@
         <ul class="sx-list">
           <li><code>--ex-stage-bg</code>：深色展台底，两种主题下都稳定。</li>
           <li><code>--ex-grad-aurora</code>：三层径向光，由主色 / 金色 / 信息色派生。</li>
+          <li><code>--ex-neon-*</code> / <code>--ex-spectrum</code>：七档霓虹色与六色渐变条，v4.2 起固定色相、不随主色走。</li>
+          <li><code>--ex-grad-neon-bg</code> / <code>--ex-grad-neon-text</code> / <code>--ex-grad-spectrum-ink</code>：霓虹背景、深底渐变字、浅底渐变字。</li>
+          <li><code>--ex-glow-neon-cyan</code> / <code>--ex-glow-neon-magenta</code> / <code>--ex-shadow-neon</code>：霓虹外发光与彩色投影。</li>
           <li><code>--ex-grad-sheen</code>、<code>--ex-shadow-stage</code>：舞台高光与悬浮投影。</li>
           <li><code>--ex-perspective</code>、<code>--ex-lift</code>、<code>--ex-tilt</code>：透视、抬升与倾角。</li>
-          <li>换主色时只改核心 5 个主色值，表现层光感自动跟随。</li>
+          <li>换主色时只改核心 5 个主色值，主色光感自动跟随；霓虹 / 光谱固定色相，不参与换色。</li>
+          <li>正文对比度仍 ≥ 4.5:1；渐变字只用于标题与短强调，不用于长段正文。</li>
+          <div class="sx-spectrum" aria-hidden="true"></div>
         </ul>
       </div>
 
@@ -314,6 +421,17 @@
           <span class="sc-badge">after-hours</span>
         </div>
       </div>
+      <div class="sc-card sx-recipe">
+        <span class="sx-recipe-tag">场景 E · 色彩 / 光谱</span>
+        <h3>棱镜分束 → 玻璃主体 → 色卡收束</h3>
+        <p>用棱镜把光束拆开，再接亚克力玻璃卡片或黑胶唱盘做主体；色卡与液面负责给出颜色反馈，霓虹背景交给 <code>--ex-grad-neon-bg</code>。</p>
+        <div class="sx-recipe-use">
+          <span class="sc-badge">prism-split</span>
+          <span class="sc-badge">acrylic-orbit</span>
+          <span class="sc-badge">swatch-fan</span>
+          <span class="sc-badge">wave-fader</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -337,7 +455,7 @@
   </section>
 
   <footer class="sx-footer">
-    <span><b>柔和卡片 · 表现层 v4.1</b>　默认克制，按需强动效；组件来自上游，规则来自本仓库。</span>
+    <span><b>柔和卡片 · 表现层 v4.2</b>　默认克制，按需强动效与霓虹光谱；组件来自上游，规则来自本仓库。</span>
     <span><a href="DESIGN-EXPRESSIVE.md">DESIGN-EXPRESSIVE.md</a>　·　<a href="references/expressive.md">references/expressive.md</a>　·　<a href="index.html">核心规范</a></span>
   </footer>
 

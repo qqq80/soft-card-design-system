@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Soft Card Expressive
-description: "柔和卡片表现层（Expressive Tier）子规范：显式启用、有因果的炫酷；舞台与令牌独立于核心层，现成动效组件取自上游库并保留各自许可。"
+description: "柔和卡片表现层（Expressive Tier）子规范：显式启用、有因果的炫酷，允许霓虹、渐变与光谱光感；舞台与令牌独立于核心层，现成动效组件取自上游库并保留各自许可。"
 colors:
   primary: "#2E9E77"
   primary-strong: "#187654"
@@ -81,6 +81,7 @@ motion:
 1. **有因果，有惯性**：每个动作回应一次操作、一次数值变化或一段滚动。允许惯性与回弹把一次操作自然走完（拖拽、甩动、磁吸、蓄力、碰撞），不做无视用户的无休止装饰循环。
 2. **用现成的，不手搓**：复杂微交互直接从上游组件库取现成实现（DawnUI、夏夏动效库），表现层只提供舞台、排版、令牌与适配建议；弹簧与节奏参考 Stringers。
 3. **可关闭、可降级**：所有自绘舞台动效在 `prefers-reduced-motion: reduce` 下直接到终态；上游组件使用其自带 reducedMotion；中低端安卓机减少同屏组件与光效。
+4. **视觉不设限（v4.2）**：霓虹、渐变、光谱、玻璃拟态与彩色投影都可用，默认层（核心）的克制规则不变；底线只有对比度、信息不依赖颜色、减弱动态三点。
 
 **何时使用 / 不使用**
 
@@ -92,19 +93,20 @@ motion:
 
 ## Colors
 
-核心调色板（`tokens.css`）全部继承，本层只新增舞台常量并派生光感：
+核心调色板（`tokens.css`）全部继承；表现层在核心主色与舞台常量之外，**自 v4.2 起放开霓虹、渐变、光谱与玻璃光感**，不再限制色族数量：
 
 - **stage `#0C1210`**：深色展台底，浅色 / 深色主题下都保持深色，避免组件在浅底发灰。
 - **stage-ink `#F2F6F3`**：展台上的辅助文字与描边基线。
-- **光感**：`--ex-glow-primary / gold / info` 用 `color-mix()` 从 `--ui-primary` / `--ui-gold` / `--ui-info` 派生；换主色只改核心 5 个主色值，表现层自动跟随。
-- **有彩色限制**：一个页面最多 2 种光感色族（主色 + 金色或信息色），环境光只出现在舞台与首屏，不铺满正文。
-- **禁止**：紫黑渐变底、霓虹描边、无来源的彩虹光；DawnUI 组件自带的玻璃渐变色仅存在于其隔离组件内，不外溢成页面主题。
+- **主色光感**：`--ex-glow-primary / gold / info` 用 `color-mix()` 从 `--ui-primary` / `--ui-gold` / `--ui-info` 派生；换主色只改核心 5 个主色值，这部分自动跟随。
+- **光谱 / 霓虹（固定色相，不随主色走）**：`--ex-neon-lime / cyan / blue / violet / magenta / amber / red`，以及由它们派生的 `--ex-spectrum`（六色光谱条）、`--ex-grad-neon-bg`（三层霓虹背景）、`--ex-grad-neon-text`（深底渐变字）、`--ex-grad-spectrum-ink`（浅底深一档渐变字）、`--ex-glow-neon-cyan / magenta`、`--ex-edge-neon`、`--ex-shadow-neon`。
+- **允许**：紫黑 / 蓝紫渐变底、霓虹描边与外发光、彩虹光谱、玻璃拟态、彩色投影、多层阴影、渐变标题字；光感可铺满首屏、展台与整页背景，不再限定「最多 2 种色族」。
+- **保留的底线**：正文文字与底色仍须 ≥ 4.5:1、图形与描边 ≥ 3:1；霓虹渐变只用于标题、装饰条与舞台，不用于长段正文；浅色主题下渐变字改用 `--ex-grad-spectrum-ink` 深色版本；颜色不能是唯一的信息载体（状态仍需文字 / 图标）。
 
 ## Typography
 
 字体栈沿用核心系统无衬线；不引入外部字体。
 
-- 首屏标题用 `--ex-fs-hero`（`clamp(2.75rem, 8vw, 5.5rem)`），800 字重、行高 0.96、字距 `-.04em`；强调词用主色 not 渐变字。
+- 首屏标题用 `--ex-fs-hero`（`clamp(2.75rem, 8vw, 5.5rem)`），800 字重、行高 0.96、字距 `-.04em`；强调词可用主色、霓虹渐变字（`--ex-grad-neon-text` / 浅色 `--ex-grad-spectrum-ink`）或外发光。
 - 章节标题用 `--ex-fs-chapter`（`clamp(1.75rem, 4.2vw, 2.75rem)`），800 字重、行高 1.05；章节编号用等宽 12–13px。
 - 导语用 `--ex-fs-lead`（`clamp(1rem, 1.6vw, 1.125rem)`），行高 1.75，最大 46ch。
 - 大字模式 `html[data-bigfont]` 只放大三层展示字号，不改布局与组件。
@@ -123,7 +125,7 @@ motion:
 
 - 普通内容卡沿用核心 `--ui-shadow-card`；舞台用 `--ex-shadow-stage`（大范围深投影 + 1px 内高光），把黑色展台从浅底托起。
 - 主按钮柔影可加深至 `0 14px 34px color-mix(in srgb, var(--ui-primary) 34%, transparent)`，只给首屏唯一主按钮。
-- 舞台内部高光用 `linear-gradient(160deg, var(--ex-stage-highlight), transparent 38%)`，不叠多层阴影、不用彩色投影。
+- 舞台内部高光用 `linear-gradient(160deg, var(--ex-stage-highlight), transparent 38%)`；允许叠多层阴影与彩色 / 霓虹外发光（`--ex-glow-neon-cyan / magenta`、`--ex-shadow-neon`），也允许彩色投影，但同一卡片的投影方向应保持一致。
 - 层级只走核心七档 `--ui-z-*`；表现层只增加 `--ex-z-aurora: -1`（背景光在内容之后）。
 
 ## Shapes
@@ -175,6 +177,16 @@ motion:
 | `sling-send` 弹弓发送 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 蓄力 + 抛射 |
 | `spring-order` 磁吸排序 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 磁吸 + 邻居让位 |
 | `after-hours` 拉绳吊灯 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 摆锤 + 回弹 |
+| `acrylic-orbit` 亚克力环形卡片 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 半透明玻璃卡片 + 环形视角 |
+| `swatch-fan` 折扇色卡 | DawnUI | PolyForm Noncommercial 1.0.0 | tap · 扇形色卡 + HEX 复制 |
+| `wave-fader` 潮汐音量 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 液面倾斜 + 晃荡 |
+| `prism-split` 棱镜分账 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 光谱分束 |
+| `streak-flame` 连续打卡 | DawnUI | PolyForm Noncommercial 1.0.0 | tap · 火焰渐变 + 余烬 |
+| `fade-to-dust` 片场短讯 | DawnUI | PolyForm Noncommercial 1.0.0 | tap · 文字化成碎屑 |
+| `ink-tide` 潮墨字浪 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 墨浪字形起伏 |
+| `spotlight-hint` 聚光提示 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 聚光灯 + 遮罩挖孔 |
+| `constellation-rating` 星砂评分 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 星光迸散 |
+| `vinyl-scrub` 唱片搓碟 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 唱盘摩擦 + 搓碟 |
 | `nav-label` 伸缩标签底栏 | 夏夏动效库 | MIT | tap + 键盘 |
 | `count-roll` 回弹滚字 | 夏夏动效库 | MIT | tap + 键盘 |
 
@@ -206,6 +218,7 @@ motion:
 - **落地页 / 活动页**：`pop-up-card` 或 `peel-reveal` 做首屏权益揭示 → `dawn-signal` 一次性点亮 → `.sc-btn-primary` 转化。
 - **产品高光时刻**：`count-roll` 确认结果 → `run-counters` 或轻量光效 → 不弹全屏遮罩、不打断下一步。
 - **物理交互展示**：`tape-picker` 甩动选择 → `spring-order` 磁吸排序 → `sling-send` 蓄力发射，用同一套惯性 / 吸附 / 蓄力语汇讲一个操作链，收束仍只留一个 `.sc-btn-primary`。
+- **光谱 / 玻璃视觉**：`prism-split` 展开光谱 → `acrylic-orbit` 或 `vinyl-scrub` 做玻璃质感主体 → `swatch-fan` / `wave-fader` 提供色彩与液体反馈；霓虹背景用 `--ex-grad-neon-bg`，收束仍是一个主按钮。
 
 ## Do's and Don'ts
 
@@ -216,6 +229,7 @@ motion:
 - Do 用核心 `.sc-*` 组件搭业务内容，表现层只负责舞台、排版与令牌。
 - Do 保持同屏一个主按钮、最多 3 个主动动效组件（演示/汇报 4 个）、每屏一个视觉焦点。
 - Do 为每个组件标注来源与许可，DawnUI 目录保持隔离。
+- Do 用 `--ex-neon-*` / `--ex-spectrum` / `--ex-grad-neon-bg` / `--ex-glow-neon-*` 取霓虹与光谱光感，浅色底渐变字用 `--ex-grad-spectrum-ink`；正文对比度仍 ≥ 4.5:1。
 - Do 验证 320 / 390 / 1280 与浅色 / 深色 / 大字组合，无横向滚动、无文字裁切。
 - Do 保留 `prefers-reduced-motion` 降级与键盘可达性；上游组件保留其内置检查。
 - Do 交付前跑 `node scripts/check-expressive.mjs` 并打开 `showcase.html` 实际点按验证。
@@ -227,7 +241,7 @@ motion:
 3. Don't 用无视用户操作的无休止循环、常驻漂浮、呼吸、旋转光球、假倒计时吸引注意；用户触发的物理滑行自然衰减到静止不算循环。
 4. Don't 用动效掩盖加载失败、错误或缺失内容；错误仍走核心 `alert-soft` + `alert-ink`。
 5. Don't 编造指标、销量、评价、倒计时或假社会证明来做数字动效。
-6. Don't 在 `expressive.css` 里写死 hex / rgb / hsl、圆角 / 字号 / 动效字面量；一律走 `var(--ex-*)` / `var(--ui-*)`。
+6. Don't 在 `expressive.css` 里写死 hex / rgb / hsl、圆角 / 字号 / 动效字面量；一律走 `var(--ex-*)` / `var(--ui-*)`（霓虹与光谱色只定义在 `expressive-tokens.css`）。
 7. Don't 把 DawnUI 代码复制进核心、MITNC 目录或商业交付；非商业目录必须保留 `Required Notice` 与 `LICENSE.md`。
 8. Don't 删除夏夏组件的 `LICENSE.txt` / README；再分发保留 MIT 版权行。
 9. Don't 在表现层另起一套按钮、输入框、标签或卡片；复用 `.sc-*`。

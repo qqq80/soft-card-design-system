@@ -138,8 +138,8 @@ html[data-surface="expressive"] {
   height: 620px;
   z-index: var(--ex-z-aurora);
   pointer-events: none;
-  background: var(--ex-grad-aurora);
-  opacity: .82;
+  background: var(--ex-grad-neon-bg), var(--ex-grad-aurora);
+  opacity: .95;
 }
 .sx-kicker {
   display: inline-flex;
@@ -171,6 +171,18 @@ html[data-surface="expressive"] {
   font-style: normal;
   color: var(--ui-primary-strong);
 }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .sx-hero-title em {
+    background-image: var(--ex-grad-neon-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* 浅色底上改用深一档的光谱色，保证标题对比度 */
+  [data-theme="light"] .sx-hero-title em {
+    background-image: var(--ex-grad-spectrum-ink);
+  }
+}
 .sx-lead {
   margin: var(--ui-space-20) 0 0;
   max-width: 46ch;
@@ -194,10 +206,10 @@ html[data-surface="expressive"] {
 .sx-hero-stage {
   position: relative;
   height: clamp(320px, 40vw, 460px);
-  border: 1px solid var(--ex-stage-line);
+  border: var(--ex-edge-neon);
   border-radius: var(--ui-radius-lg);
   background: var(--ex-stage-bg);
-  box-shadow: var(--ex-shadow-stage);
+  box-shadow: var(--ex-shadow-stage), var(--ex-glow-neon-cyan);
   overflow: hidden;
 }
 .sx-hero-stage::after {
@@ -279,7 +291,7 @@ html[data-surface="expressive"] {
   box-shadow: var(--ui-shadow-card);
   transition: transform var(--ex-dur-step) var(--ex-ease-glide), box-shadow var(--ex-dur-step) var(--ex-ease-glide);
 }
-.sx-tile:hover { transform: translateY(calc(var(--ex-lift) * -.25)); box-shadow: var(--ui-shadow-md); }
+.sx-tile:hover { transform: translateY(calc(var(--ex-lift) * -.25)); box-shadow: var(--ui-shadow-md), var(--ex-glow-neon-magenta); }
 .sx-tile-head {
   display: flex;
   align-items: flex-start;
@@ -327,8 +339,17 @@ html[data-surface="expressive"] {
 }
 .sx-tile-foot a { color: var(--ui-primary-strong); text-decoration: none; font-weight: 600; }
 .sx-tile-foot a:hover { text-decoration: underline; }
-.sx-license-note {
-  margin: var(--ui-space-16) 0 0;
+
+/* ---------- 光谱条：v4.2 放开的霓虹 / 渐变演示 ---------- */
+.sx-spectrum {
+  height: 34px;
+  margin: var(--ui-space-12) 0 0;
+  border-radius: var(--ui-radius-full);
+  background: var(--ex-spectrum);
+  box-shadow: var(--ex-glow-neon-magenta);
+}
+
+.sx-license-note {  margin: var(--ui-space-16) 0 0;
   padding: var(--ui-space-12) var(--ui-space-16);
   border-radius: var(--ui-radius-md);
   background: var(--ui-surface-muted);

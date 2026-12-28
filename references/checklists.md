@@ -86,7 +86,7 @@
 - [ ] 缺现成风格 / 动效 / 流程 / 设计 Skill 时已按 `references/upstream.md` 查上游（Stringers 移动端 / 风格 / 流程 / Skill，夏夏动效库网页动效，DawnUI 网页微交互），没有自造轮子
 - [ ] 涉及 DawnUI 时只借交互思路，未复制代码 / 单文件 HTML / 素材；商业项目未取用其实现或派生，来源与 PolyForm 非商业许可已注明
 - [ ] 取用只抽参数 / 结构并换成 `--ui-*` 令牌与三曲线五时长；注明来源（项目 / 路径 / MIT）
-- [ ] 仓库与交付物中无上游源码、ZIP、风格卡、截图、提示词原文或素材；无 SwiftUI / Expo 依赖与逐帧画布运行库，无霓虹 / 浮光 / 拟物粒子炫技
+- [ ] 核心层（未启用 `data-surface="expressive"`）仓库与交付物中无上游源码、ZIP、风格卡、截图、提示词原文或素材；无 SwiftUI / Expo 依赖与逐帧画布运行库，无霓虹 / 浮光 / 拟物粒子炫技；表现层按 v4.2 规则允许霓虹与光谱，仅限 `expressive/vendor/` 现成组件与 `--ex-neon-*` 令牌
 - [ ] 表现层页面（`data-surface="expressive"`）：只用 `expressive/vendor/` 现成组件与核心 `.sc-*`，未手搓微交互；同屏 ≤ 3 个主动动效（演示页 ≤ 4 个）；物理组件允许过冲 ≤ 25% 与打断续接，但松手可取消、最终静止
 - [ ] 表现层令牌只用 `--ex-*`（5 时长 + 3 曲线 + 错峰 70ms），未覆盖 `--ui-*`；`prefers-reduced-motion` 下关闭动效，滚动揭示默认可见
 - [ ] 商业交付已删除 `expressive/vendor/dawnui/`（或取得授权）；夏夏保留 `LICENSE.txt`；DawnUI 保留 `Required Notice` 与 `LICENSE.md`

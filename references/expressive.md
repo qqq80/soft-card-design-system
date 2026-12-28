@@ -56,12 +56,15 @@
 | `--ex-stage-line` / `--ex-stage-highlight` | 舞台描边与内高光 |
 | `--ex-glow-primary/gold/info` | 由核心 `--ui-primary` / `--ui-gold` / `--ui-info` 用 `color-mix()` 派生 |
 | `--ex-grad-aurora` | 三层径向光，用于首屏与环境光 |
+| `--ex-neon-*` / `--ex-spectrum` | v4.2 光谱 / 霓虹色与六色渐变条，固定色相、不随主色走 |
+| `--ex-grad-neon-bg` / `--ex-grad-neon-text` / `--ex-grad-spectrum-ink` | 霓虹背景、深底渐变字、浅底渐变字 |
+| `--ex-glow-neon-cyan` / `--ex-glow-neon-magenta` / `--ex-edge-neon` / `--ex-shadow-neon` | 霓虹外发光、描边与彩色投影 |
 | `--ex-grad-sheen` | 舞台单次高光 |
 | `--ex-shadow-stage` | 展台深投影 + 内高光 |
 | `--ex-perspective` / `--ex-lift` / `--ex-tilt` | 透视、抬升、倾角（视觉语言令牌，供组件/动效引用） |
 | `--ex-z-aurora` | 唯一新增层级值 `-1`，背景光在内容之后 |
 
-换主色只改核心 5 个主色值，光感自动跟随；`expressive-tokens.css` 不允许定义任何 `--ui-*`。
+换主色只改核心 5 个主色值，主色光感自动跟随；`expressive-tokens.css` 不允许定义任何 `--ui-*`。v4.2 起霓虹 / 光谱色为固定色相（`--ex-neon-*`），只叠加在舞台与展台上；正文对比度仍 ≥ 4.5:1，浅色主题的渐变字改用 `--ex-grad-spectrum-ink`。
 
 ## 现成组件（`expressive/vendor/`）
 
@@ -81,6 +84,16 @@
 | 弹弓发送 | `dawnui/sling-send.html` | DawnUI / PolyForm NC | drag · 蓄力发射；发送、提交前的力度确认 |
 | 磁吸排序 | `dawnui/spring-order.html` | DawnUI / PolyForm NC | drag · 磁吸让位；任务 / 卡片重排 |
 | 拉绳吊灯 | `dawnui/after-hours.html` | DawnUI / PolyForm NC | drag · 摆锤回弹；一次性开关、场景点亮 |
+| 亚克力环形卡片 | `dawnui/acrylic-orbit.html` | DawnUI / PolyForm NC | drag · 半透明玻璃卡片；环形展陈、阅读进度 |
+| 折扇色卡 | `dawnui/swatch-fan.html` | DawnUI / PolyForm NC | tap · 扇形色卡；配色展示、色值复制 |
+| 潮汐音量 | `dawnui/wave-fader.html` | DawnUI / PolyForm NC | drag · 液面晃荡；音量 / 水位类数值 |
+| 棱镜分账 | `dawnui/prism-split.html` | DawnUI / PolyForm NC | drag · 光谱分束；比例分摊、额度分配 |
+| 连续打卡 | `dawnui/streak-flame.html` | DawnUI / PolyForm NC | tap · 火焰渐变；连续天数、热度 |
+| 片场短讯 | `dawnui/fade-to-dust.html` | DawnUI / PolyForm NC | tap · 文字化碎屑；消息销毁、撤回 |
+| 潮墨字浪 | `dawnui/ink-tide.html` | DawnUI / PolyForm NC | drag · 墨浪字形；标题、标语 |
+| 聚光提示 | `dawnui/spotlight-hint.html` | DawnUI / PolyForm NC | drag · 聚光挖孔；新手引导、功能聚焦 |
+| 星砂评分 | `dawnui/constellation-rating.html` | DawnUI / PolyForm NC | drag · 星光迸散；评分、收藏 |
+| 唱片搓碟 | `dawnui/vinyl-scrub.html` | DawnUI / PolyForm NC | drag · 唱盘摩擦；播放进度、媒体控制 |
 | 伸缩标签底栏 | `xiaxia/nav-label.html` + `nav-label/effect.js` | 夏夏 / MIT | tap + 键盘；底部导航替代 |
 | 回弹滚字 | `xiaxia/count-roll.html` + `count-roll/effect.js` | 夏夏 / MIT | tap + 键盘；计数、步进、结果确认 |
 
@@ -89,6 +102,7 @@
 - 同屏最多 3 个主动动效组件（演示/汇报可 4 个）；深色舞台一次只放 1 个主组件。
 - 新增组件：先查上游索引有没有现成，再放入 `vendor/` 并更新 `vendor/README.md`、`THIRD-PARTY-NOTICES.md`，跑 `node scripts/check-expressive.mjs`。
 - 物理类组件（甩动、磁吸、蓄力、碰撞）优先于纯装饰类；新收录的 `tape-picker` / `sling-send` / `spring-order` / `after-hours` 均自带 `prefers-reduced-motion`。
+- 视觉类组件（亚克力玻璃、色卡、光谱、火焰、碎屑、墨浪、聚光、星砂、唱盘）自 v4.2 起放开收录；其中 `acrylic-orbit`、`swatch-fan`、`wave-fader`、`fade-to-dust`、`ink-tide`、`spotlight-hint`、`constellation-rating` 内置 reduced-motion，`prism-split`、`streak-flame`、`vinyl-scrub` 未内置，用于对动效敏感页面时先替换。
 
 ## 组合配方
 
@@ -96,6 +110,7 @@
 - **落地页 / 活动页**：`pop-up-card` 或 `peel-reveal` 揭示权益 → `dawn-signal` 一次性点亮 → `.sc-btn-primary` 转化；页面其余部分回落到核心卡片。
 - **产品高光**：`count-roll` 确认结果 → `run-counters` 或轻量光效 → 不弹全屏遮罩、不打断下一步。
 - **物理交互**：`tape-picker` 甩动选值 → `spring-order` 磁吸排序 → `sling-send` 蓄力发送，靠惯性与回弹讲清操作链；收束仍只留一个主按钮。
+- **光谱视觉**：`prism-split` 分束 → `acrylic-orbit` 玻璃卡片或 `vinyl-scrub` 唱盘 → `swatch-fan` 色卡 / `wave-fader` 液面；霓虹背景用 `--ex-grad-neon-bg`，收束一个主按钮。
 
 ## 实现约束
 

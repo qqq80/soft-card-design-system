@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v4.1</title>
+<title>通用设计规范 · 柔和卡片风格 v4.2</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -362,7 +362,7 @@ footer b{color:var(--ui-ink-2)}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v4.1</span>
+  <span class="ver">v4.2</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -1077,7 +1077,7 @@ node scripts/audit.mjs 页面</pre>
 
   <!-- 13 表现层 -->
   <section class="sec" id="expressive">
-    <div class="sec-head"><span class="idx">13</span><h2>表现层</h2><span class="desc">双轨子规范：显式开启才生效，用现成组件不手搓</span></div>
+    <div class="sec-head"><span class="idx">13</span><h2>表现层</h2><span class="desc">双轨子规范：显式开启才生效，颜色放开、用现成组件不手搓</span></div>
     <div class="card">
       <div class="sub-h" style="margin-top:0">什么时候用</div>
       <p class="note" style="margin:0 0 12px">演示 / 汇报 / 分享页、落地页 / 活动页首屏、启动 / 成就 / 完成反馈，可以在页面根节点加 <code class="mono">data-surface="expressive"</code> 启用表现层；表单、设置、列表、明细、结算与长阅读页仍只用核心克制层。核心 <code class="mono">tokens.css</code> / <code class="mono">soft-card.css</code> 一根不改。</p>
@@ -1089,15 +1089,16 @@ node scripts/audit.mjs 页面</pre>
             <tr><td><code>--ex-ease-glide</code></td><td><code>cubic-bezier(.16,1,.3,1)</code></td><td>入场、揭示、滚动推进</td></tr>
             <tr><td><code>--ex-ease-sweep</code></td><td><code>cubic-bezier(.65,0,.35,1)</code></td><td>翻转、往返、环境光漂移</td></tr>
             <tr><td><code>--ex-ease-pop</code></td><td><code>cubic-bezier(.34,1.56,.64,1)</code></td><td>CSS 单次弹性落位，过冲 9.8%（上限 12%）；JS 物理组件可到 25%</td></tr>
+            <tr><td><code>--ex-neon-*</code> / <code>--ex-spectrum</code></td><td>7 色 + 六色渐变</td><td>v4.2 放开霓虹 / 光谱 / 渐变字 / 彩色投影；固定色相，不随主色走</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note" style="margin:12px 0 0">表现层只用 <code class="mono">--ex-*</code> 与 <code class="mono">.sx-*</code>，按钮 / 卡片 / 徽标继续用核心 <code class="mono">.sc-*</code>；同屏一个 <code class="mono">.sc-btn-primary</code>、最多 3 个主动动效组件（演示 / 汇报可 4 个）；允许甩动 / 磁吸 / 蓄力 / 碰撞自然衰减，不做无视用户的无休止装饰循环。物理组件用 <code class="mono">response</code> 0.25–0.6s、<code class="mono">damping ratio</code> 0.35–0.85 描述。</p>
+      <p class="note" style="margin:12px 0 0">表现层只用 <code class="mono">--ex-*</code> 与 <code class="mono">.sx-*</code>，按钮 / 卡片 / 徽标继续用核心 <code class="mono">.sc-*</code>；同屏一个 <code class="mono">.sc-btn-primary</code>、最多 3 个主动动效组件（演示 / 汇报可 4 个）；允许甩动 / 磁吸 / 蓄力 / 碰撞自然衰减，不做无视用户的无休止装饰循环。物理组件用 <code class="mono">response</code> 0.25–0.6s、<code class="mono">damping ratio</code> 0.35–0.85 描述。v4.2 起霓虹、紫黑渐变、彩虹光谱、玻璃拟态与彩色投影全部放开，仅保留正文对比度 ≥ 4.5:1、颜色不是唯一信息来源与减弱动态三条底线。</p>
     </div>
     <div class="grid2" style="margin-top:14px">
       <div class="card">
         <div class="sub-h" style="margin-top:0">现成组件，不手搓</div>
-        <p class="note" style="margin:0 0 10px">直接使用 <code class="mono">expressive/vendor/</code> 里的上游实现：DawnUI 12 个（<code class="mono">glass-metrics</code>、<code class="mono">pop-up-card</code>、<code class="mono">free-fall</code>、<code class="mono">peel-reveal</code>、<code class="mono">success-rate</code>、<code class="mono">run-counters</code>、<code class="mono">viewfinder</code>、<code class="mono">dawn-signal</code>、<code class="mono">tape-picker</code>、<code class="mono">sling-send</code>、<code class="mono">spring-order</code>、<code class="mono">after-hours</code>，<b>PolyForm 非商业</b>，隔离目录）与夏夏动效库 2 个（<code class="mono">nav-label</code>、<code class="mono">count-roll</code>，MIT）。弹簧参数参考 Stringers，写入 <code class="mono">android/DSExpress.kt</code>；核心层不依赖该目录。</p>
+        <p class="note" style="margin:0 0 10px">直接使用 <code class="mono">expressive/vendor/</code> 里的上游实现：DawnUI 22 个（<code class="mono">glass-metrics</code>、<code class="mono">pop-up-card</code>、<code class="mono">free-fall</code>、<code class="mono">peel-reveal</code>、<code class="mono">success-rate</code>、<code class="mono">run-counters</code>、<code class="mono">viewfinder</code>、<code class="mono">dawn-signal</code>、<code class="mono">tape-picker</code>、<code class="mono">sling-send</code>、<code class="mono">spring-order</code>、<code class="mono">after-hours</code>、<code class="mono">acrylic-orbit</code>、<code class="mono">swatch-fan</code>、<code class="mono">wave-fader</code>、<code class="mono">prism-split</code>、<code class="mono">streak-flame</code>、<code class="mono">fade-to-dust</code>、<code class="mono">ink-tide</code>、<code class="mono">spotlight-hint</code>、<code class="mono">constellation-rating</code>、<code class="mono">vinyl-scrub</code>，<b>PolyForm 非商业</b>，隔离目录）与夏夏动效库 2 个（<code class="mono">nav-label</code>、<code class="mono">count-roll</code>，MIT）。弹簧参数参考 Stringers，写入 <code class="mono">android/DSExpress.kt</code>；核心层不依赖该目录。</p>
         <p class="note" style="margin:0"><a href="showcase.html" style="color:var(--ui-primary-strong);font-weight:600;text-decoration:none">打开 showcase.html 实机展台</a> · <code class="mono">DESIGN-EXPRESSIVE.md</code> · <code class="mono">references/expressive.md</code> · <code class="mono">THIRD-PARTY-NOTICES.md</code></p>
       </div>
       <div class="card">
@@ -1113,7 +1114,7 @@ node scripts/audit.mjs 页面</pre>
   </section>
 
   <footer>
-    <b>柔和卡片 · 通用设计规范 v4.1</b>
+    <b>柔和卡片 · 通用设计规范 v4.2</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>
