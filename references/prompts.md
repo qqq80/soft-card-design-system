@@ -78,10 +78,10 @@
 规则
 1. <html> 显式加 data-surface="expressive"；引 tokens.css → soft-card.css → expressive-tokens.css → expressive.css。表单 / 明细 / 列表仍只用核心层。
 2. 页面外壳用 .sx-wrap / .sx-hero / .sx-chapter / .sx-grid / .sx-tile / .sx-footer；按钮、卡片、徽标继续用核心 .sc-btn-primary / .sc-btn-ghost / .sc-card / .sc-badge，同屏一个 .sc-btn-primary。
-3. 不自造复杂微交互：直接从 expressive/vendor/ 选现成组件放进 iframe（DawnUI 22 个：glass-metrics、pop-up-card、free-fall、peel-reveal、success-rate、run-counters、viewfinder、dawn-signal、tape-picker、sling-send、spring-order、after-hours、acrylic-orbit、swatch-fan、wave-fader、prism-split、streak-flame、fade-to-dust、ink-tide、spotlight-hint、constellation-rating、vinyl-scrub；夏夏 2 个：nav-label、count-roll），优先甩动 / 磁吸 / 蓄力 / 碰撞类物理交互；同屏主动动效组件 ≤ 3 个（演示页 ≤ 4 个），每个都有因果、可停。
+3. 不自造复杂微交互：直接从 expressive/vendor/ 选现成组件放进 iframe（DawnUI 22 个：glass-metrics、pop-up-card、free-fall、peel-reveal、success-rate、run-counters、viewfinder、dawn-signal、tape-picker、sling-send、spring-order、after-hours、acrylic-orbit、swatch-fan、wave-fader、prism-split、streak-flame、fade-to-dust、ink-tide、spotlight-hint、constellation-rating、vinyl-scrub〔非商业〕；夏夏 18 个：nav-label、count-roll、26-switch-glass、27-progress-liquid、35-like-neon、38-count-flip、nordic/ 12 件；Uiverse 14 个：glass-join、neon-join、prism-pill、space-launch、golden-ticket、glass-card、iso-card、droid-switch、theme-switch、radar-loader、gears-loader、mac-loader、neon-search、cyber-login〔MIT〕），优先甩动 / 磁吸 / 蓄力 / 碰撞类物理交互；同屏主动动效组件 ≤ 3 个（演示页 ≤ 4 个），每个都有因果、可停。
 4. 只写 var(--ex-*) 与 var(--ui-*)；不写 hex / rgb / hsl、散值时长或 cubic-bezier；时长用 --ex-dur-tap / step / scene / hero / cinematic，曲线用 --ex-ease-glide / sweep / pop，错峰 --ex-stagger；只动 transform / opacity。
 5. 滚动揭示用 @supports (animation-timeline: view()) 渐进增强，默认可见；@media (prefers-reduced-motion: reduce) 下关闭本层全部 animation / transition。
-6. 组件脚注标来源与许可（DawnUI 标 PolyForm NC，夏夏标 MIT）；不编数据、不造倒计时、不放大段讲解文字。
+6. 组件脚注标来源与许可（DawnUI 标 PolyForm NC，夏夏与 Uiverse 标 MIT）；不编数据、不造倒计时、不放大段讲解文字。
 7. 交付前跑 node scripts/check-expressive.mjs、node scripts/contrast.mjs、node scripts/check-css.mjs，并确认 320 / 390 / 1280 × 浅 / 深 / 大字无横向溢出。
 
 输出：完整可运行的单文件 HTML（上游组件 iframe 指向 expressive/vendor/ 本地文件），不引入外部字体 / 脚本 / CDN。

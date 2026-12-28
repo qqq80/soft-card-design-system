@@ -595,8 +595,9 @@ components:
 | **Fluent 2 / Material 3 / Open Props** | 动效三条曲线与五档时长的开源出处（过冲峰值 6.5%，时长梯度 100–500ms） | 16 档时长、9 条曲线、逐点弹簧 |
 | **shadcn/ui / Radix Themes** | 4 / 8 / 12 间距与输入框尺寸基线；中性灰 + 单一强调色 | 默认 36px 控件高度与 shadcn 中性灰板 |
 | **Stringers · 什么值得做** | 上游现成库（300+ 风格卡、100 个 60fps 动效、160 组流程、780+ 开源设计 Skill，按 `references/upstream.md` 需要时现取）；反 AI 味 Craft Floor（真实数据、不造紧迫、不隐藏价格、不拿装饰凑版面）与 60fps 动效纪律 | 直接套用 iOS 皮肤、把风格卡 / 源码 / 素材复制进仓库、引入 SwiftUI / Expo 依赖、付费墙 / 过审 / ASO 结论 |
-| **夏夏的 AI 灵感动效库** | 网页动效上游（MIT，38 期 362 组独立动效、265 组真实交互 + 中文提示词）；只借交互状态顺序、手势与落点节奏、拖拽取消 / 键盘 / `reducedMotion` / `aria-live` 等可用性做法 | Canvas / SVG / WebGL 逐帧源码与 ZIP 整包入库、霓虹 / 浮光 / 拟物粒子等炫技效果、第三方运行库依赖 |
-| **DawnUI** | 网页微交互参考（**PolyForm Noncommercial 1.0.0**）：387 个纯 HTML / CSS / JS 组件、单文件导出与只读 MCP；核心层仅借交互思路与状态顺序 | 复制其代码进核心 / MITNC 目录、商业项目取用其实现或派生、安装其 npm 包与 MCP；表现层例外：v4.1 在 `expressive/vendor/dawnui/` 隔离收录 12 个组件（含 4 个物理交互）供非商业使用，见 `DESIGN-EXPRESSIVE.md` 与 `THIRD-PARTY-NOTICES.md` |
+| **夏夏的 AI 灵感动效库** | 网页动效上游（MIT，40 期 444 组独立动效、347 组真实交互 + 中文提示词）；只借交互状态顺序、手势与落点节奏、拖拽取消 / 键盘 / `reducedMotion` / `aria-live` 等可用性做法 | 核心层不搬 Canvas / SVG / WebGL 逐帧源码与 ZIP 整包、不取炫技效果、不引第三方运行库；表现层例外：`expressive/vendor/xiaxia/` 收 18 件 MIT 组件（含北欧 12 件单文件），见 `DESIGN-EXPRESSIVE.md` |
+| **DawnUI** | 网页微交互参考（**PolyForm Noncommercial 1.0.0**）：387 个纯 HTML / CSS / JS 组件、单文件导出与只读 MCP；核心层仅借交互思路与状态顺序 | 复制其代码进核心 / MITNC 目录、商业项目取用其实现或派生、安装其 npm 包与 MCP；表现层例外：在 `expressive/vendor/dawnui/` 隔离收录 22 个组件供非商业使用，见 `DESIGN-EXPRESSIVE.md` 与 `THIRD-PARTY-NOTICES.md` |
+| **Uiverse** | 纯 CSS 外观片段库（MIT，`uiverse-io/galaxy` 3800+ 片段，按钮 / 卡片 / 开关 / 加载 / 输入）；核心层只借造型与悬停思路并换成 `--ui-*` | 把片段硬编码颜色搬进核心；表现层例外：`expressive/vendor/uiverse/` 收 14 件 MIT 片段（保留作者署名与许可），见 `THIRD-PARTY-NOTICES.md` |
 
 **本系统落点**：限制变量数量而不是增加样式——有彩色 2 个（墨 + 主色，状态色除外）、圆角 4 档、时长 5 档、曲线 3 条、字重 4 档、阴影 5 档。变量越少，AI 生成时的漂移面越小。
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>表现层 · 柔和卡片 v4.2</title>
+<title>表现层 · 柔和卡片 v4.3</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="soft-card.css">
 <link rel="stylesheet" href="expressive-tokens.css">
@@ -14,7 +14,7 @@
 <div class="sx-topbar">
   <span class="sx-dot"></span>
   <span class="sx-brand">柔和卡片 · 表现层</span>
-  <span class="sx-ver">v4.2</span>
+  <span class="sx-ver">v4.3</span>
   <nav class="sx-topnav" aria-label="表现层章节">
     <a href="#stage">现成组件</a>
     <a href="#rules">表现层规则</a>
@@ -35,7 +35,7 @@
     <div>
       <p class="sx-kicker">Soft Card · Expressive Tier</p>
       <h1 class="sx-hero-title">有惯性的<br><em>炫酷</em>。</h1>
-      <p class="sx-lead">默认层克制，表现层负责高光、颜色与物理反馈：演示、汇报、落地页与产品庆祝。霓虹、光谱、玻璃与渐变在 v4.2 全部放开；这里不自造动效组件——现成的从 DawnUI、夏夏动效库直接取，甩动、磁吸、蓄力、回弹都可上手；核心令牌一根不改。</p>
+      <p class="sx-lead">默认层克制，表现层负责高光、颜色与物理反馈：演示、汇报、落地页与产品庆祝。霓虹、光谱、玻璃与渐变已放开；这里不自造动效组件——现成的从 DawnUI、夏夏动效库与 Uiverse 直接取，甩动、磁吸、蓄力、回弹都可上手；核心令牌一根不改。</p>
       <div class="sx-actions">
         <a class="sc-btn-primary" href="#stage">看现成组件实机</a>
         <a class="sc-btn-ghost" href="DESIGN-EXPRESSIVE.md">读表现层规范</a>
@@ -43,6 +43,7 @@
       <div class="sx-meta">
         <span class="sc-badge">惯性 · 磁吸 · 蓄力</span>
         <span class="sc-badge">霓虹 · 光谱 · 玻璃</span>
+        <span class="sc-badge">MIT 可商用 32 件</span>
         <span class="sc-badge">5 时长 · 3 曲线</span>
         <span class="sc-badge">只动 transform / opacity</span>
         <span class="sc-badge gold">DawnUI 仅非商业</span>
@@ -57,7 +58,7 @@
     <div class="sx-chapter-head">
       <p class="sx-chapter-no">01 / COMPONENTS</p>
       <h2>现成组件 · 实机展台</h2>
-      <p>展台 23 个加首屏 1 个，共 24 个组件直接来自上游库（DawnUI 22 个、夏夏动效库 2 个），原样保留实现与许可；每个都可点、可拖、可松手取消。其中 4 个物理交互带惯性、吸附与蓄力，10 个视觉组件负责霓虹、光谱、玻璃与粒子。表现层只提供舞台、排版与令牌。</p>
+      <p>展台 53 个加首屏 1 个，共 54 个组件直接来自上游库（DawnUI 22 个、夏夏动效库 18 个、Uiverse 14 个），原样保留实现与许可；其中 MIT 可商用 32 件。每个都可点、可拖、可松手取消；DawnUI 负责物理与强交互，夏夏补上玻璃、霓虹与北欧交互控件，Uiverse 提供纯 CSS 的按钮 / 卡片 / 开关 / 加载 / 输入外观。表现层只提供舞台、排版与令牌。</p>
     </div>
 
     <div class="sx-grid">
@@ -291,9 +292,309 @@
         <p class="sx-tile-note">点按加减，数字滚过窗口后轻轻回弹；支持 0–99、键盘方向键与复位，适合计数、步进与结果反馈。</p>
         <div class="sx-tile-foot"><span>tap · 键盘可达</span><a href="expressive/vendor/xiaxia/count-roll.html" target="_blank" rel="noopener">单独打开</a></div>
       </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X03 / 夏夏</p><h3>晨光拨动开关</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-02-organic-toggle.html?stage=card" title="晨光拨动开关 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点按右侧开关，白色圆珠带着柔光移动，下方状态同步；支持键盘切换。</p>
+        <div class="sx-tile-foot"><span>tap · 开关</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-02-organic-toggle.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X04 / 夏夏</p><h3>四时段分段选择</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-03-air-tabs.html?stage=card" title="四时段分段选择 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">晨间 / 正午 / 黄昏 / 静夜四段切换，照明建议随选项更新；方向键可换段。</p>
+        <div class="sx-tile-foot"><span>tap · 分段</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-03-air-tabs.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X05 / 夏夏</p><h3>双色浮动提示</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-08-calm-toast.html?stage=card" title="双色浮动提示 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">两种通知色从底部浮起；指针停在提示条上会暂停计时，移开后继续。</p>
+        <div class="sx-tile-foot"><span>tap · 提示</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-08-calm-toast.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X06 / 夏夏</p><h3>底部空间抽屉</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-15-gentle-drawer.html?stage=card" title="底部空间抽屉 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">按住底部细条向上拖出空间简注，再往下拉，松手让抽屉归位。</p>
+        <div class="sx-tile-foot"><span>drag · 抽屉</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-15-gentle-drawer.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X07 / 夏夏</p><h3>五叶评级</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-20-leaf-rating.html?stage=card" title="五叶评级 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">五片叶子随悬停依次亮起，点按锁定评分，移开后保留结果。</p>
+        <div class="sx-tile-foot"><span>hover · 评级</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-20-leaf-rating.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X08 / 夏夏</p><h3>六色材质色票</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-27-material-swatches.html?stage=card" title="六色材质色票 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点选鼠尾草、暖砂等色票，显示材质名与色值，并支持一键复制。</p>
+        <div class="sx-tile-foot"><span>tap · 色票</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-27-material-swatches.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X09 / 夏夏</p><h3>晨间任务排序</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-31-task-reorder.html?stage=card" title="晨间任务排序 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">按住左侧握柄拖动任务换位，也可以点上下箭头调整次序。</p>
+        <div class="sx-tile-foot"><span>drag · 排序</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-31-task-reorder.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X10 / 夏夏</p><h3>色温亮度滑盘</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-38-color-temp-pad.html?stage=card" title="色温亮度滑盘 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">在方形滑盘里拖动光点，同时调色温与亮度，顶部读数实时变化。</p>
+        <div class="sx-tile-foot"><span>drag · 滑盘</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-38-color-temp-pad.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X11 / 夏夏</p><h3>波形播放器示意</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-46-soundscape-player.html?stage=card" title="波形播放器示意 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点播放键启动进度演示，拖动波形条跳转，再点一次暂停。</p>
+        <div class="sx-tile-foot"><span>tap · 波形</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-46-soundscape-player.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X12 / 夏夏</p><h3>专注倒计时环</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-47-focus-timer-ring.html?stage=card" title="专注倒计时环 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">选择十五分钟开始倒计时，暂停后可以继续，点重置恢复预设。</p>
+        <div class="sx-tile-foot"><span>tap · 计时环</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-47-focus-timer-ring.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X13 / 夏夏</p><h3>五项浮动工具坞</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-53-floating-dock.html?stage=card" title="五项浮动工具坞 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">依次点光照、材质和笔记图标，放大与当前视图介绍一起切换。</p>
+        <div class="sx-tile-foot"><span>tap · 工具坞</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-53-floating-dock.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X14 / 夏夏</p><h3>可排序工作区标签</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/nordic/40-nordic-59-reorder-tabs.html?stage=card" title="可排序工作区标签 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">拖动工作区标签改变顺序，或用下方左右箭头微调，再点选切换。</p>
+        <div class="sx-tile-foot"><span>drag · 标签</span><a href="expressive/vendor/xiaxia/nordic/40-nordic-59-reorder-tabs.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X15 / 夏夏</p><h3>液态玻璃开关</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/26-switch-glass.html" title="液态玻璃开关 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点击或按住水晶胶囊，逐像素折射与色散翻转开关；松手回弹，可键盘操作。</p>
+        <div class="sx-tile-foot"><span>tap · 玻璃折射</span><a href="expressive/vendor/xiaxia/26-switch-glass.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X16 / 夏夏</p><h3>液态玻璃管进度条</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/27-progress-liquid.html" title="液态玻璃管进度条 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">拖动画布或管身设定进度，液面、刻度与高光实时跟随。</p>
+        <div class="sx-tile-foot"><span>drag · 液面进度</span><a href="expressive/vendor/xiaxia/27-progress-liquid.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X17 / 夏夏</p><h3>霓虹通电点赞</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/35-like-neon.html" title="霓虹通电点赞 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">连续点按把霓虹爱心点亮到 520，计数与电流一起跳；支持键盘。</p>
+        <div class="sx-tile-foot"><span>tap · 霓虹</span><a href="expressive/vendor/xiaxia/35-like-neon.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">X18 / 夏夏</p><h3>机械翻页计数</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/xiaxia/38-count-flip.html" title="机械翻页计数 · 夏夏" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点按加减或横拉把手改数，数字像机械翻牌一样翻过。</p>
+        <div class="sx-tile-foot"><span>drag · 翻牌</span><a href="expressive/vendor/xiaxia/38-count-flip.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U01 / UIVERSE</p><h3>玻璃拟态按钮</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/glass-join.html" title="玻璃拟态按钮 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">多层径向高光叠出玻璃边，悬停时轻微倾斜；适合浅底主操作。</p>
+        <div class="sx-tile-foot"><span>hover · 玻璃</span><a href="expressive/vendor/uiverse/glass-join.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U02 / UIVERSE</p><h3>霓虹加入按钮</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/neon-join.html" title="霓虹加入按钮 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">描边与文字一起做霓虹呼吸，悬停有扫光与涟漪；适合暗场 CTA。</p>
+        <div class="sx-tile-foot"><span>hover · 霓虹</span><a href="expressive/vendor/uiverse/neon-join.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U03 / UIVERSE</p><h3>棱镜胶囊按钮</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/prism-pill.html" title="棱镜胶囊按钮 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">SVG 位移滤镜让渐变胶囊像棱镜一样流动，悬停会放大变形。</p>
+        <div class="sx-tile-foot"><span>hover · 折射</span><a href="expressive/vendor/uiverse/prism-pill.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U04 / UIVERSE</p><h3>发射按钮</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/space-launch.html" title="发射按钮 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">点下按钮后倒计时、震动、喷射，一次性完成发射序列。</p>
+        <div class="sx-tile-foot"><span>click · 3D</span><a href="expressive/vendor/uiverse/space-launch.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U05 / UIVERSE</p><h3>金色票券卡</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/golden-ticket.html" title="金色票券卡 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">纯 CSS 票券，带齿孔、条码与金属渐变；适合权益与入场券。</p>
+        <div class="sx-tile-foot"><span>静态 · 票券</span><a href="expressive/vendor/uiverse/golden-ticket.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U06 / UIVERSE</p><h3>玻璃信息卡</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/glass-card.html" title="玻璃信息卡 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">玻璃拟态卡片 + 四向悬浮按钮，悬停时卡片做 3D 倾斜。</p>
+        <div class="sx-tile-foot"><span>hover · 3D 卡片</span><a href="expressive/vendor/uiverse/glass-card.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U07 / UIVERSE</p><h3>等距立体卡</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/iso-card.html" title="等距立体卡 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">等距视角的立体卡片，悬停抬起并提示可进入。</p>
+        <div class="sx-tile-foot"><span>hover · 3D</span><a href="expressive/vendor/uiverse/iso-card.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U08 / UIVERSE</p><h3>BB-8 拨动开关</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/droid-switch.html" title="BB-8 拨动开关 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">一个开关里藏着整段星球大战场景，拨动时机器人滚动前进。</p>
+        <div class="sx-tile-foot"><span>tap · 叙事开关</span><a href="expressive/vendor/uiverse/droid-switch.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U09 / UIVERSE</p><h3>日夜主题开关</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/theme-switch.html" title="日夜主题开关 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">日 / 月与云层随拨动切换，适合深浅主题的轻量示意。</p>
+        <div class="sx-tile-foot"><span>tap · 主题</span><a href="expressive/vendor/uiverse/theme-switch.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U10 / UIVERSE</p><h3>轨道雷达加载</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/radar-loader.html" title="轨道雷达加载 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">三圈轨道反向旋转、核心脉冲；用于加载态。</p>
+        <div class="sx-tile-foot"><span>loading · 轨道</span><a href="expressive/vendor/uiverse/radar-loader.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U11 / UIVERSE</p><h3>咬合齿轮加载</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/gears-loader.html" title="咬合齿轮加载 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">一大一小两枚齿轮反向咬合，适合等待与处理中的加载态。</p>
+        <div class="sx-tile-foot"><span>loading · 齿轮</span><a href="expressive/vendor/uiverse/gears-loader.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U12 / UIVERSE</p><h3>笔记本加载</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/mac-loader.html" title="笔记本加载 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">3D 笔记本反复开合，适合设备、同步、导出等待状态。</p>
+        <div class="sx-tile-foot"><span>loading · 3D</span><a href="expressive/vendor/uiverse/mac-loader.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U13 / UIVERSE</p><h3>霓虹搜索框</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/neon-search.html" title="霓虹搜索框 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">发光描边搜索框与过滤胶囊；聚焦时边框流动，适合暗场检索。</p>
+        <div class="sx-tile-foot"><span>focus · 霓虹</span><a href="expressive/vendor/uiverse/neon-search.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">U14 / UIVERSE</p><h3>赛博登录卡</h3></div>
+          <span class="sc-badge">MIT</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/uiverse/cyber-login.html" title="赛博登录卡 · UIVERSE" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">故障滤镜与扫描线包裹的登录表单，适合暗场凭证 / 登录演示。</p>
+        <div class="sx-tile-foot"><span>hover · 表单</span><a href="expressive/vendor/uiverse/cyber-login.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
     </div>
 
-    <p class="sx-license-note"><b>许可提示：</b>DawnUI 的 22 个组件采用 PolyForm Noncommercial 1.0.0，仅限非商业使用，已隔离在 <code>expressive/vendor/dawnui/</code>，不纳入本仓库 MIT + MITNC 许可；商业项目请删除该目录或先取得作者授权。夏夏动效库的 2 个组件为 MIT，可商用，再分发保留 <code>LICENSE.txt</code>。</p>
+    <p class="sx-license-note"><b>许可提示：</b>DawnUI 的 22 个组件采用 PolyForm Noncommercial 1.0.0，仅限非商业使用，已隔离在 <code>expressive/vendor/dawnui/</code>，不纳入本仓库 MIT + MITNC 许可；商业项目请删除该目录或先取得作者授权。夏夏动效库的 18 个组件（北欧 12 + 画布 4 + 底栏 / 滚字 2）与 Uiverse 的 14 个片段均为 MIT，可商用；再分发保留各自目录的 <code>LICENSE.txt</code> 与署名注释。</p>
   </section>
 
   <section class="sx-chapter" id="rules">
@@ -432,6 +733,17 @@
           <span class="sc-badge">wave-fader</span>
         </div>
       </div>
+      <div class="sc-card sx-recipe">
+        <span class="sx-recipe-tag">场景 F · 纯 MIT 商用</span>
+        <h3>玻璃开关 → 霓虹搜索 → 票券卡收束</h3>
+        <p>不想碰 noncommercial 目录时，用夏夏与 Uiverse 的 MIT 组件也能拼出完整高光：玻璃开关承接交互，霓虹搜索做入口，金色票券或玻璃卡收束。</p>
+        <div class="sx-recipe-use">
+          <span class="sc-badge">26-switch-glass</span>
+          <span class="sc-badge">neon-search</span>
+          <span class="sc-badge">golden-ticket</span>
+          <span class="sc-badge">gears-loader</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -455,7 +767,7 @@
   </section>
 
   <footer class="sx-footer">
-    <span><b>柔和卡片 · 表现层 v4.2</b>　默认克制，按需强动效与霓虹光谱；组件来自上游，规则来自本仓库。</span>
+    <span><b>柔和卡片 · 表现层 v4.3</b>　默认克制，按需强动效与霓虹光谱；MIT 组件管够，规则来自本仓库。</span>
     <span><a href="DESIGN-EXPRESSIVE.md">DESIGN-EXPRESSIVE.md</a>　·　<a href="references/expressive.md">references/expressive.md</a>　·　<a href="index.html">核心规范</a></span>
   </footer>
 

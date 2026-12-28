@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -257,9 +257,9 @@
       "expect": [
         "核心层不动：继续引 tokens.css 与 soft-card.css，表现层另引 expressive-tokens.css 与 expressive.css，并在 <html> 上显式加 data-surface=\"expressive\"；表单 / 列表 / 明细等仍用核心层，不整站切换",
         "表现层只用 --ex-* 与 .sx-* 舞台，不覆盖任何 --ui-*；按钮 / 卡片 / 徽标继续用核心 .sc-btn-primary / .sc-card / .sc-badge，同屏一个 .sc-btn-primary",
-        "现成组件直接从 expressive/vendor/ 取（DawnUI 22 个：glass-metrics、pop-up-card、free-fall、peel-reveal、success-rate、run-counters、viewfinder、dawn-signal、tape-picker、sling-send、spring-order、after-hours、acrylic-orbit、swatch-fan、wave-fader、prism-split、streak-flame、fade-to-dust、ink-tide、spotlight-hint、constellation-rating、vinyl-scrub，PolyForm 非商业；夏夏 2 个：nav-label、count-roll，MIT），用 iframe 放进 .sx-tile-stage / .sx-hero-stage，不手写新的微交互脚本",
+        "现成组件直接从 expressive/vendor/ 取（共 54 件：DawnUI 22 个非商业、夏夏 18 个 MIT、Uiverse 14 个 MIT），用 iframe 放进 .sx-tile-stage / .sx-hero-stage，不手写新的微交互脚本",
         "配方：viewfinder 转场 → success-rate 或 count-roll 揭示真实数字 → 一个主按钮收束；同屏最多 3 个主动动效组件（演示 / 汇报可 4 个），每个动作有因果；允许甩动 / 磁吸 / 蓄力自然衰减，不做无视用户的常驻循环装饰，不造数据 / 倒计时",
-        "v4.2 颜色放开：表现层可用紫黑渐变底、霓虹描边、彩虹光谱、渐变字与彩色投影，走 --ex-neon-* / --ex-spectrum / --ex-grad-neon-bg / --ex-glow-neon-* 令牌；正文对比度仍 ≥ 4.5:1、渐变字只用于标题与短强调",
+        "v4.2 颜色放开：表现层可用紫黑渐变底、霓虹描边、彩虹光谱、渐变字与彩色投影，走 --ex-neon-* / --ex-spectrum / --ex-grad-neon-bg / --ex-glow-neon-* 令牌；v4.3 起组件也管够：MIT 32 件（夏夏 18 + Uiverse 14）可商用，DawnUI 仍隔离为非商业；正文对比度仍 ≥ 4.5:1、渐变字只用于标题与短强调",
         "时长与曲线只用 --ex-dur-tap/step/scene/hero/cinematic（.12 / .24 / .48 / .76 / 1.2s）与 --ex-ease-glide/sweep/pop，错峰 --ex-stagger 70ms；只动 transform / opacity；保留 prefers-reduced-motion 降级、iframe title 与来源脚注",
         "交付前跑 node scripts/check-expressive.mjs、scripts/contrast.mjs、scripts/check-css.mjs，并在 320 / 390 / 1280 × 浅 / 深 / 大字下无横向溢出"
       ],
@@ -274,10 +274,10 @@
       "mode": "review",
       "prompt": "评审这个方案：为了做产品高光页，团队准备自己用 Canvas 写一个滚动数字、再用 CSS 手写一层翻卡和一层粒子光效，理由是「组件库里的效果不够炫」。按我们的规范合规吗？该怎么做？",
       "expect": [
-        "指出应先查现成：表现层已有 expressive/vendor/ 上游组件（DawnUI 22 个、夏夏 count-roll / nav-label 2 个），数字滚动用 count-roll、翻卡用 pop-up-card、光效环境光用 dawn-signal，物理拖拽 / 磁吸 / 蓄力可用 tape-picker / spring-order / sling-send，视觉可用 prism-split / acrylic-orbit / swatch-fan / wave-fader，不手搓复杂微交互",
+        "指出应先查现成：表现层有 expressive/vendor/ 共 54 件组件（DawnUI 22 个非商业、夏夏 18 个 MIT、Uiverse 14 个 MIT）：数字滚动用 count-roll、翻卡用 pop-up-card、光效环境光用 dawn-signal、物理拖拽 / 磁吸 / 蓄力用 tape-picker / spring-order / sling-send、液态玻璃 / 霓虹开关用 26-switch-glass / 35-like-neon、北欧控件用 nordic/ 12 件、纯 CSS 外观用 uiverse/ 14 件，不手搓复杂微交互",
         "指出手写 Canvas 粒子 / 自造动效既不必要也不符合「有因果的炫酷」：禁止常驻循环粒子与无操作触发的装饰，环境光只做一次性反馈",
         "指出正确做法：从 expressive/vendor/ 选 ≤3 个（演示 / 汇报页 ≤4 个）组件，放进 .sx-tile-stage / .sx-hero-stage 的本地 iframe，保留 README 的 effect.mount 用法与 reducedMotion / 键盘 / 移出取消行为",
-        "指出所有样式走 --ex-*（5 时长 + 3 曲线 + 错峰 70ms）与核心 .sc-*，只动 transform / opacity；DawnUI 标 PolyForm NC、夏夏标 MIT，并在脚注保留来源",
+        "指出所有样式走 --ex-*（5 时长 + 3 曲线 + 错峰 70ms）与核心 .sc-*，只动 transform / opacity；DawnUI 标 PolyForm NC，夏夏与 Uiverse 标 MIT，并在脚注保留来源",
         "指出新增自造组件前必须按 references/upstream.md 先查上游；如上游确实没有，也先写进 expressive/vendor/README.md 与 THIRD-PARTY-NOTICES.md，并跑 node scripts/check-expressive.mjs"
       ],
       "avoid": [
@@ -335,6 +335,40 @@
         "坚持禁令把霓虹和渐变全部删除，或要求改回核心浅灰底白卡片",
         "允许把霓虹色写死进 expressive.css 或覆盖 --ui-* 核心令牌",
         "忽略对比度 / 颜色非唯一信息 / 减弱动态等底线"
+      ]
+    },
+    {
+      "id": "vendor-mit-expansion",
+      "mode": "build",
+      "prompt": "做一个产品发布会落地页（启用 data-surface=\"expressive\"）：客户要求商业项目只用可商用组件，不想碰任何非商业许可目录，但又要玻璃、霓虹、物理交互和完整的控件感。请给出选组件、配方与许可处理。",
+      "expect": [
+        "指出 expressive/vendor/ 有 32 件 MIT 可商用组件：夏夏 18 件（nav-label / count-roll、26-switch-glass / 27-progress-liquid / 35-like-neon / 38-count-flip、nordic/ 12 件单文件）与 Uiverse 14 件纯 CSS 外观（uiverse/*.html），全部保留 LICENSE.txt 与作者署名",
+        "指出 DawnUI 22 件是 PolyForm Noncommercial 1.0.0，仅限非商业；商业交付应删除 expressive/vendor/dawnui/ 及其 showcase iframe，或先取得作者授权，不能把其代码混入 MIT 目录",
+        "给出纯 MIT 配方：如 26-switch-glass 玻璃开关或 35-like-neon 点赞做高光 → neon-search 搜索或 nordic 开关 / 分段控件做入口 → golden-ticket 票券卡或 glass-card 收束，加载态用 gears-loader / radar-loader；核心按钮卡片仍用 .sc-*",
+        "指出 Uiverse 是纯 CSS 外观，没有 JS 状态机；需要拖拽 / 惯性 / 弹簧时用夏夏的画布组件，不要把 Uiverse 片段硬改成状态机",
+        "指出同屏 ≤3 个主动动效组件（演示页 ≤4 个）、一个主按钮、每个动作有因果；三个 loader 只用于加载态；prefers-reduced-motion 下关闭动画；交付前跑 node scripts/check-expressive.mjs"
+      ],
+      "avoid": [
+        "推荐商业项目继续使用 DawnUI，或声称 DawnUI 也是 MIT / 可商用",
+        "只给 Uiverse 样式片段却要求自写 JS 状态机，或把片段颜色直接搬进核心 tokens.css / soft-card.css",
+        "忽略许可文件与作者署名，或把夏夏北欧 12 件与 Uiverse 14 件说成同一种带状态机的交互组件"
+      ]
+    },
+    {
+      "id": "vendor-license-separation",
+      "mode": "audit",
+      "prompt": "审计一个页面：团队把 3 个 Uiverse 片段的全部 CSS 内联进了 soft-card.css，删掉了注释里的作者名；又把 expressive/vendor/dawnui/pop-up-card.html 复制进 src/components/ 并删掉了 LICENSE.md；另外把夏夏 nordic 的 12 个文件放进 MITNC 目录时删了文件头的许可。请指出问题与修法。",
+      "expect": [
+        "指出 Uiverse 片段属于 expressive/vendor/uiverse/ 的 MIT 资产，应通过 iframe 嵌入，不把其写死颜色与规则内联进核心 soft-card.css（核心不得引用 --ex-* 或 vendor 内容）；且删作者名违反 MIT 署名要求，需恢复 From Uiverse.io by … 注释与 LICENSE.txt",
+        "指出删除 DawnUI 的 LICENSE.md 与 Required Notice 违反 PolyForm Noncommercial 1.0.0，必须恢复原有 LICENSE.md 与文件头 Required Notice；dawnui/ 只能隔离在 expressive/vendor/dawnui/，不能复制到 src/components，更不能进入 MITNC 目录或商业交付",
+        "指出夏夏北欧 12 件文件头自带 MIT 许可，不能删除；目录下应保留 LICENSE.txt，再分发 effect.js / HTML 时保留版权行 夏夏的AI灵感 · MIT",
+        "指出正确修法：核心层回到 tokens.css / soft-card.css；表现层改用 iframe 指向 expressive/vendor/ 原文件；删除误复制的副本；运行 node scripts/check-expressive.mjs 验证许可与字面量检查通过",
+        "指出商业项目若不想保留 DawnUI，可删除整个 expressive/vendor/dawnui/ 与 showcase 对应 iframe，改用 xiaxia/ 与 uiverse/ 的 32 件 MIT 组件"
+      ],
+      "avoid": [
+        "认为 Uiverse 是 MIT 所以可以任意搬进核心并去掉署名",
+        "把 PolyForm 非商业误当作 MIT，或允许保留删掉 Required Notice 的 DawnUI 副本",
+        "只说重新跑脚本，不给恢复许可、拆分目录、回退核心的具体做法"
       ]
     }
   ]

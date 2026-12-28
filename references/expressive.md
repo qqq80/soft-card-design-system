@@ -96,6 +96,12 @@
 | 唱片搓碟 | `dawnui/vinyl-scrub.html` | DawnUI / PolyForm NC | drag · 唱盘摩擦；播放进度、媒体控制 |
 | 伸缩标签底栏 | `xiaxia/nav-label.html` + `nav-label/effect.js` | 夏夏 / MIT | tap + 键盘；底部导航替代 |
 | 回弹滚字 | `xiaxia/count-roll.html` + `count-roll/effect.js` | 夏夏 / MIT | tap + 键盘；计数、步进、结果确认 |
+| 液态玻璃开关 | `xiaxia/26-switch-glass.html` + `26-switch-glass/` | 夏夏 / MIT | tap；逐像素折射开关，暗场首选 |
+| 液态玻璃管进度条 | `xiaxia/27-progress-liquid.html` + `27-progress-liquid/` | 夏夏 / MIT | drag；液面进度、流程节点 |
+| 霓虹通电点赞 | `xiaxia/35-like-neon.html` + `35-like-neon/` | 夏夏 / MIT | tap；点赞、计数、结果反馈 |
+| 机械翻页计数 | `xiaxia/38-count-flip.html` + `38-count-flip/` | 夏夏 / MIT | tap / drag；计数、步进、库存 |
+| 北欧极简 12 件 | `xiaxia/nordic/40-nordic-*.html` | 夏夏 / MIT | 单文件控件：开关、分段、提示、抽屉、评级、色票、任务排序、色温滑盘、波形播放器、计时环、工具坞、标签 |
+| Uiverse 14 件 | `uiverse/*.html` | Uiverse / MIT | 纯 CSS 外观：玻璃 / 霓虹按钮、票券与 3D 卡片、BB-8 / 主题开关、3 个加载、霓虹搜索、赛博登录 |
 
 - 展台标准写法：`.sx-tile > .sx-tile-head + .sx-tile-stage > iframe[src="expressive/vendor/..."] + .sx-tile-note + .sx-tile-foot`。
 - 直接复用上游 `README.md` 的嵌入 API 与参数（`effect.mount(canvas, options)`）；不修改 canvas 绘制逻辑。
@@ -103,6 +109,7 @@
 - 新增组件：先查上游索引有没有现成，再放入 `vendor/` 并更新 `vendor/README.md`、`THIRD-PARTY-NOTICES.md`，跑 `node scripts/check-expressive.mjs`。
 - 物理类组件（甩动、磁吸、蓄力、碰撞）优先于纯装饰类；新收录的 `tape-picker` / `sling-send` / `spring-order` / `after-hours` 均自带 `prefers-reduced-motion`。
 - 视觉类组件（亚克力玻璃、色卡、光谱、火焰、碎屑、墨浪、聚光、星砂、唱盘）自 v4.2 起放开收录；其中 `acrylic-orbit`、`swatch-fan`、`wave-fader`、`fade-to-dust`、`ink-tide`、`spotlight-hint`、`constellation-rating` 内置 reduced-motion，`prism-split`、`streak-flame`、`vinyl-scrub` 未内置，用于对动效敏感页面时先替换。
+- v4.3 起 MIT 组件扩到 32 件：夏夏 18 件（含北欧 12 件单文件、画布 4 件）与 Uiverse 14 件纯 CSS 片段；Uiverse 外壳统一加 `prefers-reduced-motion` 关闭动画，三个 loader 只用于加载态。商用优先从 `xiaxia/` 与 `uiverse/` 选，`dawnui/` 保持非商业隔离。
 
 ## 组合配方
 
@@ -111,6 +118,7 @@
 - **产品高光**：`count-roll` 确认结果 → `run-counters` 或轻量光效 → 不弹全屏遮罩、不打断下一步。
 - **物理交互**：`tape-picker` 甩动选值 → `spring-order` 磁吸排序 → `sling-send` 蓄力发送，靠惯性与回弹讲清操作链；收束仍只留一个主按钮。
 - **光谱视觉**：`prism-split` 分束 → `acrylic-orbit` 玻璃卡片或 `vinyl-scrub` 唱盘 → `swatch-fan` 色卡 / `wave-fader` 液面；霓虹背景用 `--ex-grad-neon-bg`，收束一个主按钮。
+- **纯 MIT 商用**：`26-switch-glass` 玻璃开关 → `neon-search` 搜索 → `golden-ticket` 票券 / `glass-card` 玻璃卡收束，加载态用 `gears-loader`；全程不碰 `dawnui/`。
 
 ## 实现约束
 

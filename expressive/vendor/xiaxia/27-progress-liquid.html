@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-surface="expressive" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>液态玻璃管进度条 · 夏夏的 AI 灵感（MIT）</title>
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../expressive-tokens.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--ex-stage-bg); }
+  body { display: grid; place-items: center; box-sizing: border-box; padding: var(--ui-space-8); }
+  #stageWrap { width: 100%; height: 100%; display: grid; place-items: center; }
+  #progressCanvas { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: var(--ui-radius-md); }
+  .sx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stageWrap" tabindex="0" role="region" aria-label="液态玻璃管进度条：拖动管身调整进度">
+  <canvas id="progressCanvas" width="1440" height="1080" aria-label="液态玻璃管进度条：拖动管身调整进度"></canvas>
+</div>
+<div class="sx-sr" aria-hidden="true">
+  <button id="mode" type="button"></button>
+  <div id="timeline">
+    <button id="play" type="button"></button>
+    <button id="restart" type="button"></button>
+    <input id="time" type="range">
+    <output id="readout"></output>
+  </div>
+  <div id="actions"><button data-act="charge"></button><button data-act="step"></button><button data-act="reset"></button></div>
+  <button id="sound" type="button"></button>
+  <fieldset id="panel"></fieldset>
+</div>
+<p id="status" class="sx-sr" role="status" aria-live="polite"></p>
+<script src="27-progress-liquid/settings.js"></script>
+<script src="27-progress-liquid/sound.js"></script>
+<script src="27-progress-liquid/effect.js"></script>
+<script src="27-progress-liquid/viewer.js"></script>
+</body>
+</html>

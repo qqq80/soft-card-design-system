@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`。v4.1 表现层转向**强动效与物理**：同屏主动动效上限提到 3（演示/汇报 4），允许甩动、磁吸、蓄力、碰撞与打断续接，物理组件过冲上限 25%；`expressive/vendor/dawnui/` 增至 12 个（新增 `tape-picker`、`sling-send`、`spring-order`、`after-hours`，均自带 reduced-motion），`showcase.html` 增至 14 个 iframe 展台。v4.2 **放开颜色层**：表现层允许霓虹、紫黑渐变、彩虹光谱、玻璃拟态与彩色投影，新增 `--ex-neon-*` 七色、`--ex-spectrum` 六色渐变与三层霓虹背景；`expressive/vendor/dawnui/` 再增至 22 个（新增亚克力玻璃、色卡、液面、棱镜、火焰、碎屑、墨浪、聚光、星砂、唱盘 10 个视觉组件），`showcase.html` 增至 24 个 iframe；核心层克制规则不变。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`。v4.1 表现层转向**强动效与物理**：同屏主动动效上限提到 3（演示/汇报 4），允许甩动、磁吸、蓄力、碰撞与打断续接，物理组件过冲上限 25%；`expressive/vendor/dawnui/` 增至 12 个（新增 `tape-picker`、`sling-send`、`spring-order`、`after-hours`，均自带 reduced-motion），`showcase.html` 增至 14 个 iframe 展台。v4.2 **放开颜色层**：表现层允许霓虹、紫黑渐变、彩虹光谱、玻璃拟态与彩色投影，新增 `--ex-neon-*` 七色、`--ex-spectrum` 六色渐变与三层霓虹背景；`expressive/vendor/dawnui/` 再增至 22 个（新增亚克力玻璃、色卡、液面、棱镜、火焰、碎屑、墨浪、聚光、星砂、唱盘 10 个视觉组件），`showcase.html` 增至 24 个 iframe；核心层克制规则不变。v4.3 **把 MIT 组件补齐**：`expressive/vendor/` 从 24 件增至 54 件（DawnUI 22 非商业 + 夏夏 18 MIT + Uiverse 14 MIT），新增夏夏北欧极简 12 件、画布玻璃 / 霓虹 4 件与 Uiverse 纯 CSS 外观 14 件，MIT 可商用 32 件；`showcase.html` 增至 54 个 iframe 并新增「纯 MIT 商用」配方。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.2**（2026-12）
+- 当前版本：**v4.3**（2026-12）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`；表现层展台：`showcase.html`（显式启用 `data-surface="expressive"`，含现成组件实机）
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -18,27 +18,27 @@
 | `SKILL.md` | **AI 代理入口**：模式（评审 / 改进 / 新建 / 安卓 / 审计 / 换肤 / 提示词）、参考索引、使用规则、红线、常用命令 |
 | `DESIGN.md` | **Google DESIGN.md（alpha）兼容入口**：YAML 令牌 + 固定章节，可 `npx @google/design.md lint` 校验并 `export` 为 CSS 变量 / Tailwind / DTCG |
 | `DESIGN-EXPRESSIVE.md` | **表现层子规范**（Google DESIGN.md 兼容，lint 0 error）：显式开启的炫酷层；舞台 / 排版 / 表现层五时长三曲线 / 组件清单 / 许可边界 |
-| `showcase.html` | **表现层实机展台**（零外链，直接打开）：首屏 1 个 + 展台 23 个共 24 个上游现成组件 iframe（DawnUI 22 + 夏夏 2）+ 表现层规则 + 场景配方；支持深浅色切换 |
+| `showcase.html` | **表现层实机展台**（零外链，直接打开）：首屏 1 个 + 展台 53 个共 54 个上游现成组件 iframe（DawnUI 22 + 夏夏 18 + Uiverse 14）+ 表现层规则 + 场景配方；支持深浅色切换 |
 | `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
 | `index.html` | 规范说明页（单文件、零依赖，浏览器直接打开）。13 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓 / 表现层；支持深浅色切换、色块点击复制 HEX、组件活样例、可勾选清单 |
 | `tokens.css` | 核心设计令牌（**核心唯一数值来源**）：`:root` 浅色、`[data-theme="dark"]` 深色、`html[data-bigfont]` 大字，共 **74** 条 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、7 档层级），可直接复制进项目 |
 | `soft-card.css` | 核心组件样式表（`.sc` 作用域）：卡片、按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊；颜色、圆角、字号、间距与动效全部走 `var(--ui-*)`；阴影走 `--ui-shadow-*` 令牌，组件局部柔影用 `color-mix` 从令牌派生（`check-css.mjs` 校验，不检查 `box-shadow`） |
 | `expressive-tokens.css` | 表现层令牌（`--ex-*` 独立命名空间，仅 `[data-surface="expressive"]` 生效）：5 时长 + 1 错峰 + 3 曲线 + 舞台 / 光感 / 霓虹光谱（7 色 + 渐变）/ 展示字号；不覆盖任何 `--ui-*` |
 | `expressive.css` | 表现层舞台与版式（`.sx-*`）：首屏 / 章节 / 展台卡 / 规则表 / 滚动揭示；不手搓微交互，按钮 / 卡片 / 标签继续用 `.sc-*`；内置减弱动态降级 |
-| `expressive/vendor/` | 表现层现成组件（**核心不依赖**）：`dawnui/` 22 个交互组件（**PolyForm Noncommercial 1.0.0，隔离且仅非商业**，含 4 个物理组件与 10 个霓虹 / 玻璃 / 光谱视觉组件）、`xiaxia/` 2 个 MIT 组件（`nav-label` / `count-roll` + 嵌入壳）；保留各自许可与 `Required Notice` |
+| `expressive/vendor/` | 表现层现成组件（**核心不依赖**）：`dawnui/` 22 个交互组件（**PolyForm Noncommercial 1.0.0，隔离且仅非商业**）、`xiaxia/` 18 个 MIT 组件（底栏 / 滚字 2、液态玻璃开关 / 进度条 / 霓虹点赞 / 翻页计数 4、北欧极简 12）、`uiverse/` 14 个 MIT 纯 CSS 外观片段；保留各自许可、`Required Notice` 与作者署名 |
 | `android/DSTheme.kt` | 安卓核心令牌映射（Jetpack Compose）：`DSColorLight / DSColorDark`、`DSSpace`、`DSRadius`、`DSType`、`DSMotion`，与 `tokens.css` 一一对应（`DSType` 8 档字阶、`DSMotion` 3 曲线 5 时长） |
 | `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion`（5 时长 / 3 曲线 / 错峰 70ms）与 `DSExpressSpring`（Stringers MIT 弹簧 response 0.42 / damping 0.68；叠卡 0.50 / 0.85），由 `check-expressive.mjs` 校验 |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、底栏指示器、弹层交互 |
-| `THIRD-PARTY-NOTICES.md` | 第三方组件与许可告知：DawnUI 非商业边界、夏夏 MIT、Stringers 参数来源 |
+| `THIRD-PARTY-NOTICES.md` | 第三方组件与许可告知：DawnUI 非商业边界、夏夏 MIT、Uiverse MIT、Stringers 参数来源 |
 | `references/` | 分册：`tokens.md`、`components.md`、`layout.md`、`motion.md`、`accessibility.md`、`platforms.md`（网页 vs 安卓）、`android.md`（WebView 壳与 Compose）、`expressive.md`（表现层落地、现成组件与配方）、`prompts.md`（提示词）、`upstream.md`（上游取用：Stringers，不造轮子）、`review.md`、`build.md`、`audit.md`、`checklists.md` |
 | `scripts/contrast.mjs` | 对比度校验（零依赖）：浅 / 深 54 对配对，或单查一对 `--fg … --bg …` |
 | `scripts/check-tokens.mjs` | 令牌一致性：`tokens.css` ↔ `index.html` 内联与 `#tokenCode` ↔ `references/tokens.md` 颜色表；组件与示例页不得写死颜色 |
 | `scripts/check-android.mjs` | 安卓映射一致性：`tokens.css` ↔ `android/DSTheme.kt`（颜色含遮罩 ARGB、间距、圆角、字号、动效时长与曲线） |
 | `scripts/check-css.mjs` | 字面量检查：`soft-card.css` 与 `examples/*.html` 不得写死圆角 / 字号 / 间距 / 颜色、动效时长与曲线、裸写 `ease` / `linear`、`z-index`，也不得写非 45ms 的延迟（须走 `var(--ui-*)`） |
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
-| `scripts/check-expressive.mjs` | 表现层校验（8 项）：`--ex-*` 令牌、与核心隔离、舞台/嵌入壳字面量、作用域与减弱动态、showcase 本地 iframe、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
+| `scripts/check-expressive.mjs` | 表现层校验（8 项）：`--ex-*` 令牌、与核心隔离、舞台/嵌入壳字面量、作用域与减弱动态、showcase 本地 iframe、DawnUI / 夏夏 / Uiverse 许可与署名、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
-| `evals/cases.json` | 21 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例（含期望与禁止项） |
+| `evals/cases.json` | 23 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例（含期望与禁止项） |
 | `LICENSE` | MIT + NO CLAUDE License (MITNC-1.0) |
 
 `scripts/*.test.mjs` 是上述脚本的 `node --test` 自测。
@@ -72,7 +72,7 @@
 **表现层（演示 / 汇报 / 落地页 / 高光时刻，可选）**
 
 1. **显式启用** — 在 `html` 上加 `data-surface="expressive"`，按顺序引 `tokens.css` → `soft-card.css` → `expressive-tokens.css` → `expressive.css`；业务内容继续用 `.sc-*`。
-2. **取现成组件** — 从 `expressive/vendor/` 直接选（DawnUI 22 个、夏夏 2 个），物理交互（甩动、磁吸、蓄力）与视觉组件（玻璃、色卡、光谱、粒子）都已经有现成实现，放进 `.sx-tile-stage` / `.sx-hero-stage`；**不手搓复杂微交互**。参考 `showcase.html` 与 `references/expressive.md › 组合配方`。
+2. **取现成组件** — 从 `expressive/vendor/` 直接选（DawnUI 22 个、夏夏 18 个、Uiverse 14 个），物理交互（甩动、磁吸、蓄力）、视觉组件（玻璃、色卡、光谱、粒子）与纯 CSS 外观都已经有现成实现，放进 `.sx-tile-stage` / `.sx-hero-stage`；**不手搓复杂微交互**。商用优先从 MIT 的夏夏 / Uiverse（32 件）取。参考 `showcase.html` 与 `references/expressive.md › 组合配方`。
 3. **放开颜色但不破底线** — 霓虹、紫黑渐变、光谱、彩色投影都可用（`--ex-neon-*` / `--ex-spectrum` / `--ex-grad-neon-bg` / `--ex-glow-neon-*`）；正文对比度 ≥ 4.5:1，渐变字只用于标题与短强调，颜色不是唯一信息来源。
 4. **守住边界** — 同屏 3 个主动动效组件（演示页可 4 个）、一个 `.sc-btn-primary`；只在白名单场景用；DawnUI 目录仅非商业（商业项目删除该目录或取得授权），详见 `THIRD-PARTY-NOTICES.md`。
 5. **验收** — `node scripts/check-expressive.mjs`；浏览器看 320 / 390 / 1280 × 浅 / 深 / 大字，且 `prefers-reduced-motion: reduce` 下无动效。
@@ -127,13 +127,23 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 
 `main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不想频繁发版，就把改动留在分支上**：推分支不会更新线上页面；攒够一版、全量校验通过，再推 `main` 发版。
 
-1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.2`（一版一条）。
-2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.2`），可当远端备份；推分支不影响线上。
+1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.3`（一版一条）。
+2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.3`），可当远端备份；推分支不影响线上。
 3. 发版前：跑完上面的全部自检命令（含两个 Google lint），全绿。
 4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。推送后 1–2 分钟 Pages 自动重建上线。
-5. 收尾：`git tag v4.2 && git push origin v4.2`；分支可留可删。
+5. 收尾：`git tag v4.3 && git push origin v4.3`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v4.3 改了什么
+
+- **MIT 组件补齐到 32 件**：`expressive/vendor/` 从 24 件增至 54 件——DawnUI 22（非商业，隔离不变）、夏夏 18（MIT）、Uiverse 14（MIT）；
+- **夏夏 +16**：北欧极简单文件 12 件（`nordic/40-nordic-*.html`：拨动开关、四时段分段、双色提示、底部抽屉、五叶评级、材质色票、任务排序、色温滑盘、波形播放器、计时环、工具坞、标签排序，文件头自带 MIT）与画布 4 件（`26-switch-glass` 液态玻璃开关、`27-progress-liquid` 液态玻璃管进度条、`35-like-neon` 霓虹通电点赞、`38-count-flip` 机械翻页计数；整包目录 + 只留画布的精简壳）。16 件均内置 `prefers-reduced-motion`；
+- **新增 Uiverse（MIT）14 件**：`uiverse/*.html` 纯 CSS 外观片段（玻璃 / 霓虹 / 棱镜按钮、金色票券、玻璃卡、等距卡、BB-8 开关、日夜开关、3 个 loader、霓虹搜索、赛博登录），外壳统一加居中、缩放与 `prefers-reduced-motion` 关闭动画，保留原作者注释；
+- **展台与文档**：`showcase.html` 24 → 54 个 iframe，新增 `X03–X18` 与 `U01–U14` 及「场景 F · 纯 MIT 商用」配方；`DESIGN-EXPRESSIVE.md`、`references/expressive.md`、`references/upstream.md`、`references/prompts.md`、`references/checklists.md`、`THIRD-PARTY-NOTICES.md`、`expressive/vendor/README.md`、`uiverse/README.md`、`xiaxia/nordic/README.md`、`SKILL.md`、`AGENTS.md`、`README.md`、`index.html`、`DESIGN.md` 同步；
+- **校验**：`check-expressive.mjs` 新增夏夏各子目录 `LICENSE.txt`、北欧 MIT 文件头、Uiverse 许可与 `From Uiverse.io by` 署名检查，并把 4 个新嵌入壳纳入字面量扫描；
+- **评测**：`evals/cases.json` 21 → 23 条（`version: 9`），新增 `vendor-mit-expansion`（商业项目只选 MIT 组件）与 `vendor-license-separation`（DawnUI 与 MIT 目录隔离）；
+- **未改动**：核心令牌与组件、`--ex-*` 数值、五时长三曲线与弹簧参数。
 
 ## v4.2 改了什么
 

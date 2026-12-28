@@ -20,7 +20,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | 查代码 / CSS / 安卓页面哪里不合规、审计 | Audit | `references/audit.md`，运行 `node scripts/audit.mjs <文件...>` |
 | 换主色、加深色、接大字模式 | Restyle | `references/tokens.md › 换主色的算法`、`references/accessibility.md` |
 | 要给 AI 写页面提示词 | Prompt | `references/prompts.md` |
-| 缺现成风格 / 动效 / 流程 / 设计 Skill，想找参考 | Upstream | `references/upstream.md`（Stringers 移动端、夏夏动效库网页动效、DawnUI 网页微交互〔非商业〕；核心层只取参数与结构，表现层可直用 vendor 现成组件） |
+| 缺现成风格 / 动效 / 流程 / 设计 Skill，想找参考 | Upstream | `references/upstream.md`（Stringers 移动端、夏夏动效库网页动效、DawnUI 网页微交互〔非商业〕、Uiverse 纯 CSS 外观〔MIT〕；核心层只取参数与结构，表现层可直用 vendor 现成组件） |
 | 做炫酷的演示 / 汇报 / 落地页 / 高光时刻，想开表现层 | Expressive | `DESIGN-EXPRESSIVE.md`、`references/expressive.md`（显式 `data-surface="expressive"`、`--ex-*` 令牌、现成组件展台与配方） |
 
 ## 参考文件
@@ -33,8 +33,8 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `DESIGN-EXPRESSIVE.md` | 表现层子规范（Google DESIGN.md 兼容，lint 0 error）：舞台 / 五时长三曲线 / 现成组件清单 / 配方 / 许可边界 |
 | `expressive-tokens.css` | 表现层令牌（`--ex-*`，仅 `[data-surface="expressive"]` 生效）：5 时长 + 错峰 70ms + 3 曲线 + 舞台 / 光感 / 霓虹光谱 7 色 + 渐变 / 展示字号 |
 | `expressive.css` | 表现层舞台与版式（`.sx-*`）：首屏 / 章节 / 展台 / 规则表 / 滚动揭示与减弱动态；按钮卡片仍复用 `.sc-*` |
-| `showcase.html` | 表现层实机展台（零外链）：首屏 1 个 + 展台 23 个共 24 个上游现成组件 iframe（DawnUI 22 + 夏夏 2）+ 规则 + 场景配方 |
-| `expressive/vendor/` | 表现层现成组件：`dawnui/` 22 个（**PolyForm 非商业，隔离**，含 4 个惯性 / 磁吸 / 蓄力 / 摆锤物理组件与 10 个霓虹 / 玻璃 / 光谱视觉组件）、`xiaxia/` 2 个（MIT，`nav-label` + `count-roll`）；保留许可文件 |
+| `showcase.html` | 表现层实机展台（零外链）：首屏 1 个 + 展台 53 个共 54 个上游现成组件 iframe（DawnUI 22 + 夏夏 18 + Uiverse 14）+ 规则 + 场景配方 |
+| `expressive/vendor/` | 表现层现成组件：`dawnui/` 22 个（**PolyForm 非商业，隔离**）、`xiaxia/` 18 个（MIT：底栏 / 滚字 2、画布玻璃 / 霓虹 4、北欧极简 12）、`uiverse/` 14 个（MIT 纯 CSS 外观）；保留许可文件 |
 | `THIRD-PARTY-NOTICES.md` | 第三方组件许可告知与 DawnUI 非商业边界 |
 | `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion`（5 时长 / 3 曲线 / 错峰）+ `DSExpressSpring`（Stringers 弹簧参数） |
 | `index.html` | 规范说明页，13 章活样例（第 13 节表现层）；支持深浅色切换、色块复制、清单勾选 |
@@ -48,7 +48,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `references/platforms.md` | 网页与安卓 8 个场景的交互差异矩阵、两端专有项与禁止项 |
 | `references/android.md` | 安卓落地：WebView 壳配置清单、返回键约定、最小壳代码、Compose 对照、验收清单 |
 | `references/prompts.md` | 网页端、安卓端与表现层提示词模板、常见失败与修正 |
-| `references/upstream.md` | 上游取用（不造轮子）：Stringers（移动端原生 / 风格 / 流程 / Skill）、夏夏动效库（网页动效）与 DawnUI（网页微交互，PolyForm 非商业）的入口、映射表、四步流程与边界 |
+| `references/upstream.md` | 上游取用（不造轮子）：Stringers（移动端原生 / 风格 / 流程 / Skill）、夏夏动效库（网页动效）、DawnUI（网页微交互，PolyForm 非商业）与 Uiverse（纯 CSS 外观，MIT）的入口、映射表、四步流程与边界 |
 | `references/expressive.md` | 表现层手册：何时用 / 不用、`--ex-*` 令牌表、现成组件清单、组合配方、安卓接入、许可隔离、提示词模板 |
 | `references/review.md` | 评审协议：输入、步骤、严重度、24 分评分卡、输出模板 |
 | `references/build.md` | 新建页面的 7 步与最小骨架、交付说明 |
@@ -59,15 +59,15 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `scripts/check-android.mjs` | 校验 `android/DSTheme.kt` 与 `tokens.css` 的颜色、间距、圆角、字号、动效逐条一致 |
 | `scripts/check-css.mjs` | 校验 `soft-card.css` 与 `examples/*.html` 不写死圆角、字号、间距、颜色、时长、曲线与 `z-index` |
 | `scripts/check-refs.mjs` | 校验文档路径与 `references/<文件>.md › 标题` 式引用 |
-| `scripts/check-expressive.mjs` | 校验表现层（8 项）：`--ex-*` 令牌、与核心隔离、字面量、作用域与减弱动态、showcase、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
+| `scripts/check-expressive.mjs` | 校验表现层（8 项）：`--ex-*` 令牌、与核心隔离、字面量、作用域与减弱动态、showcase、DawnUI / 夏夏 / Uiverse 许可与署名、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等） |
-| `evals/cases.json` | 21 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例，各带期望与禁止项，供人工对比答案 |
+| `evals/cases.json` | 23 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例，各带期望与禁止项，供人工对比答案 |
 
 ## 使用规则
 
 - **先读后引用**：在意见里引用条款前，打开对应文件确认。评审必读 `references/tokens.md` 与 `references/accessibility.md`；再按画面内容加载 2–4 个：有组件读 `components.md`，有导航 / 弹层读 `layout.md`，有动画读 `motion.md`，看源码读 `audit.md`，安卓任务读 `references/platforms.md` 与 `references/android.md`。一次评审总加载量控制在 5 个文件以内。
 - **数值以 `tokens.css` 为准**。文档与代码冲突时，指出冲突并按 `tokens.css` 计算；不要发明令牌或圆角档位。安卓端数值以 `tokens.css` 为准、由 `android/DSTheme.kt` 映射。
-- **不造轮子**：核心层缺现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取（Stringers 移动端原生 / 风格 / 流程 / Skill，夏夏动效库网页动效，均 MIT；DawnUI 网页微交互为 PolyForm 非商业许可）；核心只取参数、结构与检查项，换成 `--ui-*` 令牌、3 曲线 5 时长后落地。表现层不手搓微交互，直接用 `expressive/vendor/` 的现成组件（DawnUI 目录隔离、仅非商业；夏夏 MIT）。
+- **不造轮子**：核心层缺现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取（Stringers 移动端原生 / 风格 / 流程 / Skill、夏夏动效库网页动效、Uiverse 纯 CSS 外观，均 MIT；DawnUI 网页微交互为 PolyForm 非商业许可）；核心只取参数、结构与检查项，换成 `--ui-*` 令牌、3 曲线 5 时长后落地。表现层不手搓微交互，直接用 `expressive/vendor/` 的现成组件（DawnUI 目录隔离、仅非商业；夏夏与 Uiverse 为 MIT，共 32 件）。
 - **表现层只在显式开启时生效**：`<html data-surface="expressive">` + `--ex-*` 令牌（5 时长 / 3 曲线 / 错峰 70ms）；核心 `tokens.css` / `soft-card.css` 不引用 `--ex-*`、`expressive.css` 不覆盖 `--ui-*`；业务表单 / 列表 / 设置 / 结算保持核心层；同屏 3 个主动动效组件（演示页可 4 个）、一个 `.sc-btn-primary`；允许甩动 / 磁吸 / 蓄力 / 碰撞等用户触发的物理过程自然衰减，不做无视用户的常驻循环；颜色不设限——霓虹、紫黑渐变、彩虹光谱、玻璃拟态、彩色投影都可用（`--ex-neon-*` / `--ex-spectrum`），正文对比度仍 ≥ 4.5:1 且颜色不是唯一信息载体；所有自绘动效可被 `prefers-reduced-motion` 关闭。
 - **对比度要算出来**：写进意见时带比值与算式（如 `#187654` on `#FFFFFF` = 5.59:1）。可以用 `node scripts/contrast.mjs --fg ... --bg ...`。
 - **每条意见四件套**：位置（文件行 / 选择器 / 屏内位置）、现象、证据（分册 › 标题，如 `references/review.md › 输出模板`，或计算）、修复（可直接抄的 CSS / 类名 / 数值）。
@@ -89,7 +89,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 9. 改了 `tokens.css` 却不同步 `android/DSTheme.kt` 或 `index.html` 内联令牌，导致 `check-tokens` / `check-android` 失败。
 10. 组件或示例页写死圆角、字号、间距、时长、曲线或 `z-index` 数字；自造曲线 / 时长散值；过冲超出 `spring` 的 6.5%（`check-css.mjs` 会拦截）。
 11. 把 `--ex-*` 写进核心 `tokens.css` / `soft-card.css`，或让 `expressive.css` 覆盖 `--ui-*`、写死颜色 / 圆角 / 字号 / 时长 / 曲线（`check-expressive.mjs` 会拦截）。
-12. 表现层自造复杂微交互而不取现成组件；把 DawnUI 代码复制进核心、MITNC 目录或商业交付；删除 DawnUI 的 `Required Notice` / `LICENSE.md` 或夏夏的 `LICENSE.txt`；在表现层做无视用户的无休止循环装饰或编造数据动效。
+12. 表现层自造复杂微交互而不取现成组件；把 DawnUI 代码复制进核心、MITNC 目录或商业交付；删除 DawnUI 的 `Required Notice` / `LICENSE.md`、夏夏的 `LICENSE.txt` 或 Uiverse 的作者署名；在表现层做无视用户的无休止循环装饰或编造数据动效。
 13. 改了 `expressive-tokens.css` 却不同步 `android/DSExpress.kt` / `showcase.html`，导致 `check-expressive` 失败。
 
 ## 常用命令
@@ -114,5 +114,5 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验
 - 新建 / 改进：`audit.mjs` 无 P0；`contrast.mjs` 全过；六种组合无溢出；交付说明列出用了哪套主色、新增组件与已知未做项。
 - 安卓页面：`window.dsBack()` 三态（弹层 / 二级页 / 一级页）逐一验证；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
 - 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` / `DESIGN-EXPRESSIVE.md` 再各跑一次 Google lint。
-- 表现层页面：`data-surface="expressive"` 显式开启；只使用现成组件（`expressive/vendor/`）或核心 `.sc-*`，不手搓微交互；同屏 ≤ 3 个主动动效组件（演示页 ≤ 4）；物理组件用 response / damping 参数，允许单次过冲至 25% 与打断续接；颜色放开但正文对比度 ≥ 4.5:1、渐变字只用于标题与短强调；DawnUI 标 PolyForm NC、夏夏标 MIT；`prefers-reduced-motion` 下无动效；320 / 390 / 1280 与浅 / 深 / 大字无溢出。
+- 表现层页面：`data-surface="expressive"` 显式开启；只使用现成组件（`expressive/vendor/`）或核心 `.sc-*`，不手搓微交互；同屏 ≤ 3 个主动动效组件（演示页 ≤ 4）；物理组件用 response / damping 参数，允许单次过冲至 25% 与打断续接；颜色放开但正文对比度 ≥ 4.5:1、渐变字只用于标题与短强调；DawnUI 标 PolyForm NC、夏夏与 Uiverse 标 MIT；`prefers-reduced-motion` 下无动效；320 / 390 / 1280 与浅 / 深 / 大字无溢出。
 - 上游取用：核心层注明来源（项目 / 路径 / 许可）并映射到系统令牌与红线，核心仓库中不引上游资产；表现层 `expressive/vendor/` 可直接收录现成组件，但必须保留许可与 `Required Notice`、更新 `THIRD-PARTY-NOTICES.md`，交互可用性按 `references/checklists.md › 上线前检查清单` 过一遍。

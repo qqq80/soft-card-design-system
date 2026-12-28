@@ -79,7 +79,7 @@ motion:
 **三条原则**
 
 1. **有因果，有惯性**：每个动作回应一次操作、一次数值变化或一段滚动。允许惯性与回弹把一次操作自然走完（拖拽、甩动、磁吸、蓄力、碰撞），不做无视用户的无休止装饰循环。
-2. **用现成的，不手搓**：复杂微交互直接从上游组件库取现成实现（DawnUI、夏夏动效库），表现层只提供舞台、排版、令牌与适配建议；弹簧与节奏参考 Stringers。
+2. **用现成的，不手搓**：复杂微交互直接从上游组件库取现成实现（DawnUI、夏夏动效库、Uiverse），表现层只提供舞台、排版、令牌与适配建议；弹簧与节奏参考 Stringers。商用优先选 MIT 的夏夏与 Uiverse（32 件），DawnUI 只在非商业项目使用。
 3. **可关闭、可降级**：所有自绘舞台动效在 `prefers-reduced-motion: reduce` 下直接到终态；上游组件使用其自带 reducedMotion；中低端安卓机减少同屏组件与光效。
 4. **视觉不设限（v4.2）**：霓虹、渐变、光谱、玻璃拟态与彩色投影都可用，默认层（核心）的克制规则不变；底线只有对比度、信息不依赖颜色、减弱动态三点。
 
@@ -189,6 +189,12 @@ motion:
 | `vinyl-scrub` 唱片搓碟 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 唱盘摩擦 + 搓碟 |
 | `nav-label` 伸缩标签底栏 | 夏夏动效库 | MIT | tap + 键盘 |
 | `count-roll` 回弹滚字 | 夏夏动效库 | MIT | tap + 键盘 |
+| `26-switch-glass` 液态玻璃开关 | 夏夏动效库 | MIT | tap · 逐像素折射开关 |
+| `27-progress-liquid` 液态玻璃管进度条 | 夏夏动效库 | MIT | drag · 液面进度设定 |
+| `35-like-neon` 霓虹通电点赞 | 夏夏动效库 | MIT | tap · 连点计数 |
+| `38-count-flip` 机械翻页计数 | 夏夏动效库 | MIT | tap / drag · 机械翻牌 |
+| `nordic/*` 北欧极简 12 件 | 夏夏动效库 | MIT | tap / drag + 键盘；开关、分段、提示、抽屉、评级、色票、排序、滑盘、播放器、计时环、工具坞、标签 |
+| `uiverse/*` 14 件纯 CSS 外观 | Uiverse（uiverse-io/galaxy） | MIT | hover / checked / focus；玻璃 / 霓虹 / 渐变按钮、票券与 3D 卡片、叙事开关、加载态、搜索与登录表单 |
 
 ## Voice & Content Strategy
 
@@ -228,7 +234,7 @@ motion:
 - Do 先查本仓库 `expressive/vendor/` 与上游库有没有现成组件；没有再加，不手搓复杂微交互。
 - Do 用核心 `.sc-*` 组件搭业务内容，表现层只负责舞台、排版与令牌。
 - Do 保持同屏一个主按钮、最多 3 个主动动效组件（演示/汇报 4 个）、每屏一个视觉焦点。
-- Do 为每个组件标注来源与许可，DawnUI 目录保持隔离。
+- Do 为每个组件标注来源与许可，DawnUI 目录保持隔离；商用项目改从 `xiaxia/` 与 `uiverse/` 取 MIT 组件（32 件）。
 - Do 用 `--ex-neon-*` / `--ex-spectrum` / `--ex-grad-neon-bg` / `--ex-glow-neon-*` 取霓虹与光谱光感，浅色底渐变字用 `--ex-grad-spectrum-ink`；正文对比度仍 ≥ 4.5:1。
 - Do 验证 320 / 390 / 1280 与浅色 / 深色 / 大字组合，无横向滚动、无文字裁切。
 - Do 保留 `prefers-reduced-motion` 降级与键盘可达性；上游组件保留其内置检查。
@@ -261,7 +267,7 @@ motion:
 - 表现层代码（`expressive-tokens.css`、`expressive.css`、文档、嵌入壳）与本仓库核心同为 MIT + MITNC。
 - `expressive/vendor/dawnui/` 为 **PolyForm Noncommercial 1.0.0**：仅限非商业用途，商业项目需删除或取得作者授权；保留 `Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)` 与 `LICENSE.md`。
 - `expressive/vendor/xiaxia/` 为 **MIT**：可商用，再分发保留各自 `LICENSE.txt`。
-- Stringers（MIT）只贡献弹簧数值；DawnUI / 夏夏的源码与素材不入核心层。
+- Stringers（MIT）只贡献弹簧数值；DawnUI / 夏夏 / Uiverse 的源码与素材不入核心层。
 
 ## Usage Notes
 
