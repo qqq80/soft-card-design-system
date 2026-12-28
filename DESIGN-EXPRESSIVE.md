@@ -78,7 +78,7 @@ motion:
 
 **三条原则**
 
-1. **有因果**：每个动作回应一次操作、一次数值变化或一段滚动。不做常驻漂浮、呼吸、旋转光球、无意义循环粒子。
+1. **有因果，有惯性**：每个动作回应一次操作、一次数值变化或一段滚动。允许惯性与回弹把一次操作自然走完（拖拽、甩动、磁吸、蓄力、碰撞），不做无视用户的无休止装饰循环。
 2. **用现成的，不手搓**：复杂微交互直接从上游组件库取现成实现（DawnUI、夏夏动效库），表现层只提供舞台、排版、令牌与适配建议；弹簧与节奏参考 Stringers。
 3. **可关闭、可降级**：所有自绘舞台动效在 `prefers-reduced-motion: reduce` 下直接到终态；上游组件使用其自带 reducedMotion；中低端安卓机减少同屏组件与光效。
 
@@ -88,7 +88,7 @@ motion:
 |---|---|
 | HTML 演示 / 汇报页、落地页 / 活动页 | 表单、设置、列表、明细、结算等业务界面 |
 | 启动页、空态、成就、完成反馈的一次性高光 | 常驻仪表盘、后台表格、需要长时间阅读的页面 |
-| 需要「看一眼就记住」的单个关键数字 / 权益 / 结论 | 每屏都想炫、多个组件同时抢注意力 |
+| 需要「看一眼就记住」的单个关键数字 / 权益 / 结论 | 整页每个模块都是动效、没有静态阅读区 |
 
 ## Colors
 
@@ -148,15 +148,16 @@ motion:
 |---|---|---|
 | glide | `cubic-bezier(.16, 1, .3, 1)` | Ease Out Expo；入场、揭示、滚动推进 |
 | sweep | `cubic-bezier(.65, 0, .35, 1)` | Ease In Out Cubic；翻转、往返、环境光漂移 |
-| pop | `cubic-bezier(.34, 1.56, .64, 1)` | DawnUI shared spring；只做单次落位，过冲 9.8%（上限 12%） |
+| pop | `cubic-bezier(.34, 1.56, .64, 1)` | DawnUI shared spring；CSS 曲线只做单次落位，过冲 9.8%（上限 12%）；JS 物理组件不受此限，见下方第 6 条 |
 
 **实现约束**
 
 1. 自绘舞台只动 `transform` / `opacity`；`filter` / `backdrop-filter` 只做一次性或固定层光感，不逐帧动布局属性。
 2. 滚动揭示用 `animation-timeline: view()` / `scroll()` 渐进增强，不支持时内容默认可见，不允许默认隐藏。
-3. 同屏最多 2 个主动动效组件（演示/汇报可 3 个）；同屏只有一个 `.sc-btn-primary`。
+3. 同屏最多 3 个主动动效组件（演示/汇报可 4 个）；同屏只有一个 `.sc-btn-primary`。
 4. 所有自绘动效必须在 `@media (prefers-reduced-motion: reduce)` 下 `animation: none; transition: none`；上游组件用其自带 reducedMotion。
-5. 禁止：无限循环装饰、错误抖动闪烁、倒数脉冲、假紧迫感、用动效隐藏关键信息。
+5. 禁止：无视用户操作的无休止装饰循环（常驻自转、呼吸光晕、漂浮粒子）、错误抖动闪烁、倒数脉冲、假紧迫感、用动效隐藏关键信息。由操作触发的惯性滑行、碰撞、回弹、蓄力过程应自然衰减到静止，不算装饰循环。
+6. **物理优先**：拖拽、甩动、磁吸、蓄力、碰撞类交互由 JS 弹簧 / 惯性 / 摩擦驱动，不套用 CSS 时长档，改用 `response`（建议 0.25–0.6s）与 `damping ratio`（建议 0.35–0.85）描述；允许明显过冲（上限 25%）与中途打断续接（retarget 保留当前速度），但必须能松手取消或回弹到静止。CSS 过渡仍只用三曲线五时长。
 
 **现成组件清单（见 `expressive/vendor/README.md`）**
 
@@ -170,13 +171,17 @@ motion:
 | `run-counters` 运行计数 | DawnUI | PolyForm Noncommercial 1.0.0 | tap |
 | `viewfinder` 入场取景框 | DawnUI | PolyForm Noncommercial 1.0.0 | drag |
 | `dawn-signal` 晨光粒阵 | DawnUI | PolyForm Noncommercial 1.0.0 | drag |
+| `tape-picker` 卷尺选择 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 甩动惯性 + 吸附落点 |
+| `sling-send` 弹弓发送 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 蓄力 + 抛射 |
+| `spring-order` 磁吸排序 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 磁吸 + 邻居让位 |
+| `after-hours` 拉绳吊灯 | DawnUI | PolyForm Noncommercial 1.0.0 | drag · 摆锤 + 回弹 |
 | `nav-label` 伸缩标签底栏 | 夏夏动效库 | MIT | tap + 键盘 |
 | `count-roll` 回弹滚字 | 夏夏动效库 | MIT | tap + 键盘 |
 
 ## Voice & Content Strategy
 
-- 文案仍克制：说清发生了什么与下一步，不用「震撼」「炸裂」「限时」等制造焦虑的词。
-- 标题可以更有张力，但一个展示模块最多一个强调词；不用 emoji 当图标。
+- 文案可以更有力：说清发生了什么与下一步，标题与动词允许更强张力，但不用「限时」「最后机会」等制造焦虑或假紧迫的词。
+- 一个展示模块最多 2 个强调词；不用 emoji 当图标。
 - 数字动效必须有真实数据来源；没有真实数字就给静态说明，不编造指标与装饰性趋势图。
 - 来源与许可必须可达：展台卡脚注写明上游项目与「单独打开」链接。
 
@@ -200,6 +205,7 @@ motion:
 - **演示 / 汇报**：`viewfinder` 转场 → `success-rate` 或 `count-roll` 揭示关键数字 → 只留一个 `.sc-btn-primary` 收束。
 - **落地页 / 活动页**：`pop-up-card` 或 `peel-reveal` 做首屏权益揭示 → `dawn-signal` 一次性点亮 → `.sc-btn-primary` 转化。
 - **产品高光时刻**：`count-roll` 确认结果 → `run-counters` 或轻量光效 → 不弹全屏遮罩、不打断下一步。
+- **物理交互展示**：`tape-picker` 甩动选择 → `spring-order` 磁吸排序 → `sling-send` 蓄力发射，用同一套惯性 / 吸附 / 蓄力语汇讲一个操作链，收束仍只留一个 `.sc-btn-primary`。
 
 ## Do's and Don'ts
 
@@ -208,7 +214,7 @@ motion:
 - Do 在 `html` 上显式写 `data-surface="expressive"`，并且只对白名单场景启用。
 - Do 先查本仓库 `expressive/vendor/` 与上游库有没有现成组件；没有再加，不手搓复杂微交互。
 - Do 用核心 `.sc-*` 组件搭业务内容，表现层只负责舞台、排版与令牌。
-- Do 保持同屏一个主按钮、最多 2–3 个主动动效组件、每屏一个视觉焦点。
+- Do 保持同屏一个主按钮、最多 3 个主动动效组件（演示/汇报 4 个）、每屏一个视觉焦点。
 - Do 为每个组件标注来源与许可，DawnUI 目录保持隔离。
 - Do 验证 320 / 390 / 1280 与浅色 / 深色 / 大字组合，无横向滚动、无文字裁切。
 - Do 保留 `prefers-reduced-motion` 降级与键盘可达性；上游组件保留其内置检查。
@@ -218,7 +224,7 @@ motion:
 
 1. Don't 把 `--ex-*` 写进核心 `tokens.css` / `soft-card.css`，或让核心引用表现层。
 2. Don't 在业务表单、设置、列表、结算页面使用表现层组件。
-3. Don't 用无限循环、常驻漂浮、呼吸、旋转光球、假倒计时吸引注意。
+3. Don't 用无视用户操作的无休止循环、常驻漂浮、呼吸、旋转光球、假倒计时吸引注意；用户触发的物理滑行自然衰减到静止不算循环。
 4. Don't 用动效掩盖加载失败、错误或缺失内容；错误仍走核心 `alert-soft` + `alert-ink`。
 5. Don't 编造指标、销量、评价、倒计时或假社会证明来做数字动效。
 6. Don't 在 `expressive.css` 里写死 hex / rgb / hsl、圆角 / 字号 / 动效字面量；一律走 `var(--ex-*)` / `var(--ui-*)`。
@@ -226,7 +232,7 @@ motion:
 8. Don't 删除夏夏组件的 `LICENSE.txt` / README；再分发保留 MIT 版权行。
 9. Don't 在表现层另起一套按钮、输入框、标签或卡片；复用 `.sc-*`。
 10. Don't 让动效阻止点击、键盘操作或返回；`prefers-reduced-motion` 下必须直接到终态。
-11. Don't 跨轨混用曲线与时长：核心用 `--ui-*`，表现层用 `--ex-*`，不在一个组件里混算。
+11. Don't 跨轨混用曲线与时长：核心用 `--ui-*`，表现层 CSS 用 `--ex-*`，不在一个自绘组件里混算；上游物理组件自带的弹簧 / 惯性参数属其内部实现，不视为混轨。
 12. Don't 在安卓端引入第三方动效库 / CDN；WebView 复用同一份文件，Compose 用 `DSExpress.kt`。
 
 ## Platform & Android

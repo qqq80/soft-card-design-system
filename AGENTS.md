@@ -8,7 +8,7 @@
 - 评审 / 新建 / 审计 UI 之前先读 `SKILL.md`；一次最多加载 5 个参考文件（`references/tokens.md` 与 `references/accessibility.md` 必读）。
 - 所有数值以 `tokens.css` 为准；对比度必须计算；不要发明令牌、圆角或曲线。
 - 安卓任务先读 `references/platforms.md` 与 `references/android.md`；改令牌后同步 `android/DSTheme.kt` 并跑 `node scripts/check-android.mjs`。
-- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`；核心层不 vendor 上游源码 / ZIP / 素材，不搬逐帧画布，商业项目不取用 DawnUI 实现；唯一例外是表现层 `expressive/vendor/` 的白名单现成组件（DawnUI 8 个隔离非商业、夏夏 2 个 MIT，保留许可）。
+- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`；核心层不 vendor 上游源码 / ZIP / 素材，不搬逐帧画布，商业项目不取用 DawnUI 实现；唯一例外是表现层 `expressive/vendor/` 的白名单现成组件（DawnUI 12 个隔离非商业、夏夏 2 个 MIT，保留许可）。
 
 ## 目录
 
@@ -18,12 +18,12 @@
 | `DESIGN.md` | Google DESIGN.md（alpha）兼容入口：YAML 令牌 + 固定章节，可 lint / export |
 | `DESIGN-EXPRESSIVE.md` | 表现层子规范（Google DESIGN.md 兼容）：显式开启的炫酷层、`--ex-*` 令牌、现成组件清单、许可边界 |
 | `index.html` | 核心规范说明页（单文件、零依赖，13 章，含第 12 章「网页与安卓」与第 13 章「表现层」） |
-| `showcase.html` | 表现层实机展台（零外链）：首屏 1 个 + 展台 9 个共 10 个上游现成组件 iframe（DawnUI 8 + 夏夏 2）+ 规则 + 配方 |
+| `showcase.html` | 表现层实机展台（零外链）：首屏 1 个 + 展台 13 个共 14 个上游现成组件 iframe（DawnUI 12 + 夏夏 2）+ 规则 + 配方 |
 | `tokens.css` | 核心唯一数值来源（浅 / 深 / 大字，74 条 `--ui-*`，含遮罩、3 条曲线、5 档时长、层级） |
 | `soft-card.css` | 核心组件样式（`.sc` 作用域），曲线与时长走令牌 |
 | `expressive-tokens.css` | 表现层令牌（`--ex-*`，仅 `[data-surface="expressive"]` 生效，不覆盖 `--ui-*`） |
 | `expressive.css` | 表现层舞台与版式（`.sx-*`），按钮 / 卡片继续复用 `.sc-*` |
-| `expressive/vendor/` | 表现层现成组件：DawnUI 8 个（PolyForm 非商业，隔离）、夏夏 2 个（MIT）；保留许可 |
+| `expressive/vendor/` | 表现层现成组件：DawnUI 12 个（PolyForm 非商业，隔离）、夏夏 2 个（MIT）；保留许可 |
 | `THIRD-PARTY-NOTICES.md` | 第三方组件与许可告知 |
 | `android/DSTheme.kt` | 安卓核心令牌映射（Compose）：颜色 / 间距 / 圆角 / 字号 / 动效 |
 | `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion` + `DSExpressSpring`（Stringers 弹簧参数） |

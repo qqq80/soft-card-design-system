@@ -6,7 +6,7 @@
 
 | 目录 / 文件 | 来源 | 许可 | 用途 |
 |---|---|---|---|
-| `dawnui/*.html` | [DawnUI](https://github.com/csuyincs-creator/dawnui)（commit `fd3a5a3`） | **PolyForm Noncommercial 1.0.0** | 网页成品微交互（hands 交互类，选用 8 个：`glass-metrics`、`pop-up-card`、`free-fall`、`peel-reveal`、`success-rate`、`run-counters`、`viewfinder`、`dawn-signal`） |
+| `dawnui/*.html` | [DawnUI](https://github.com/csuyincs-creator/dawnui)（commit `fd3a5a3`） | **PolyForm Noncommercial 1.0.0** | 网页成品微交互（hands 交互类，选用 12 个：`glass-metrics`、`pop-up-card`、`free-fall`、`peel-reveal`、`success-rate`、`run-counters`、`viewfinder`、`dawn-signal`、`tape-picker`、`sling-send`、`spring-order`、`after-hours`） |
 | `dawnui/LICENSE.md` | 同上 | 同上 | 完整许可原文 |
 | `xiaxia/nav-label/` | [夏夏的 AI 灵感 · 动态效果库](https://github.com/xiaxia-motion/xiaxia-motion-library)（commit `a590b58`）第 37 期 `37-nav-label` | **MIT** | 伸缩标签底栏（现成 Canvas 组件 + `effect.js`） |
 | `xiaxia/count-roll/` | 同上，第 38 期 `38-count-roll` | **MIT** | 回弹滚字计数器（现成 Canvas 组件 + `effect.js`） |
@@ -25,9 +25,10 @@
 - 组件读取系统 `prefers-reduced-motion`（`reducedMotion` 默认跟随系统），键盘、指针移出取消与 `aria-live` 说明见各自 README。
 - 上游每期会更新；升级时从对应 ZIP 重新取 `effect.js` 覆盖，不修改 canvas 绘制逻辑，只改嵌入壳参数。
 
-## 选用原则（表现层）
+## 选用原则（表现层 · 强动效 / 物理向）
 
-- 优先选 **hand / tap 交互类**（有操作、有回应、松手可逆），不选无限循环的待机装饰。
-- 每个组件只做一件事，同屏不超过 2 个主动动效组件；演示/汇报页可到 3 个。
-- 所有组件必须能停：用 `prefers-reduced-motion` 或组件自带参数；嵌入壳不得自行加入循环动画。
+- 优先选 **hand / tap 交互类**，尤其是带**惯性、吸附、蓄力、磁吸、碰撞、回弹**的物理过程（有操作、有回应、松手可逆或可取消）；不选纯装饰待机。
+- 每个组件只做一件事，同屏不超过 3 个主动动效组件；演示/汇报页可到 4 个。
+- 物理过程由组件自己的弹簧 / 惯性参数驱动（`response` 0.25–0.6s、`damping ratio` 0.35–0.85），允许单次明显过冲（≤25%）与打断续接；不套 CSS 五档时长。
+- 所有组件必须能停：用 `prefers-reduced-motion` 或组件自带参数；嵌入壳不得自行加入常驻循环动画。新收录的 `tape-picker` / `sling-send` / `spring-order` / `after-hours` 均内置 reduced-motion；早期 4 个（`pop-up-card` / `peel-reveal` / `run-counters` / `success-rate`）未内置，用于对动效敏感的页面时替换为已覆盖组件。
 - 新增组件必须记入本文件 + `THIRD-PARTY-NOTICES.md`，并跑 `node scripts/check-expressive.mjs`。

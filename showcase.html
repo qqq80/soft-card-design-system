@@ -56,7 +56,7 @@
     <div class="sx-chapter-head">
       <p class="sx-chapter-no">01 / COMPONENTS</p>
       <h2>现成组件 · 实机展台</h2>
-      <p>展台 9 个加首屏 1 个，共 10 个组件直接来自上游库（DawnUI 8 个、夏夏动效库 2 个），原样保留实现与许可；每个都可点、可拖、可松手取消。表现层只提供舞台、排版与令牌。</p>
+      <p>展台 13 个加首屏 1 个，共 14 个组件直接来自上游库（DawnUI 12 个、夏夏动效库 2 个），原样保留实现与许可；每个都可点、可拖、可松手取消，其中 4 个物理交互带惯性、吸附与蓄力。表现层只提供舞台、排版与令牌。</p>
     </div>
 
     <div class="sx-grid">
@@ -132,6 +132,46 @@
 
       <article class="sx-tile sx-reveal">
         <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D08 / DAWNUI</p><h3>卷尺选择</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/tape-picker.html" title="卷尺选择 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">像拉卷尺一样选数：甩动后靠惯性滑行，松手前已算好落点，正好停在整数刻度上。</p>
+        <div class="sx-tile-foot"><span>drag · 惯性 + 吸附</span><a href="expressive/vendor/dawnui/tape-picker.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D09 / DAWNUI</p><h3>弹弓发送</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/sling-send.html" title="弹弓发送 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">纸飞机向后蓄力，松手按拉距飞出并模拟发送；蓄力深度就是力度反馈，拉得太少则取消。</p>
+        <div class="sx-tile-foot"><span>drag · 蓄力 + 抛射</span><a href="expressive/vendor/dawnui/sling-send.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D10 / DAWNUI</p><h3>磁吸排序</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/spring-order.html" title="磁吸排序 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">拖动任务时相邻卡片弹性让位，松手后吸附到新位置——软体挤压与回弹都在同一套弹簧里。</p>
+        <div class="sx-tile-foot"><span>drag · 磁吸 + 让位</span><a href="expressive/vendor/dawnui/spring-order.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
+          <div><p class="sx-tile-idx">D11 / DAWNUI</p><h3>拉绳吊灯</h3></div>
+          <span class="sc-badge gold">PolyForm NC</span>
+        </div>
+        <div class="sx-tile-stage"><iframe src="expressive/vendor/dawnui/after-hours.html" title="拉绳吊灯 · DawnUI" loading="lazy"></iframe></div>
+        <p class="sx-tile-note">拉绳随手指摆动，松手后靠摆动衰减停住，灯光随之渐亮或熄灭——单次物理过程，不循环。</p>
+        <div class="sx-tile-foot"><span>drag · 摆锤 + 回弹</span><a href="expressive/vendor/dawnui/after-hours.html" target="_blank" rel="noopener">单独打开</a></div>
+      </article>
+
+      <article class="sx-tile sx-reveal">
+        <div class="sx-tile-head">
           <div><p class="sx-tile-idx">X01 / 夏夏</p><h3>伸缩标签底栏</h3></div>
           <span class="sc-badge">MIT</span>
         </div>
@@ -151,7 +191,7 @@
       </article>
     </div>
 
-    <p class="sx-license-note"><b>许可提示：</b>DawnUI 的 8 个组件采用 PolyForm Noncommercial 1.0.0，仅限非商业使用，已隔离在 <code>expressive/vendor/dawnui/</code>，不纳入本仓库 MIT + MITNC 许可；商业项目请删除该目录或先取得作者授权。夏夏动效库的 2 个组件为 MIT，可商用，再分发保留 <code>LICENSE.txt</code>。</p>
+    <p class="sx-license-note"><b>许可提示：</b>DawnUI 的 12 个组件采用 PolyForm Noncommercial 1.0.0，仅限非商业使用，已隔离在 <code>expressive/vendor/dawnui/</code>，不纳入本仓库 MIT + MITNC 许可；商业项目请删除该目录或先取得作者授权。夏夏动效库的 2 个组件为 MIT，可商用，再分发保留 <code>LICENSE.txt</code>。</p>
   </section>
 
   <section class="sx-chapter" id="rules">
@@ -185,12 +225,13 @@
       </div>
 
       <div class="sc-card sx-rule-card">
-        <h3>可以炫酷，但不许空转</h3>
+        <h3>有因果、可打断、能停住</h3>
         <ul class="sx-list">
-          <li><b>有因果</b>：每次动效回应一个操作、一次数值变化或一段滚动；不做常驻漂浮、呼吸、旋转光球。</li>
+          <li><b>有因果，有惯性</b>：每次动效回应一个操作、一次数值变化或一段滚动；允许甩动、磁吸、蓄力、碰撞自然衰减到静止，不做无视用户的无休止装饰循环。</li>
           <li><b>只动合成属性</b>：<code>transform</code> / <code>opacity</code> 为主；滤镜与模糊只做一次性舞台光感，不做逐帧布局属性。</li>
           <li><b>可关闭</b>：所有自绘舞台动效在 <code>prefers-reduced-motion: reduce</code> 下直接到终态；上游组件用其自带 reducedMotion。</li>
-          <li><b>同屏预算</b>：最多 2 个主动动效组件（演示/汇报页 3 个）；同屏只有一个主按钮。</li>
+          <li><b>同屏预算</b>：最多 3 个主动动效组件（演示/汇报页 4 个）；同屏只有一个主按钮。</li>
+          <li><b>物理优先</b>：拖拽 / 惯性 / 弹簧组件用 <code>response</code> 0.25–0.6s、<code>damping ratio</code> 0.35–0.85 描述，允许过冲至 25% 与中途打断续接；CSS 过渡仍只用三曲线五时长。</li>
           <li><b>不污染核心</b>：核心 <code>tokens.css</code> / <code>soft-card.css</code> 零改动；配色和光感用 <code>color-mix()</code> 从 <code>--ui-*</code> 派生。</li>
           <li><b>场景白名单</b>：演示、汇报、落地页、启动/成就/完成时刻；表单、设置、列表、结算等业务界面保持默认层。</li>
         </ul>
@@ -262,6 +303,17 @@
           <span class="sc-badge">.sc-badge</span>
         </div>
       </div>
+      <div class="sc-card sx-recipe">
+        <span class="sx-recipe-tag">场景 D · 物理交互</span>
+        <h3>甩动选值 → 磁吸排序 → 蓄力发送</h3>
+        <p>三个组件用同一套惯性 / 吸附 / 蓄力语汇串起一条操作链；用户随时可以松手取消，收束仍只有一个主按钮。</p>
+        <div class="sx-recipe-use">
+          <span class="sc-badge">tape-picker</span>
+          <span class="sc-badge">spring-order</span>
+          <span class="sc-badge">sling-send</span>
+          <span class="sc-badge">after-hours</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -285,7 +337,7 @@
   </section>
 
   <footer class="sx-footer">
-    <span><b>柔和卡片 · 表现层 v4.0</b>　默认克制，按需炫酷；组件来自上游，规则来自本仓库。</span>
+    <span><b>柔和卡片 · 表现层 v4.1</b>　默认克制，按需强动效；组件来自上游，规则来自本仓库。</span>
     <span><a href="DESIGN-EXPRESSIVE.md">DESIGN-EXPRESSIVE.md</a>　·　<a href="references/expressive.md">references/expressive.md</a>　·　<a href="index.html">核心规范</a></span>
   </footer>
 

@@ -77,28 +77,35 @@
 | 运行计数 | `dawnui/run-counters.html` | DawnUI / PolyForm NC | tap；任务状态、实时计数 |
 | 入场取景框 | `dawnui/viewfinder.html` | DawnUI / PolyForm NC | drag；章节转场、场景进入 |
 | 晨光粒阵 | `dawnui/dawn-signal.html` | DawnUI / PolyForm NC | drag；完成页一次性环境光 |
+| 卷尺选择 | `dawnui/tape-picker.html` | DawnUI / PolyForm NC | drag · 甩动惯性；数值 / 档位选择、带落点吸附 |
+| 弹弓发送 | `dawnui/sling-send.html` | DawnUI / PolyForm NC | drag · 蓄力发射；发送、提交前的力度确认 |
+| 磁吸排序 | `dawnui/spring-order.html` | DawnUI / PolyForm NC | drag · 磁吸让位；任务 / 卡片重排 |
+| 拉绳吊灯 | `dawnui/after-hours.html` | DawnUI / PolyForm NC | drag · 摆锤回弹；一次性开关、场景点亮 |
 | 伸缩标签底栏 | `xiaxia/nav-label.html` + `nav-label/effect.js` | 夏夏 / MIT | tap + 键盘；底部导航替代 |
 | 回弹滚字 | `xiaxia/count-roll.html` + `count-roll/effect.js` | 夏夏 / MIT | tap + 键盘；计数、步进、结果确认 |
 
 - 展台标准写法：`.sx-tile > .sx-tile-head + .sx-tile-stage > iframe[src="expressive/vendor/..."] + .sx-tile-note + .sx-tile-foot`。
 - 直接复用上游 `README.md` 的嵌入 API 与参数（`effect.mount(canvas, options)`）；不修改 canvas 绘制逻辑。
-- 同屏最多 2 个主动动效组件（演示/汇报可 3 个）；深色舞台一次只放 1 个主组件。
+- 同屏最多 3 个主动动效组件（演示/汇报可 4 个）；深色舞台一次只放 1 个主组件。
 - 新增组件：先查上游索引有没有现成，再放入 `vendor/` 并更新 `vendor/README.md`、`THIRD-PARTY-NOTICES.md`，跑 `node scripts/check-expressive.mjs`。
+- 物理类组件（甩动、磁吸、蓄力、碰撞）优先于纯装饰类；新收录的 `tape-picker` / `sling-send` / `spring-order` / `after-hours` 均自带 `prefers-reduced-motion`。
 
 ## 组合配方
 
 - **演示 / 汇报**：`viewfinder` 做章节转场 → `success-rate` / `count-roll` 揭示一个真实数字 → `.sc-btn-primary` 收束。
 - **落地页 / 活动页**：`pop-up-card` 或 `peel-reveal` 揭示权益 → `dawn-signal` 一次性点亮 → `.sc-btn-primary` 转化；页面其余部分回落到核心卡片。
 - **产品高光**：`count-roll` 确认结果 → `run-counters` 或轻量光效 → 不弹全屏遮罩、不打断下一步。
+- **物理交互**：`tape-picker` 甩动选值 → `spring-order` 磁吸排序 → `sling-send` 蓄力发送，靠惯性与回弹讲清操作链；收束仍只留一个主按钮。
 
 ## 实现约束
 
-1. 表现层样式只动 `transform` / `opacity`；滚动揭示用 `animation-timeline: view()` / `scroll()` 渐进增强，不支持时内容默认可见。
-2. 禁止无限循环装饰、错误抖动闪烁、倒数脉冲、用动效掩盖加载失败或假紧迫。
-3. `@media (prefers-reduced-motion: reduce)` 下本层 `animation` / `transition` 全部关闭；上游组件保持其自带 reducedMotion 行为。
+1. 表现层 CSS 只动 `transform` / `opacity`；滚动揭示用 `animation-timeline: view()` / `scroll()` 渐进增强，不支持时内容默认可见。JS 物理组件（拖拽 / 惯性 / 弹簧）同样只改 `transform` / `opacity`，由 `requestAnimationFrame` 统一时钟推进。
+2. 禁止无视用户操作的无休止装饰循环、错误抖动闪烁、倒数脉冲、用动效掩盖加载失败或假紧迫；用户触发的滑行、碰撞、回弹自然衰减到静止不算循环。
+3. `@media (prefers-reduced-motion: reduce)` 下本层 `animation` / `transition` 全部关闭；上游组件保持其自带 reducedMotion 行为。原有 `pop-up-card`、`peel-reveal`、`run-counters`、`success-rate` 未内置 reducedMotion，用于对动效敏感的页面时先替换为已覆盖的组件。
 4. 同屏一个 `.sc-btn-primary`；所有可点区域 ≥ 44px；焦点可见；iframe 加 `title`。
 5. 不引外部字体 / 脚本 / CDN / 第三方动效库；上游组件全部本地文件。
 6. 展示页数据必须真实；没有真实数据就写静态说明，不造指标、徽章、倒计时。
+7. 物理交互不在 CSS 时长档里表达：用 `response`（建议 0.25–0.6s）与 `damping ratio`（建议 0.35–0.85）调节；允许单次过冲至 25% 与打断续接（retarget 保留速度），但松手必须可取消或回弹静止。
 
 ## 安卓接入
 
@@ -134,8 +141,8 @@ node scripts/audit.mjs showcase.html  # 外部页面审计（如适用）
 ```text
 读取 DESIGN-EXPRESSIVE.md、references/expressive.md、expressive-tokens.css 与 expressive.css。
 页面显式启用：<html data-surface="expressive">；业务内容仍用核心 .sc-card/.sc-btn-*/.sc-badge。
-只从 expressive/vendor/ 选现成组件，最多 2 个主动动效（演示页可 3 个）；不手写新的微交互脚本。
-使用 --ex-* 令牌（5 时长 + 3 曲线 + 错峰 70ms），不写死颜色 / 时长 / 曲线 / 圆角 / 字号。
+只从 expressive/vendor/ 选现成组件（优先甩动、磁吸、蓄力等物理交互），最多 3 个主动动效（演示页可 4 个）；不手写新的微交互脚本。
+使用 --ex-* 令牌（5 时长 + 3 曲线 + 错峰 70ms），不写死颜色 / 时长 / 曲线 / 圆角 / 字号；物理组件用 response / damping 参数，不套 CSS 时长。
 先写一个主视觉 + 一个 .sc-btn-primary + 一句结果说明；其余内容回落到核心卡片。
 保留 prefers-reduced-motion 降级、iframe title、键盘可达与来源脚注（DawnUI 标 PolyForm NC，夏夏标 MIT）。
 交付前跑 node scripts/check-expressive.mjs；320 / 390 / 1280 与浅 / 深 / 大字无溢出。

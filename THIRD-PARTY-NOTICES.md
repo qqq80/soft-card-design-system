@@ -4,7 +4,7 @@
 
 | 位置 | 项目 | 许可 | 用途 / 改动 |
 |---|---|---|---|
-| `expressive/vendor/dawnui/*.html`（8 个）与 `LICENSE.md` | [DawnUI](https://github.com/csuyincs-creator/dawnui)（commit `fd3a5a3`） | **PolyForm Noncommercial 1.0.0** | 原样收录：`glass-metrics`、`pop-up-card`、`free-fall`、`peel-reveal`、`success-rate`、`run-counters`、`viewfinder`、`dawn-signal`（保留 Required Notice 与完整许可文本） |
+| `expressive/vendor/dawnui/*.html`（12 个）与 `LICENSE.md` | [DawnUI](https://github.com/csuyincs-creator/dawnui)（commit `fd3a5a3`） | **PolyForm Noncommercial 1.0.0** | 原样收录：`glass-metrics`、`pop-up-card`、`free-fall`、`peel-reveal`、`success-rate`、`run-counters`、`viewfinder`、`dawn-signal`、`tape-picker`、`sling-send`、`spring-order`、`after-hours`（保留 Required Notice 与完整许可文本） |
 | `expressive/vendor/xiaxia/nav-label/` | [夏夏的 AI 灵感 · 动态效果库](https://github.com/xiaxia-motion/xiaxia-motion-library)（commit `a590b58`）第 37 期 `37-nav-label` | **MIT** | 取 `effect.js` 原实现 + README + LICENSE；嵌入壳 `nav-label.html` 仅按 README 示例调用 `effect.mount()` |
 | `expressive/vendor/xiaxia/count-roll/` | 同上，第 38 期 `38-count-roll` | **MIT** | 取 `effect.js` 原实现 + README + LICENSE；嵌入壳 `count-roll.html` 仅调用 `effect.mount()` |
 | 弹簧参数（仅数值） | [Stringers](https://github.com/komako-workshop/stringers)（commit `b15986e`）`motion/elastic-quantity-stepper`、`motion/wallet-stack-card-peek` | **MIT** | 只取 response / damping 数值写入 `android/DSExpress.kt`，不收录源码与素材 |
