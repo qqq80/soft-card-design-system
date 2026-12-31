@@ -156,14 +156,18 @@
       "prompt": "安卓 WebView 壳里，用户在二级页按系统返回键，应用直接退出了；页面也还没写返回处理。怎么改？",
       "expect": [
         "指出页面必须实现 window.dsBack()：弹层打开→关闭并还原焦点→true；二级页→回上一级→true；一级页→false",
+        "覆盖页面全部叠层：全屏灯箱 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页，只有一级首页返回 false",
         "指出壳在 OnBackPressedDispatcher 里调用 evaluateJavascript 并只在返回 true 时消费，否则才退出",
         "引用 references/android.md › 返回键约定 与 references/platforms.md › 平台差异：网页与安卓",
-        "说明页面底部与二级页都要有可见的返回按钮 .sc-back，不把返回藏在手势里"
+        "说明页面底部与二级页都要有可见的返回按钮 .sc-back，不把返回藏在手势里",
+        "只暴露 window.dsBack() 一个入口、不自造名字；改版重写页面后重跑 node scripts/check-backkey.mjs page.html --shell MainActivity.java（0 条 P0）并逐层回归"
       ],
       "avoid": [
         "建议壳直接 finish() 或双击退出",
         "建议用原生 Alert 覆盖页面弹层",
-        "只说加一个返回按钮，不提系统返回键映射"
+        "只说加一个返回按钮，不提系统返回键映射",
+        "只写 dsBack 但只判断弹层，漏掉灯箱 / 确认框 / 全屏展开层 / 子页 / 非首页页签",
+        "用 __yuejiBack、qxBack 之类自定义接口名代替 dsBack"
       ]
     },
     {

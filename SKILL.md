@@ -73,7 +73,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 - **每条意见四件套**：位置（文件行 / 选择器 / 屏内位置）、现象、证据（分册 › 标题，如 `references/review.md › 输出模板`，或计算）、修复（可直接抄的 CSS / 类名 / 数值）。
 - **规范没覆盖的**：明确说「规范未覆盖，以下是建议」，并说明它会成为新的建议项，不冒充条款。
 - **不做的范围**：不改用户业务逻辑、存储结构、数据流；只改视觉、交互与无障碍层。不整站重写——在现有代码上做最小可行修改。
-- **交付即验证**：改完要跑对应脚本（见下）并检查六种组合（浅 / 深 × 标准 / 大字 × 320px）；安卓页面另查返回键三态与安全区。
+- **交付即验证**：改完要跑对应脚本（见下）并检查六种组合（浅 / 深 × 标准 / 大字 × 320px）；安卓页面另查返回键逐层返回（全部叠层 + 一级首页才退出）与安全区，改版重写页面后必须重跑 `check-backkey.mjs`，接口名与叠层登记不能丢。
 - **本仓库改动走分支**：改本仓库时先在 `feat/*` 分支提交与推送，不直接改 `main`；攒够一版、全部校验通过后再合入 `main` 发版（Pages 从 `main` 构建）；`main` 只快进、不强推，发版打 tag（详见 `AGENTS.md › 分支与发布`）。
 
 ## 硬红线（不做风格例外）
@@ -84,7 +84,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 4. 底栏随滚动收缩、隐藏或改高度。
 5. 组件里写死颜色（hex / rgb / hsl），或深色模式靠覆盖样式硬改。
 6. 窄屏或大字模式下出现横向滚动、文字被裁、底栏遮住主要操作。
-7. 安卓页面没有实现 `window.dsBack()` 逐级返回，或壳拦截返回键直接退出应用。
+7. 安卓页面没有实现 `window.dsBack()` 逐级返回（或自造返回接口名），漏掉任一叠层（灯箱 / 弹层 / 确认框 / 全屏展开层 / 二级页里的子层 / 非首页页签），或壳拦截返回键直接退出应用。
 8. 安卓壳用 `setForceDark` 强制反色，或任由系统字体缩放把整页放大（只允许切 `html[data-bigfont]`）。
 9. 改了 `tokens.css` 却不同步 `android/DSTheme.kt` 或 `index.html` 内联令牌，导致 `check-tokens` / `check-android` 失败。
 10. 组件或示例页写死圆角、字号、间距、时长、曲线或 `z-index` 数字；自造曲线 / 时长散值；过冲超出 `spring` 的 6.5%（`check-css.mjs` 会拦截）。
@@ -103,6 +103,7 @@ node scripts/check-css.mjs                      # 组件与示例页无绕过令
 node scripts/check-expressive.mjs               # 表现层令牌 / 隔离 / 许可 / showcase / 安卓映射（8 项）
 node scripts/check-refs.mjs                     # 引用与路径
 node scripts/audit.mjs path/to/app.css path/to/page.html
+node scripts/check-backkey.mjs page.html --shell MainActivity.java   # 安卓 WebView 壳返回键契约（0 P0 才可出包）
 node --test scripts/*.test.mjs                  # 脚本自身测试
 npx @google/design.md lint DESIGN.md            # 核心 Google DESIGN.md 格式与对比度校验
 npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验
@@ -112,7 +113,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验
 
 - 评审：每条发现都有位置、数值与修复；P0 排最前；总分与判定符合 `references/review.md` 的评分卡。
 - 新建 / 改进：`audit.mjs` 无 P0；`contrast.mjs` 全过；六种组合无溢出；交付说明列出用了哪套主色、新增组件与已知未做项。
-- 安卓页面：`window.dsBack()` 三态（弹层 / 二级页 / 一级页）逐一验证；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
+- 安卓页面：`window.dsBack()` 逐层验证——全屏灯箱 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页，一级首页才退出；只暴露 `dsBack` 一个入口，每个能打开的浮层都实测一次返回；`node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 0 条 P0；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
 - 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` / `DESIGN-EXPRESSIVE.md` 再各跑一次 Google lint。
 - 表现层页面：`data-surface="expressive"` 显式开启；只使用现成组件（`expressive/vendor/`）或核心 `.sc-*`，不手搓微交互；同屏 ≤ 2 个主动动效组件（演示页 ≤ 3）；DawnUI 标 PolyForm NC、夏夏标 MIT；`prefers-reduced-motion` 下无动效；320 / 390 / 1280 与浅 / 深 / 大字无溢出。
 - 上游取用：核心层注明来源（项目 / 路径 / 许可）并映射到系统令牌与红线，核心仓库中不引上游资产；表现层 `expressive/vendor/` 可直接收录现成组件，但必须保留许可与 `Required Notice`、更新 `THIRD-PARTY-NOTICES.md`，交互可用性按 `references/checklists.md › 上线前检查清单` 过一遍。

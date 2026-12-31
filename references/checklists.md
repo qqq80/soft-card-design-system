@@ -53,6 +53,8 @@
 - [ ] 可点区域 ≥ 44×44，相邻目标 ≥ 8
 - [ ] `:focus-visible` 焦点环 2px `--ui-focus`，键盘可走通一屏
 - [ ] 弹层 / 二级页：`Esc`、遮罩、返回按钮可关，焦点自动移入并还原
+- [ ] 安卓页面逐层返回全覆盖：全屏灯箱 → 弹层/菜单/确认框 → 全屏展开层 → 二级页/子页 → 非首页页签回首页，一级首页才退出；只暴露 `window.dsBack()` 一个入口，不自造名字；`node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 0 条 P0
+- [ ] 每个能打开的浮层都实测过一次系统返回（返回后该层关闭、仍在原页）；新增浮层同步登记进 `dsBack()` 并补回归
 - [ ] 底栏 64 高、指示器滑动 0.40s、再点当前页签回顶
 - [ ] 按压缩放与回弹符合 `references/motion.md`（松手 0.40s spring、图标 0.82 → 1.065 → 1）；无整页「刷新感」
 - [ ] 组件里无裸写 `ease` / `linear` 关键字；45ms 只出现在 `transition-delay` / `animation-delay` 的错峰里
@@ -96,6 +98,7 @@
 ```bash
 node scripts/contrast.mjs tokens.css             # 改过令牌或主色
 node scripts/audit.mjs <css|html 文件...>        # 审计外部项目
+node scripts/check-backkey.mjs <页面.html> --shell <壳文件>  # 安卓 WebView 壳返回键契约
 node scripts/check-tokens.mjs                    # 改过本仓库
 node scripts/check-css.mjs                       # 组件与示例页无字面量 / 无裸写 ease
 node scripts/check-refs.mjs                      # 改过本仓库文档

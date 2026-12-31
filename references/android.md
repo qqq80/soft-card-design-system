@@ -6,7 +6,7 @@
 
 | 路线 | 适用 | 做法 | 校验 |
 |---|---|---|---|
-| **WebView 壳**（默认） | 单文件 HTML 装进 APK，如清心记、鑫乐关心 | APK 里放 `assets/app/index.html`，壳只做容器与系统集成 | 本文清单 + `node scripts/audit.mjs` |
+| **WebView 壳**（默认） | 单文件 HTML 装进 APK，如清心记、鑫乐关心 | APK 里放 `assets/app/index.html`，壳只做容器与系统集成 | 本文清单 + `node scripts/audit.mjs` + `node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` |
 | **Compose 原生**（可选） | 需要原生控件、原生性能的页面 | 令牌取 `android/DSTheme.kt`，组件按令牌自绘 | `node scripts/check-android.mjs` |
 
 两条路线可以并存（壳内页面 + 少量原生页），但必须使用同一套令牌值。
@@ -29,7 +29,7 @@
 | 窗口背景 | 启动时窗口背景 = `#F4F6F5`（深色 `#0F1210`）；WebView `setBackgroundColor` 同色 | 消除冷启动白闪与深色模式闪白 |
 | 深色主题 | 不用 `WebSettings.setForceDark`（禁止强制反色）；用系统 `uiMode` 或 `prefers-color-scheme` 设 `document.documentElement.dataset.theme`，与页面手动切换共用同一令牌 | 强制反色会破坏对比度与阴影层级 |
 | 字体缩放 | `settings.textZoom = 100`；`fontScale ≥ 1.15` 时给 `<html>` 加 `data-bigfont`，`< 1.15` 时移除 | 大字模式只放大 `--ui-fs-*`（约 +15%）；任由 WebView 放大 40% 会撑破卡片与底栏 |
-| 返回键 | `OnBackPressedDispatcher` → 执行 `window.dsBack()`，返回 `true` 才消费，否则退出 | 弹层、二级页逐级返回，不直接退出应用 |
+| 返回键 | `OnBackPressedDispatcher` → 执行 `window.dsBack()`，返回 `true` 才消费，否则退出；Manifest 写 `android:enableOnBackInvokedCallback="false"` | 所有叠层（灯箱、弹层、确认框、展开层、子页、非首页页签）逐级返回，只有一级首页才退出 |
 | 键盘 | `android:windowSoftInputMode="adjustResize"`；页面用 `flex` 布局，不用 `position: fixed` 输入框 | 键盘弹起时收缩页面，输入框可见 |
 | 必开设置 | `javaScriptEnabled = true`、`domStorageEnabled = true` | 交互、主题与大字偏好需要 localStorage |
 | 关闭缩放 | `setSupportZoom(false)`、`builtInZoomControls = false`、`displayZoomControls = false` | 页面自己按 320–520 布局；避免双指缩放破坏圆角与固定底栏 |
@@ -40,25 +40,49 @@
 
 ## 返回键约定
 
-页面必须提供全局函数 `window.dsBack()`，按以下顺序判断，返回布尔值：
+**唯一入口**：页面只暴露 `window.dsBack()`，壳只调用它。**禁止自造接口名**（`__yuejiBack`、`qxBack`、`androidBack` 之类）——改版重写页面时最容易把接口丢掉或改名，壳收不到 `true` 就直接退出，这是反复出过的问题。
 
-| 页面状态 | `dsBack()` 行为 | 返回 |
-|---|---|---|
-| 弹层（`.sc-sheet`）打开 | 关闭弹层，焦点还原到触发按钮 | `true` |
-| 当前在二级页（`.sc-subhead`） | 回到上一级页面（不跳回首页） | `true` |
-| 一级页 | 不处理 | `false` |
+`dsBack()` 按叠层**从最上层到最底层**逐级消费，下面的层一屏都不能漏；任何一层打开时都返回 `true` 并关掉该层，不跳首页、不退出：
+
+| 顺序 | 叠层 | `dsBack()` 行为 | 返回 |
+|---|---|---|---|
+| 1 | 全屏查看层：灯箱、看图放大、全屏预览 | 收起该层，留在出发页与原来的滚动位置 | `true` |
+| 2 | 模态弹层：底部 `.sc-sheet`、对话框、更多菜单、确认框 | 关闭弹层；破坏性确认等同「取消」；焦点还原到触发按钮 | `true` |
+| 3 | 全屏展开层：弧形展开、扇形展开、详情展开 | 收回到进入前的列表 | `true` |
+| 4 | 二级页 / 子页 / 设置子页（含子页里再打开的弹层先关弹层） | 回上一级，不是回首页 | `true` |
+| 5 | 多页签应用的非首页页签 | 回到首页页签 | `true` |
+| 6 | 一级首页，且没有任何打开层 | 不处理，交系统退出 | `false` |
+
+- 判定顺序必须按上表从最上层往下；**不要只判断主视图，也不要只判断一个弹层**。
+- 叠层状态集中登记（返回栈，或每个层各自的 `is-open` / `open` 检查），**新增任何浮层必须同时登记进 `dsBack()`**；不允许出现「新加了弹层 / 灯箱，但返回键没接」。
+- 每个可打开的浮层都要能用返回键关闭，包括失败态、空态里的弹层。
 
 ```js
-// 页面内的最小实现示例（按项目自己的弹层 / 二级页状态改写）
+// 最小实现：按叠层从最上层到最底层依次判断（按项目自己的关闭函数改写）
 window.dsBack = function () {
-  if (typeof closeSheet === 'function' && closeSheet()) return true; // 关弹层
-  if (typeof goBack === 'function' && goBack()) return true;         // 回上一级
-  return false;                                                      // 交给系统退出
+  if (closeTopLightbox && closeTopLightbox()) return true;      // 1 灯箱 / 全屏预览
+  if (closeOpenSheet && closeOpenSheet()) return true;          // 2 弹层 / 菜单 / 确认框
+  if (closeExpanded && closeExpanded()) return true;            // 3 全屏展开层
+  if (subOpen && closeSub()) return true;                       // 4 二级页 / 子页
+  if (activeTab !== HOME_TAB) { switchTab(HOME_TAB); return true; } // 5 非首页页签
+  return false;                                                 // 6 只有一级首页才退出
 };
 ```
 
-- 壳只认返回值字符串 `"true"`；不要用 `prompt()` 弹原生对话框。
+壳侧约束：
+
+- `onBackPressed()` / `OnBackPressedDispatcher` 里调用 `window.dsBack()`，**只有返回 `"true"` 才消费**；返回 `"false"`、函数不存在或执行异常才退出。
+- 不要用 `finish()` / 双击退出作为默认动作；不要用原生 Alert 覆盖页面弹层；不要用 `prompt()` 弹原生对话框。
+- 异步回调可以防连点（`backPending`），但第二次返回不能因此退成「直接退出」。
+- targetSdk 33+ 在 `AndroidManifest.xml` 显式写 `android:enableOnBackInvokedCallback="false"`，保证返回始终走 `onBackPressed()`，不被预测性返回绕过。
 - 破坏性确认弹层同样响应返回键，等同「取消」，不直接确认。
+
+交付前必做（两条都过才允许出包）：
+
+1. 静态检查：`node scripts/check-backkey.mjs <页面.html> --shell <MainActivity.java|kt>`，必须 0 条 P0（页面实现了 `window.dsBack()`、没有自定义返回接口名、壳只调 `dsBack`）。
+2. 逐层回归：对**每一个**能打开的叠层各按一次系统返回，断言「该层关闭 且 仍停在原页」；再回到一级首页按返回才退出。新增浮层必须加进同一轮回归（可用无头浏览器调用 `window.dsBack()` 断言返回值与页面状态）。
+
+常见反例（都真实发生过）：重写页面时把返回接口删掉或改成自定义名，壳拿不到 `true` 直接退出；写了 `dsBack()` 但只判弹层，漏了灯箱 / 全屏展开层 / 子页里的设置项 / 非首页页签，在那些位置按返回仍然退出。
 
 ## 最小壳代码
 
@@ -133,7 +157,8 @@ class MainActivity : ComponentActivity() {
 
 ## 验收清单
 
-- [ ] 返回键逐级返回：弹层 → 关闭；二级页 → 上一级；一级页 → 退出
+- [ ] 返回键逐层返回：全屏查看层 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签 → 一级首页才退出；`window.dsBack()` 是唯一入口，没有自定义接口名；每个可打开叠层都实测过一次返回
+- [ ] `node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 0 条 P0
 - [ ] 系统字体调到 1.3 后页面进入大字模式，320px 宽无横向滚动、无文字裁切
 - [ ] 系统深色切换后页面跟随，无白底闪烁；状态栏图标颜色正确
 - [ ] 边缘到边：底栏位于手势条上方 14px，内容不被状态栏遮挡

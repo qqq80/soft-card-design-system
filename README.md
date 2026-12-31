@@ -36,6 +36,7 @@
 | `scripts/check-android.mjs` | 安卓映射一致性：`tokens.css` ↔ `android/DSTheme.kt`（颜色含遮罩 ARGB、间距、圆角、字号、动效时长与曲线） |
 | `scripts/check-css.mjs` | 字面量检查：`soft-card.css` 与 `examples/*.html` 不得写死圆角 / 字号 / 间距 / 颜色、动效时长与曲线、裸写 `ease` / `linear`、`z-index`，也不得写非 45ms 的延迟（须走 `var(--ui-*)`） |
 | `scripts/check-refs.mjs` | 文档路径、锚点与 `分册 › 标题` 式引用校验 |
+| `scripts/check-backkey.mjs` | 安卓 WebView 壳返回键契约：页面必须定义 `window.dsBack()`、禁用自定义返回接口名、壳必须调用 `dsBack` 并消费 `true`（出包前 0 条 P0） |
 | `scripts/check-expressive.mjs` | 表现层校验（8 项）：`--ex-*` 令牌、与核心隔离、舞台/嵌入壳字面量、作用域与减弱动态、showcase 本地 iframe、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 的启发式审计：写死颜色、小字号、减弱动态缺失、`outline:none`、循环动画、滥用玻璃模糊 |
 | `evals/cases.json` | 20 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例（含期望与禁止项） |
@@ -101,7 +102,7 @@
 - 克制、不制造焦虑：不用大红大叉，不用闪动倒数，错误用浅暖底 + 深暖字说明原因。
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
 - 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android` / `check-css`。
-- 安卓页面必须逐级返回（`window.dsBack()`），系统字体放大只切 `data-bigfont`，深色不强制反色。
+- 安卓页面必须逐级返回（`window.dsBack()` 唯一入口；按叠层 灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签 依次关闭，一级首页才退出），系统字体放大只切 `data-bigfont`，深色不强制反色。
 - 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（**PolyForm 非商业许可**）；核心层只取参数、结构与检查项，资产不入库；表现层可直接使用 `expressive/vendor/` 现成组件（DawnUI 目录隔离、仅非商业，夏夏 MIT）。
 - 表现层双轨：核心 `tokens.css` / `soft-card.css` 不引用 `--ex-*` 与 `expressive`；表现层只在 `data-surface="expressive"` 下生效、不覆盖 `--ui-*`，复杂微交互取现成组件不手搓，所有自绘动效可被 `prefers-reduced-motion` 关闭。
 - 分支开发、`main` 发版：日常改动留在分支（推分支不触发 Pages），攒够一版且校验全过再合入 `main`；`main` 只快进、不强推，发版打标签。
@@ -117,6 +118,7 @@ node scripts/check-css.mjs                     # soft-card.css 与示例页令�
 node scripts/check-expressive.mjs              # 表现层令牌 / 隔离 / 许可 / showcase / 安卓映射（8 项）
 node scripts/check-refs.mjs                    # 引用与路径
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
+node scripts/check-backkey.mjs page.html --shell MainActivity.java  # 安卓 WebView 壳返回键契约
 node --test scripts/*.test.mjs                 # 脚本自测
 npx @google/design.md lint DESIGN.md           # 核心 DESIGN.md 兼容校验（0 error）
 npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 error）

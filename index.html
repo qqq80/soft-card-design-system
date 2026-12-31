@@ -829,7 +829,7 @@ footer b{color:var(--ui-ink-2)}
           <li>卡片放在浅灰底上，用留白和 28 大圆角分组</li>
           <li>文字与按钮用 <b>primary-strong</b>，图标与图形用 <b>primary</b></li>
           <li>列表行主文案 600，副文案 12px 灰字，单行省略</li>
-          <li>弹层、二级页从正确方向进场，并能被返回键逐级关闭</li>
+          <li>弹层、二级页从正确方向进场，能被返回键从最上层逐级关闭（灯箱 → 弹层 → 展开层 → 子页 → 首页页签），一级首页才退出</li>
           <li>新组件优先复用现有圆角四档、阴影三档与三条曲线</li>
         </ul>
       </div>
@@ -1038,7 +1038,7 @@ html[data-bigfont]{
           <thead><tr><th>场景</th><th>网页端</th><th>安卓（WebView 壳 / Compose）</th></tr></thead>
           <tbody>
             <tr><td>导航</td><td>底栏胶囊 3–5 项，点页签左右位移 24px，hash 可直达</td><td>壳不加自己的标题栏 / 底栏；安全区交给 <code>env(safe-area-inset-*)</code>；Compose 自绘 64 高胶囊</td></tr>
-            <tr><td>返回</td><td>浏览器返回；二级页 <code>.sc-back</code> 逐级返回；<code>Esc</code> 关弹层</td><td>系统返回键 → <code>window.dsBack()</code>：弹层关闭 → 二级页上一级 → 一级页退出</td></tr>
+            <tr><td>返回</td><td>浏览器返回；二级页 <code>.sc-back</code> 逐级返回；<code>Esc</code> 关弹层</td><td>系统返回键 → <code>window.dsBack()</code>（唯一入口）：灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签，一级首页才退出</td></tr>
             <tr><td>长列表</td><td>骨架用 <code>surface-muted</code> 色块；距底 300px 预取；「加载更多」</td><td>同网页；<code>overscroll-behavior-y: contain</code>；关掉边缘光晕</td></tr>
             <tr><td>表单提交</td><td><code>Enter</code> 提交；提交中禁用且宽度不变；错误行内说明 + 顶部汇总</td><td><code>adjustResize</code> 避让键盘；失败不弹原生 Alert；输入框不用 <code>position: fixed</code></td></tr>
             <tr><td>删除确认</td><td>优先「移除 + 8s 撤销」；不可恢复用 <code>.sc-sheet</code> + <code>.sc-btn-warn</code>，点遮罩不关</td><td>返回键等同取消；Compose 用 AlertDialog 两按钮，<code>warnInk</code> 字，不用满屏红</td></tr>
@@ -1056,7 +1056,7 @@ html[data-bigfont]{
           <li><span>viewport 加 <code>viewport-fit=cover</code>；窗口背景取 <code>--ui-bg</code> 防白闪</span></li>
           <li><span><code>textZoom=100</code>；系统 fontScale ≥ 1.15 时给 html 加 <code>data-bigfont</code></span></li>
           <li><span>关闭 <code>setForceDark</code>；深色用 <code>data-theme</code> 或 <code>prefers-color-scheme</code></span></li>
-          <li><span>返回键交给 <code>window.dsBack()</code>，返回 true 才消费</span></li>
+          <li><span>返回键只交给 <code>window.dsBack()</code>，返回 true 才消费；所有叠层逐级返回，一级首页才退出；改版不得删改入口</span></li>
           <li><span>无边缘光晕；关闭双指缩放；零外部请求</span></li>
         </ul>
       </div>

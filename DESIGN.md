@@ -494,7 +494,7 @@ components:
 - Do 卡片放浅灰底，靠留白和 28 圆角分组；卡片间 12、卡内 16 20。
 - Do 文字与按钮用 `primary-strong`，图标与图形用 `primary`，选中浅底用 `primary-soft`。
 - Do 一屏只留一个 `.sc-btn-primary`；其余动作用次按钮或行内操作。
-- Do 底部弹层与二级页从正确方向进场（底部上滑 / 右侧滑入），并能被返回键逐级关闭。
+- Do 底部弹层与二级页从正确方向进场（底部上滑 / 右侧滑入），并能被返回键从最上层到最底层逐级关闭（灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签）。
 - Do 所有颜色走 `var(--ui-*)`，改主色只改 5 个值并重跑 `node scripts/contrast.mjs`。
 - Do 状态齐全：默认 / 按下 / `:focus-visible` / 禁用 / 加载 / 空 / 错误；状态不只靠颜色。
 - Do 触控热区 ≥ 44×44，相邻目标 ≥ 8；安卓主要操作 ≥ 48 高。
@@ -521,7 +521,7 @@ components:
 15. Don't 用「确定 / 提交 / OK / 是」这类按钮文案；按钮、标题、Toast 不用 emoji。
 16. Don't 用 placeholder 代替可见标签；不要把错误只染红而不写原因。
 17. Don't 在按钮、标题、Toast、空状态里混用超过 3 档字重，或使用 300 / 900 字重、低于 12px 的字号（底栏标签 11px 例外）。
-18. Don't 取消 `:focus-visible`（`outline: none` 而无替代），或把热区做到 44px 以下；不要拦截安卓系统返回直接退出。
+18. Don't 取消 `:focus-visible`（`outline: none` 而无替代），或把热区做到 44px 以下；不要拦截安卓系统返回直接退出，也不要在页面里自造 `dsBack` 以外的返回接口名。不要漏掉任一叠层（灯箱 / 弹层 / 确认框 / 全屏展开层 / 子页 / 非首页页签）的返回处理。
 19. Don't 为深色模式重写组件样式或使用 `setForceDark` 强制反色；不要用纯黑 `#000` 当页面底。
 20. Don't 在安卓端拦截用户字体缩放后随意放大（只切 `data-bigfont`）；不要出现横向滚动或让底栏遮住最后一张卡片。
 21. Don't 用 `z-index: 9999`；只用七档层级令牌。
@@ -541,7 +541,7 @@ components:
 | 场景 | 网页端 | 安卓 WebView 壳 | 安卓 Compose（可选） |
 |---|---|---|---|
 | 导航 | `.sc-tabbar` 胶囊 3–5 项；hash 可直达 | 壳不提供标题栏 / 底栏；安全区交给 CSS | 自绘胶囊底栏，高 64dp、圆角 999dp |
-| 返回 | 浏览器返回 + `.sc-back`；`Esc` 关弹层 | 返回键 → `window.dsBack()`：弹层 → 二级页 → 退出 | `BackHandler` 逐级返回 |
+| 返回 | 浏览器返回 + `.sc-back`；`Esc` 关弹层 | 返回键 → `window.dsBack()`（唯一入口）：灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签回首页，一级首页才退出 | `BackHandler` 逐级返回 |
 | 长列表 | 骨架 `surface-muted`；300px 预取；「加载更多」 | 同网页；`overscroll-behavior-y: contain` | `LazyColumn` + 加载尾行 |
 | 表单提交 | Enter 提交；提交中禁用且宽度不变；行内报错 | `adjustResize` 避让键盘；失败不弹原生 Alert | `imeAction` + `imePadding()` |
 | 删除确认 | 优先撤销 Toast；不可恢复用 `.sc-sheet` + `.sc-btn-warn`，点遮罩不关 | 返回键等同取消 | `AlertDialog` 两按钮，`warnInk` 字 |
@@ -572,11 +572,11 @@ components:
 读取 SKILL.md、tokens.css、soft-card.css、references/platforms.md、references/android.md。
 零外部请求；viewport 加 viewport-fit=cover；meta color-scheme=light dark。
 安全区：顶部 env(safe-area-inset-top)；底栏 bottom: calc(14px + env(safe-area-inset-bottom))；底部留 96。
-实现 window.dsBack()：弹层打开关弹层 → true；二级页回上一级 → true；一级页 → false。
+实现 window.dsBack()（页面唯一返回入口）：按叠层从最上层到最下层判断并 return true——灯箱/全屏预览 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页；只有一级首页才 return false。
 大字由壳设置 html[data-bigfont]；深色用 data-theme 或 prefers-color-scheme，只换令牌。
 不做横向滑动翻页；页面无横向滚动；可点区域 ≥ 44（主要按钮 ≥ 48 高）；touch-action: manipulation。
 状态齐全：骨架用 surface-muted，错误用 alert-soft + alert-ink，不用原生 alert()。
-交付前自检 window.dsBack 三态、320px 无溢出，跑 node scripts/audit.mjs。
+交付前自检 window.dsBack 逐层返回（每个可打开的浮层都实测一次，一级首页才退出）、320px 无溢出，跑 node scripts/audit.mjs 与 node scripts/check-backkey.mjs page.html --shell MainActivity.java（0 条 P0）。
 ```
 
 ## Android Integration
