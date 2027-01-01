@@ -1,0 +1,96 @@
+# 更新日志
+
+完整版本记录。日常改动走分支，攒够一版合入 `main` 并打 tag 发版（规则见 `AGENTS.md › 分支与发布`）。
+
+## v4.3（2027-01）· 强调色不再圈死
+
+- **强调色不再圈死**：v4.2 把主色换成雾靛蓝解决了「默认太丑」，但规范仍然只有一个默认值；v4.3 参照 REX-Player 的种子色思路（只定种子、色板由门禁保证），把默认值降级为「预设之一」，入库 **7 套官方主题色预设** `presets/{emerald,terracotta,violet,rose,ocean,slate,moss}.css`——每套只覆盖主色系 12 键（5 主色 + focus + heat-0..4）的浅 / 深两套值，全部预校验 WCAG AA；
+- **两种接入方式**：产品内多主题用运行时叠加（`presets/<slug>.css` + `<html data-accent="<slug>">`，`data-theme="dark"` 自动切深色值）；单文件 HTML / WebView 壳用 `node scripts/apply-preset.mjs --set <slug>` 静态烘焙（同步写 `tokens.css`、`index.html`、`android/DSTheme.kt` 与文档颜色表，`--reset` 恢复默认），烘焙后全部门禁保持全绿；
+- **门禁升级**：`check-presets.mjs` 4 → 5 项，新增「官方预设键合规 + 浅深齐备 + WCAG AA」自动校验（覆盖非主色系键会被拦下）；`references/tokens.md` 新增「官方主题色预设」节（选型表 + 接入方式），`SKILL.md` 加路由与触发词「主题色 / 换主题 / 选配色」；
+- **可视化预览**：新增 `presets.html`（点击色卡实时换色，含实机组件与深浅模式），在线地址 [presets.html](https://qqq80.github.io/soft-card-design-system/presets.html)；
+- **版本**：`README` / `index.html` / `showcase.html` v4.3，`DESIGN.md` `4.3.0`。
+
+## v4.2（2027-01）· 雾靛蓝主色 + 应用启动图标规范
+
+- **主色换为雾靛蓝**：`primary #3E7CB1` / `primary-strong #2A5D8F` / `primary-2 #7FA9D1` / `primary-soft #E3EDF6`，深色 `#8CBCDF` 一系；`--ui-heat-0..4`、`--ui-focus`、`android/DSTheme.kt`、`index.html`（含 `#tokenCode` 零漂移）与全部文档示例同步替换；54 对对比度全部重算通过（如 `primary-strong`/`surface` 6.86:1、`on-primary`/`primary-strong` 6.86:1），金色 / 警示 / 信息等语义色不变；
+- **新增「应用启动图标」规范**（`DESIGN.md › App Icon`）：启动图标不是 UI 的一角，**禁止 `primary` 满铺当底色**——一律「中性浅底（`--ui-bg` / `--ui-bg-soft`）+ `primary-strong` 单色图形」，可选「卡上卡」层次；Android adaptive icon（background / foreground / monochrome、day-night 两套）与 PWA maskable（图形 60–70%）给出具体配方；`references/android.md` 新增落地表与验收项、`references/platforms.md` 补 PWA 条目、`SKILL.md` 加路由与触发词；
+- **版本**：`README` / `index.html` / `showcase.html` v4.2，`DESIGN.md` `4.2.0`。
+
+## v4.1（2027-01）
+
+- **新增两个核心组件**：按 `--ui-*` 令牌与柔和卡片视觉语言重写 `.sc-theme-toggle`（48×28 日月图标旋转、`role="switch"`、`--ui-dur-slow` spring 位移）与 `.sc-toast-stack` / `.sc-toast`（底部居中、最多 3 条、旧项下沉变淡、`aria-live` 播报、无线性进度条）；同步 `index.html` 第 06 节活样例、`examples/example.html`、`references/components.md` 与组件对照表；
+- **接入 Vela UI 上游**：登记 [Vela UI](https://github.com/qqq80/vela-ui)（MIT 可商用，同作者自产上游）到 `references/upstream.md`、致谢与 `THIRD-PARTY-NOTICES.md`；只借组件结构、交互状态顺序与工程纪律，不搬 `--v-*` 令牌、电光青柠色板与霓虹 / WebGL 场景动效；
+- **JS 计时与 WebView 时钟硬规则**：`references/motion.md`、`android.md`、`checklists.md` 补入「JS 等待时长读 `--ui-dur-*` 或由 `transitionend` 驱动」「补间统一用 `performance.now()`，不与 rAF 回调时间戳混用（安卓 WebView 时钟起点分叉会让动画停不下来）」；`scripts/audit.mjs` 新增两条 P1 检查与自测；
+- **减弱动态双保险与 kill-switch**：令牌层兜底之外，独立组件 / 单文件 HTML 保留显式 `@media (prefers-reduced-motion: reduce)` 守卫，JS 补间前查媒体查询；`soft-card.css` 与 `index.html` 同步支持 `html[data-motion="reduce"]` 手动开关；
+- **主题预设层协议与门禁**：`references/tokens.md` 沉淀正交覆盖协议（颜色 × 强调色 × 动效、默认零漂移、WCAG AA、时长单调、reduced-motion 收敛），新增 `scripts/check-presets.mjs`（4 项）与自测；
+- **版本与用例**：`README` / `index.html` / `showcase.html` v4.1，`DESIGN.md` `4.1.0`；`evals/cases.json` 20 → 23 条（`version: 8`）。
+
+## v4.0（2027-01）· 表现层双轨
+
+- **双轨子规范**：核心柔和卡片层（`tokens.css` / `soft-card.css` / `DESIGN.md`）零改动；新增表现层 `expressive-tokens.css`（`--ex-*` 独立命名空间：5 时长 + 错峰 70ms + 3 曲线 + 舞台 / 光感 / 展示字号）与 `expressive.css`（`.sx-*` 舞台 / 章节 / 展台 / 滚动揭示），只在 `<html data-surface="expressive">` 显式启用；核心样式不引用 `--ex-*`；
+- **用现成组件，不手搓**：新增 `expressive/vendor/`，直接收录上游现成实现——DawnUI 8 个交互组件（`glass-metrics`、`pop-up-card`、`free-fall`、`peel-reveal`、`success-rate`、`run-counters`、`viewfinder`、`dawn-signal`）与夏夏动效库 2 个 MIT 组件（`nav-label` 伸缩标签底栏、`count-roll` 回弹滚字）；`showcase.html` 实机 iframe 展台 + 规则 + 场景配方；
+- **许可隔离**：DawnUI 保留完整 `LICENSE.md`、`Required Notice` 与许可头，**PolyForm Noncommercial 1.0.0 仅非商业**，隔离在 `vendor/dawnui/` 不并入 MITNC，商业项目删除该目录或取得授权；夏夏保留各自 `LICENSE.txt`（MIT）；新增 `THIRD-PARTY-NOTICES.md` 与 `expressive/vendor/README.md`；
+- **安卓映射**：新增 `android/DSExpress.kt`（`DSExpressMotion` 5 时长 / 3 曲线 / 错峰，`DSExpressSpring` 取自 Stringers MIT 弹簧参数 response 0.42 / damping 0.68 与叠卡 0.50 / 0.85），由新脚本校验；
+- **校验与文档**：新增 `scripts/check-expressive.mjs`（8 项）与测试；新增 `DESIGN-EXPRESSIVE.md`（Google lint 0 error）、`references/expressive.md`；README / SKILL / AGENTS / index / upstream / motion / prompts / checklists / evals 同步，用例 16 → 20（`version: 7`）；`index.html` 升 v4.0 并新增第 13 节表现层入口。
+
+## v3.5（2027-01）
+
+- **接入三个上游**：`references/upstream.md` 新增 [夏夏的 AI 灵感动效库](https://github.com/xiaxia-motion/xiaxia-motion-library)（MIT，38 期、362 组独立动效、265 组真实交互，纯网页实现）与 [DawnUI](https://github.com/csuyincs-creator/dawnui)（**PolyForm Noncommercial 1.0.0**，387 个网页微交互、单文件导出、只读 MCP），与移动端上游 Stringers 互补；映射表、索引命令、取用流程与边界同步更新，DawnUI 单独标注非商业许可隔离；
+- **明确取用边界**：只借状态顺序、手势与落点节奏、交互可用性做法与中文提示词写法；不搬 Canvas / SVG / WebGL 逐帧源码、ZIP 或提示词原文；霓虹 / 浮光 / 拟物粒子等炫技效果不进入柔和卡片体系；数值仍落回 3 曲线 5 时长、过冲 ≤6.5%、只 `transform` / `opacity`；
+- **交互可用性检查**：`references/checklists.md › 上线前检查清单` 新增「拖拽取消、键盘操作、`reducedMotion` 跟随系统、状态播报」四项，`references/review.md` 与 `references/motion.md` 同步；
+- **文档与用例**：README「开源对标」「致谢」补夏夏动效库与 DawnUI，`SKILL.md` / `AGENTS.md` / `DESIGN.md`（`3.5.0`）/ `index.html` 版本 v3.5；`evals/cases.json` 加第 15 条网页动效上游取用用例与第 16 条非商业许可边界用例（`version: 6`）。
+
+## v3.4（2027-01）
+
+- **组件动效对齐规范表**：`soft-card.css` 的 `.sc-btn-primary / .sc-btn-ghost / .sc-btn-warn / .sc-chip / .sc-row / .sc-chev` 松手回弹由 `--ui-dur-base`（0.30s）改回 `--ui-dur-slow`（0.40s `spring`）；`.sc-page` 换色由 0.35s `ease` 改为 `--ui-dur-fast` `standard`；`box-shadow` / 背景等非形变过渡补上 `standard` 曲线；底栏页签按压由 `scale(.94)` 改为 `.95` 并走 `--ui-dur-press`；
+- **过冲收进 6.5% 上限**：`scTabPop`（`soft-card.css` 与 `index.html`）峰值由 `scale(1.1)`（10%）改为 `scale(1.065)`（6.5%），`references/motion.md` 与 `references/components.md` 的「图标选中」同步为 0.82 → 1.065 → 1；
+- **45ms 错峰定性为延迟间隔**：明确它不是时长档，只允许写在 `transition-delay` / `animation-delay`（`calc(var(--i) * 45ms)`）；规范页错峰演示由 `.09s` / `.18s` 改为 `calc(var(--i) * 45ms)`；
+- **`check-css.mjs` 补漏**：新增拦截 transition / animation 里的裸写缓动关键字（`ease` / `ease-in` / `ease-out` / `ease-in-out` / `linear`），以及 `transition-delay` / `animation-delay` 里除 45ms 以外的写死延迟；自测 7 → 9 项；
+- **规范页与文档表述对齐**：`index.html` 的组件活样例全部换成三条曲线 / 五档时长令牌；列表主文案 14.5px → 15px；字阶说明改为「8 档令牌 + 页面展示字号」；阴影说明改为「三档基础 + `lg` / `glass-shadow`，组件局部柔影用 `color-mix` 派生」；`README` / `tokens.md` / `checklists.md` / `motion.md` 同步；
+- **Windows 兼容**：`check-refs.mjs` 的 frontmatter 正则兼容 CRLF，新增 `.gitattributes` 固定 LF；
+- **版本号与发布**：README / 规范页 v3.4，`DESIGN.md` `3.4.0`；发版后打 `v3.4` tag（此前仓库 0 个 tag / release）。
+
+## v3.3（2027-01）
+
+- **写入「分支与发布」规则**：`AGENTS.md` 新增 `## 分支与发布`，`README.md` 新增「分支与发布」小节与约定，`SKILL.md` 使用规则与 `DESIGN.md` Usage Notes 同步——分支开发、`main` 发版；推分支不触发 Pages，攒够一版且全量校验通过后快进合入 `main`；不强推 `main`，发版打标签；
+- **版本号**：README / 规范页 v3.3，`DESIGN.md` `3.3.0`；规范数值、组件、用例未动。
+
+## v3.2（2027-01）
+
+- **新增 `references/upstream.md`「上游取用（不造轮子）」**：把 Stringers（`komako-workshop/stringers`，MIT）当作现成参考上游——需要新视觉风格、动效手感、交互流程或专项设计 Skill 时先去取，再映射到本系统。文档给出 9 类需求的取用映射表、四步流程与边界，并明确「上游资产不入库，只留入口与规则」以保持轻量；
+- **文档入口接入**：`SKILL.md` 增 Upstream 模式与使用规则，`AGENTS.md` 增代理约定，`README.md` 增落地步骤与约定，`DESIGN.md` 更新 Style References 与 Usage Notes（版本 `3.2.0`）；
+- **分册接入**：`references/build.md`（缺组件先查上游再拼）、`components.md`（组件先查上游）、`motion.md`（先抽上游弹簧参数再映射三曲线五时长）、`prompts.md`（生成前先查上游）、`review.md` / `checklists.md`（评审与上线前查上游取用与边界）；
+- **用例**：`evals/cases.json` 追加第 14 条「上游取用 / 不造轮子」，`version: 4`；`evals/README.md` 同步；
+- **规范页**：`index.html` 落地章节提示上游取用与边界，版本号 v3.2。
+
+## v3.1（2027-01）
+
+- **致谢归类更正**：真实关系是**移动端工艺底线与 60fps 动效的理念启发**，且最初的需求就把 Stringers 的「去 AI 廉价感」列为参照。已在「致谢」与「开源对标」中改正，并补上仓库链接（`komako-workshop/stringers`，MIT）；
+- **反 AI 味底线纳入规范**：读其仓库 `skills/stringers/` 下的 `craft-floor.md` 并按「网页 + 安卓」改写，新增 `references/checklists.md › 反 AI 味底线`：真实内容（不编评分 / 用户数 / 销量，不造紧迫倒计时，不隐藏价格）、不用渐变文字 / 装饰性进度环 / 迷你趋势图 / 大数字盒凑版面、不为每一行贴彩色方块图标、不在标题上叠 kicker、不用皇冠 / 钻石 / 闪光贴纸暗示 Pro、不卡中卡；
+- **动效纪律补全**：读其 `motion.md`，在 `references/motion.md › 实现约束` 增「合成层与 60fps」「触觉只在原生」两条，并在 `DESIGN.md` 的 Style References 增 Stringers 一行；
+- **DESIGN.md**：Don'ts 追加 4 条（#26–#29），版本 `3.1.0`，Google lint 仍 0 error；
+- **评审与规范页**：`references/review.md` 增 `反 AI 味检查` 小节并在评审步骤加载该清单；`references/components.md › 列表与二级页头` 注明 `.sc-r-ico` 可选；`index.html` 修正 v3.0 遗漏的「四类曲线」→「三条曲线」，版本号 v3.1。
+
+## v3.0（2027-01）· 动效收敛与全面令牌化
+
+- **动效收敛**：曲线 5 → **3** 条（`standard` Fluent 2 / `emphasized` M3 / `spring` Open Props，逐条注明出处）、时长 8 → **5** 档（100 / 200 / 300 / 400 / 500ms，对齐 Fluent 2 与 M3 档位）；过冲只保留在 `spring`，峰值由 9.8% 降到 **6.5%**；
+- **令牌 77 → 74**：删 2 条曲线、3 条时长，新增 `--ui-fs-page`（23px）与 `--ui-fs-micro`（11px），字阶扩为 8 档；`html[data-bigfont]` 同步 8 个 `--ui-fs-*`；`DSType` 加 `page` / `micro`，`DSMotion` 改为 3 曲线 5 时长；
+- **组件全面令牌化**：`soft-card.css` 的圆角、字号、间距、行高全部改为 `var(--ui-*)`（0 处绕过）；修复 `:focus-visible` 把任意组件焦点圆角压成 6px 的 bug；底栏 62 → **64px**、指示器 0.40s `standard`、胶囊圆角；主按钮胶囊、输入 `radius-md`、横幅 `radius-lg`、弹层顶角 28 与把手全圆、分段 / 开关补 48px 点击热区；
+- **新增 `scripts/check-css.mjs`**：扫描 `soft-card.css` 与 `examples/*.html`，拦截绕过令牌的圆角 / 字号 / 间距 / 颜色 / 时长 / 曲线 / `z-index` 字面量（含 7 项自测）；示例页同步令牌化；
+- **测试与用例**：`scripts/check-tokens.test.mjs`、`check-android.test.mjs` 更新，`node --test scripts/*.test.mjs` 共 24 项；`evals/cases.json` 加第 13 条动效收敛用例；
+- **文档同步**：规范页 `index.html`（v3.0，曲线 / 时长表、字阶、组件活样例）、`references/` 全部分册、`DESIGN.md`（Google lint 0 error，74 令牌）、README（含「开源对标」与「致谢」）/ SKILL / AGENTS / evals。
+
+## v2.0（2027-01）· 网页 + 安卓双端
+
+- **网页 + 安卓双端**：新增 `references/platforms.md`（8 场景差异矩阵）、`references/android.md`（WebView 壳配置清单、返回键约定、最小壳代码、Compose 对照、验收清单）、`references/prompts.md`（网页端 / 安卓端提示词模板）；
+- **令牌扩容 56 → 77**：新增遮罩 `--ui-overlay`、5 条缓动曲线 `--ui-ease-*`、8 档时长 `--ui-dur-*`、7 档层级 `--ui-z-*`；`soft-card.css` 中写死的曲线、时长、`z-index` 全部改为令牌引用；
+- **安卓令牌映射**：新增 `android/DSTheme.kt`（Compose）与 `scripts/check-android.mjs`（6 项一致性校验 + 自测），改令牌必须两端同步；
+- **Google DESIGN.md 兼容入口**：新增 `DESIGN.md`，`npx @google/design.md lint` 0 error，可 export；
+- **规范页升 12 章**：新增第 12 章「网页与安卓」，顶栏加锚点，版本号 v2.0；
+- **技能入口升级**：`SKILL.md` 增 Android / Prompt 模式、对齐平台差异与安卓红线；`evals/cases.json` 加 2 条安卓用例；README / AGENTS 同步改动约定。
+
+## v1.1（2027-01）
+
+- 新增 `SKILL.md`、`AGENTS.md`、`references/`（9 篇）、`soft-card.css`、`examples/example.html`、`evals/`、三个校验脚本与测试；
+- 修正对比度：`--ui-ink-3` 浅色 `#7C8880 → #67736C`、深色 `#7C8882 → #8B9690`；`--ui-primary-strong` 浅色 `#1F8A64 → #187654`；`--ui-focus` 同步为 `#187654`；`--ui-heat-4` 浅色改为主色深档 `#187654`，深色 `--ui-heat-3` 调为 `#35795B`；新增 `--ui-knob`（开关圆点）；
+- 规范页新增第 11 章「评审」，顶栏加锚点；落地节补脚本与清单；`index.html` 内联令牌补齐字阶与大字块，与 `tokens.css` 逐条一致。
