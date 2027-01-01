@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`；v4.1 接入同作者自产上游 Vela UI（MIT 可商用）的结构与工程纪律，新增核心组件 `.sc-theme-toggle` / `.sc-toast-stack`，补入 JS 计时跟令牌、WebView rAF 时钟分叉、减弱动态双保险与预设层协议门禁。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`；v4.1 接入同作者自产上游 Vela UI（MIT 可商用）的结构与工程纪律，新增核心组件 `.sc-theme-toggle` / `.sc-toast-stack`，补入 JS 计时跟令牌、WebView rAF 时钟分叉、减弱动态双保险与预设层协议门禁；v4.2 主色由翡翠绿换为雾靛蓝（54 对对比度全部重算），并新增「应用启动图标」规范：图标一律「中性浅底 + 主色图形」，禁止主色满铺当图标底，AI 打包 app 时照配方出 adaptive icon 与 PWA maskable 图标。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.1**（2027-01）
+- 当前版本：**v4.2**（2027-01）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`；表现层展台：`showcase.html`（显式启用 `data-surface="expressive"`，含现成组件实机）
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -59,11 +59,11 @@
 
    | 令牌 | 浅色默认 | 深色默认 | 用途 |
    |---|---|---|---|
-   | `--ui-primary` | `#2E9E77` | `#4FC495` | 图形、图标、装饰 |
-   | `--ui-primary-strong` | `#187654` | `#4FC495` | 正文级文字、主按钮底 |
-   | `--ui-primary-2` | `#67C7A0` | `#7FD9B3` | 渐变、次级图形 |
-   | `--ui-primary-soft` | `#E4F4EC` | `#1C3A2F` | 选中态浅底、标签底 |
-   | `--ui-on-primary` | `#FFFFFF` | `#08130E` | 主色上的文字 |
+   | `--ui-primary` | `#3E7CB1` | `#8CBCDF` | 图形、图标、装饰 |
+   | `--ui-primary-strong` | `#2A5D8F` | `#8CBCDF` | 正文级文字、主按钮底 |
+   | `--ui-primary-2` | `#7FA9D1` | `#A9CFE9` | 渐变、次级图形 |
+   | `--ui-primary-soft` | `#E3EDF6` | `#1C2C3A` | 选中态浅底、标签底 |
+   | `--ui-on-primary` | `#FFFFFF` | `#0A1420` | 主色上的文字 |
 
    改完跑 `node scripts/contrast.mjs tokens.css`（或 `--fg … --bg …` 单查）。
 3. **拼三件套** — 页面 = 大标题页头（`.sc-head`）+ 28 圆角卡片（`.sc-card`）+ 底部悬浮胶囊（`.sc-tabbar`，高 64、胶囊圆角）；其余组件按 `references/components.md` 用 `.sc-*` 类。整页骨架照抄 `examples/example.html`。
@@ -111,7 +111,7 @@
 
 ```bash
 node scripts/contrast.mjs                      # tokens.css 全部配对（54 对）
-node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
+node scripts/contrast.mjs --fg "#2A5D8F" --bg "#FFFFFF"
 node scripts/check-tokens.mjs                  # tokens.css ↔ index.html ↔ tokens.md
 node scripts/check-android.mjs                 # tokens.css ↔ android/DSTheme.kt
 node scripts/check-css.mjs                     # soft-card.css 与示例页令牌化（无字面量）
@@ -129,13 +129,19 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 
 `main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不想频繁发版，就把改动留在分支上**：推分支不会更新线上页面；攒够一版、全量校验通过，再推 `main` 发版。
 
-1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.1`（一版一条）。
-2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.1`），可当远端备份；推分支不影响线上。
+1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.2`（一版一条）。
+2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.2`），可当远端备份；推分支不影响线上。
 3. 发版前：跑完上面的全部自检命令（含两个 Google lint），全绿。
 4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。推送后 1–2 分钟 Pages 自动重建上线。
-5. 收尾：`git tag v4.1 && git push origin v4.1`；分支可留可删。
+5. 收尾：`git tag v4.2 && git push origin v4.2`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v4.2 改了什么
+
+- **主色换为雾靛蓝**：`primary #3E7CB1` / `primary-strong #2A5D8F` / `primary-2 #7FA9D1` / `primary-soft #E3EDF6`，深色 `#8CBCDF` 一系；`--ui-heat-0..4`、`--ui-focus`、`android/DSTheme.kt`、`index.html`（含 `#tokenCode` 零漂移）与全部文档示例同步替换；54 对对比度全部重算通过（如 `primary-strong`/`surface` 6.86:1、`on-primary`/`primary-strong` 6.86:1），金色 / 警示 / 信息等语义色不变；
+- **新增「应用启动图标」规范**（`DESIGN.md › App Icon`）：启动图标不是 UI 的一角，**禁止 `primary` 满铺当底色**——一律「中性浅底（`--ui-bg` / `--ui-bg-soft`）+ `primary-strong` 单色图形」，可选「卡上卡」层次；Android adaptive icon（background / foreground / monochrome、day-night 两套）与 PWA maskable（图形 60–70%）给出具体配方；`references/android.md` 新增落地表与验收项、`references/platforms.md` 补 PWA 条目、`SKILL.md` 加路由与触发词；
+- **版本**：`README` / `index.html` / `showcase.html` v4.2，`DESIGN.md` `4.2.0`。
 
 ## v4.1 改了什么
 

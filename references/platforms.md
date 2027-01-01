@@ -27,6 +27,7 @@
 - 缩放：不设 `user-scalable=no`，200% 缩放仍可用。
 - `prefers-color-scheme` 默认跟随系统，用户手动切换后以 `data-theme` 覆盖。
 - 桌面宽屏 > 520px 时内容列居中，不额外加侧栏或顶栏。
+- PWA 启动图标按 `DESIGN.md › App Icon` 配方：`--ui-bg` 中性底 + `--ui-primary-strong` 单色图形，512×512 附 `maskable` 版本（图形占 60–70%）；不用主色满铺底。
 
 ## 安卓端专有
 

@@ -9,16 +9,16 @@
   --ui-ink:#151916; --ui-ink-2:#4B574F; --ui-ink-3:#67736C;
 
   /* 可替换主色：只改这 5 项 */
-  --ui-primary:#2E9E77; --ui-primary-2:#67C7A0;
-  --ui-primary-strong:#187654; --ui-primary-soft:#E4F4EC; --ui-on-primary:#FFFFFF;
+  --ui-primary:#3E7CB1; --ui-primary-2:#7FA9D1;
+  --ui-primary-strong:#2A5D8F; --ui-primary-soft:#E3EDF6; --ui-on-primary:#FFFFFF;
 
   --ui-gold:#C69B52; --ui-gold-ink:#82612B;
   --ui-warn:#C9715B; --ui-warn-ink:#A34B35;
-  --ui-info:#3E6F82; --ui-focus:#187654;
+  --ui-info:#3E6F82; --ui-focus:#2A5D8F;
 
   /* 强度色阶 0–4 + 警示浅底 */
-  --ui-heat-0:#EEF2EF; --ui-heat-1:#D5EEE1; --ui-heat-2:#A8E0C5;
-  --ui-heat-3:#66C299; --ui-heat-4:#187654;
+  --ui-heat-0:#EEF1F4; --ui-heat-1:#D7E4EF; --ui-heat-2:#B3CCE2;
+  --ui-heat-3:#7FA9D1; --ui-heat-4:#2A5D8F;
   --ui-alert-soft:#F4DFD9; --ui-alert-ink:#A34B35;
 
   /* 间距 · 4px 网格 */
@@ -66,15 +66,15 @@
   --ui-line:#2A302D; --ui-line-strong:#363E3A;
   --ui-ink:#F0F2F1; --ui-ink-2:#A7B2AC; --ui-ink-3:#8B9690;
 
-  --ui-primary:#4FC495; --ui-primary-2:#7FD9B3;
-  --ui-primary-strong:#4FC495; --ui-primary-soft:#1C3A2F; --ui-on-primary:#08130E;
+  --ui-primary:#8CBCDF; --ui-primary-2:#A9CFE9;
+  --ui-primary-strong:#8CBCDF; --ui-primary-soft:#1C2C3A; --ui-on-primary:#0A1420;
 
   --ui-gold:#D8B475; --ui-gold-ink:#D8B475;
   --ui-warn:#E08B76; --ui-warn-ink:#E08B76;
-  --ui-info:#82BCCD; --ui-focus:#7FD9B3;
+  --ui-info:#82BCCD; --ui-focus:#A9CFE9;
 
-  --ui-heat-0:#222724; --ui-heat-1:#273D33; --ui-heat-2:#2F5C48;
-  --ui-heat-3:#35795B; --ui-heat-4:#4FC495;
+  --ui-heat-0:#20242A; --ui-heat-1:#263442; --ui-heat-2:#2E4860;
+  --ui-heat-3:#3E6C95; --ui-heat-4:#8CBCDF;
   --ui-alert-soft:#4C312C; --ui-alert-ink:#E89A86;
 
   --ui-knob:#FFFFFF;

@@ -28,7 +28,7 @@ test('令牌引用与白名单值不会被拦截', () => {
 });
 
 test('写死颜色会被拦截', () => {
-  const hits = scan('.a{color:#187654;background:rgba(16,20,26,.38);border-color:hsl(0 0% 0%)}');
+  const hits = scan('.a{color:#2A5D8F;background:rgba(16,20,26,.38);border-color:hsl(0 0% 0%)}');
   assert.equal(hits.length, 3);
   assert.ok(hits.every((h) => h.startsWith('color')));
 });

@@ -3,8 +3,8 @@ version: alpha
 name: Soft Card Expressive
 description: "柔和卡片表现层（Expressive Tier）子规范：显式启用、有因果的炫酷；舞台与令牌独立于核心层，现成动效组件取自上游库并保留各自许可。"
 colors:
-  primary: "#2E9E77"
-  primary-strong: "#187654"
+  primary: "#3E7CB1"
+  primary-strong: "#2A5D8F"
   ink: "#151916"
   surface: "#FFFFFF"
   bg: "#F4F6F5"

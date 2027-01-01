@@ -13,12 +13,12 @@ test('黑白对比度为 21', () => {
 });
 
 test('同色对比度为 1', () => {
-  assert.equal(contrast('#187654', '#187654'), 1);
+  assert.equal(contrast('#2A5D8F', '#2A5D8F'), 1);
 });
 
 test('解析 #rgb 与 #rrggbb', () => {
   assert.deepEqual(parseColor('#abc'), { r: 170, g: 187, b: 204 });
-  assert.deepEqual(parseColor('#187654'), { r: 24, g: 118, b: 84 });
+  assert.deepEqual(parseColor('#2A5D8F'), { r: 42, g: 93, b: 143 });
 });
 
 test('不识别颜色会抛错', () => {
@@ -30,8 +30,8 @@ test('tokens.css 可解析出浅色与深色全部配对令牌', () => {
   for (const theme of ['light', 'dark']) {
     assert.ok(Object.keys(tokens[theme]).length > 15, `${theme} 令牌过少`);
   }
-  assert.equal(tokens.light['--ui-primary-strong'], '#187654');
-  assert.equal(tokens.dark['--ui-primary'], '#4FC495');
+  assert.equal(tokens.light['--ui-primary-strong'], '#2A5D8F');
+  assert.equal(tokens.dark['--ui-primary'], '#8CBCDF');
 });
 
 test('当前 tokens.css 的全部配对通过', () => {

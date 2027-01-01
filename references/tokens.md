@@ -23,22 +23,22 @@
 | `--ui-ink` | `#151916` | `#F0F2F1` | 标题、正文、主数字 |
 | `--ui-ink-2` | `#4B574F` | `#A7B2AC` | 正文说明、次按钮文字 |
 | `--ui-ink-3` | `#67736C` | `#8B9690` | 副标题、角标、未选中项、占位符 |
-| `--ui-primary` | `#2E9E77` | `#4FC495` | 图形、图标、装饰（不承载正文） |
-| `--ui-primary-2` | `#67C7A0` | `#7FD9B3` | 渐变、图表次级、焦点底 |
-| `--ui-primary-strong` | `#187654` | `#4FC495` | 主色文字、主按钮底、选中标签底 |
-| `--ui-primary-soft` | `#E4F4EC` | `#1C3A2F` | 选中态浅底、图标底、横幅底 |
-| `--ui-on-primary` | `#FFFFFF` | `#08130E` | 主色底上的文字 |
+| `--ui-primary` | `#3E7CB1` | `#8CBCDF` | 图形、图标、装饰（不承载正文） |
+| `--ui-primary-2` | `#7FA9D1` | `#A9CFE9` | 渐变、图表次级、焦点底 |
+| `--ui-primary-strong` | `#2A5D8F` | `#8CBCDF` | 主色文字、主按钮底、选中标签底 |
+| `--ui-primary-soft` | `#E3EDF6` | `#1C2C3A` | 选中态浅底、图标底、横幅底 |
+| `--ui-on-primary` | `#FFFFFF` | `#0A1420` | 主色底上的文字 |
 | `--ui-gold` | `#C69B52` | `#D8B475` | 荣誉、会员、提示图形 |
 | `--ui-gold-ink` | `#82612B` | `#D8B475` | 金色文字 |
 | `--ui-warn` | `#C9715B` | `#E08B76` | 警示图形、图标 |
 | `--ui-warn-ink` | `#A34B35` | `#E08B76` | 警示文字 |
 | `--ui-info` | `#3E6F82` | `#82BCCD` | 中性提示、第三方标识 |
-| `--ui-focus` | `#187654` | `#7FD9B3` | 焦点环、输入聚焦描边 |
-| `--ui-heat-0` | `#EEF2EF` | `#222724` | 强度色阶 0（空） |
-| `--ui-heat-1` | `#D5EEE1` | `#273D33` | 强度色阶 1 |
-| `--ui-heat-2` | `#A8E0C5` | `#2F5C48` | 强度色阶 2 |
-| `--ui-heat-3` | `#66C299` | `#35795B` | 强度色阶 3 |
-| `--ui-heat-4` | `#187654` | `#4FC495` | 强度色阶 4（满），与 `primary-strong` 同值 |
+| `--ui-focus` | `#2A5D8F` | `#A9CFE9` | 焦点环、输入聚焦描边 |
+| `--ui-heat-0` | `#EEF1F4` | `#20242A` | 强度色阶 0（空） |
+| `--ui-heat-1` | `#D7E4EF` | `#263442` | 强度色阶 1 |
+| `--ui-heat-2` | `#B3CCE2` | `#2E4860` | 强度色阶 2 |
+| `--ui-heat-3` | `#7FA9D1` | `#3E6C95` | 强度色阶 3 |
+| `--ui-heat-4` | `#2A5D8F` | `#8CBCDF` | 强度色阶 4（满），与 `primary-strong` 同值 |
 | `--ui-alert-soft` | `#F4DFD9` | `#4C312C` | 异常、失败、错误的浅底 |
 | `--ui-alert-ink` | `#A34B35` | `#E89A86` | 异常、失败、错误的文字 |
 | `--ui-knob` | `#FFFFFF` | `#FFFFFF` | 开关圆点等中性小件 |
@@ -47,7 +47,7 @@
 规则：
 
 - 颜色一律写 `var(--ui-*)`，组件和页面样式不出现 hex / rgb / hsl 字面量。工具类阴影允许用 `color-mix` 从令牌派生。
-- 主色只有一组：`primary`（图形）→ `primary-strong`（文字/按钮）→ `primary-soft`（底）。不要在 `primary` 上放 15px 正文：浅色下仅 3.35:1（推导，见下）。
+- 主色只有一组：`primary`（图形）→ `primary-strong`（文字/按钮）→ `primary-soft`（底）。不要在 `primary` 上放 15px 正文：浅色下仅 4.45:1（推导，见下）。
 - `heat-*` 只表示数量/程度；失败和异常走 `alert-soft` + `alert-ink`，不用色阶或纯红表达。
 - 遮罩只走 `--ui-overlay`（浅色 38% 墨、深色 55% 黑）；弹层内文字与按钮仍用表面令牌，不要为遮罩单独写半透明色。
 - 深色主题只换令牌，不重写组件样式；深色主色提亮，`on-primary` 改为深墨。
@@ -62,7 +62,7 @@
 | `--ui-primary-strong` | 主色文字、主按钮底 | 浅色：与 `surface`、`primary-soft`、`surface-muted` 均 ≥ 4.5:1，且 `on-primary`（白）≥ 4.5:1；深色：同上 |
 | `--ui-primary-2` | 渐变、图表次级 | 比 `primary` 亮一档，不要求文字对比 |
 | `--ui-primary-soft` | 选中底、图标底、横幅底 | 与 `primary-strong` 文字 ≥ 4.5:1（浅色需很浅，深色需很暗） |
-| `--ui-on-primary` | 主色底上的文字 | 浅色通常 `#FFFFFF`，深色取深墨（如 `#08130E`） |
+| `--ui-on-primary` | 主色底上的文字 | 浅色通常 `#FFFFFF`，深色取深墨（如 `#0A1420`） |
 
 同时更新 `--ui-focus`（深色可同 `primary-2`）和 `--ui-heat-*`、`--ui-gold`、`--ui-warn`、`--ui-info` 的对应档，并把新色值同步进 `android/DSTheme.kt`（深浅两套），再跑：
 
@@ -169,8 +169,8 @@ node scripts/check-android.mjs
 | `ink` / `surface` | 17.76 / 14.98 |
 | `ink-2` / `surface` | 7.57 / 7.71 |
 | `ink-3` / `surface-muted` | 4.51 / 4.90 |
-| `primary-strong` / `surface` | 5.59 / 7.75 |
-| `primary-strong` / `primary-soft` | 4.91 / 5.70 |
-| `on-primary` / `primary-strong` | 5.59 / 8.71 |
+| `primary-strong` / `surface` | 6.86 / 8.32 |
+| `primary-strong` / `primary-soft` | 5.79 / 7.05 |
+| `on-primary` / `primary-strong` | 6.86 / 9.15 |
 | `alert-ink` / `alert-soft` | 4.54 / 5.27 |
-| `primary` / `surface`（图形） | 3.35 / 7.75 |
+| `primary` / `surface`（图形） | 4.45 / 8.32 |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v4.1</title>
+<title>通用设计规范 · 柔和卡片风格 v4.2</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -20,16 +20,16 @@
   --ui-ink:#151916; --ui-ink-2:#4B574F; --ui-ink-3:#67736C;
 
   /* 可替换主色：只改这 5 项，整站语义自动跟随 */
-  --ui-primary:#2E9E77; --ui-primary-2:#67C7A0;
-  --ui-primary-strong:#187654; --ui-primary-soft:#E4F4EC; --ui-on-primary:#FFFFFF;
+  --ui-primary:#3E7CB1; --ui-primary-2:#7FA9D1;
+  --ui-primary-strong:#2A5D8F; --ui-primary-soft:#E3EDF6; --ui-on-primary:#FFFFFF;
 
   --ui-gold:#C69B52; --ui-gold-ink:#82612B;
   --ui-warn:#C9715B; --ui-warn-ink:#A34B35;
-  --ui-info:#3E6F82; --ui-focus:#187654;
+  --ui-info:#3E6F82; --ui-focus:#2A5D8F;
 
   /* 强度色阶 0–4 + 警示浅底 */
-  --ui-heat-0:#EEF2EF; --ui-heat-1:#D5EEE1; --ui-heat-2:#A8E0C5;
-  --ui-heat-3:#66C299; --ui-heat-4:#187654;
+  --ui-heat-0:#EEF1F4; --ui-heat-1:#D7E4EF; --ui-heat-2:#B3CCE2;
+  --ui-heat-3:#7FA9D1; --ui-heat-4:#2A5D8F;
   --ui-alert-soft:#F4DFD9; --ui-alert-ink:#A34B35;
 
   /* 间距 · 4px 网格 */
@@ -75,15 +75,15 @@
   --ui-line:#2A302D; --ui-line-strong:#363E3A;
   --ui-ink:#F0F2F1; --ui-ink-2:#A7B2AC; --ui-ink-3:#8B9690;
 
-  --ui-primary:#4FC495; --ui-primary-2:#7FD9B3;
-  --ui-primary-strong:#4FC495; --ui-primary-soft:#1C3A2F; --ui-on-primary:#08130E;
+  --ui-primary:#8CBCDF; --ui-primary-2:#A9CFE9;
+  --ui-primary-strong:#8CBCDF; --ui-primary-soft:#1C2C3A; --ui-on-primary:#0A1420;
 
   --ui-gold:#D8B475; --ui-gold-ink:#D8B475;
   --ui-warn:#E08B76; --ui-warn-ink:#E08B76;
-  --ui-info:#82BCCD; --ui-focus:#7FD9B3;
+  --ui-info:#82BCCD; --ui-focus:#A9CFE9;
 
-  --ui-heat-0:#222724; --ui-heat-1:#273D33; --ui-heat-2:#2F5C48;
-  --ui-heat-3:#35795B; --ui-heat-4:#4FC495;
+  --ui-heat-0:#20242A; --ui-heat-1:#263442; --ui-heat-2:#2E4860;
+  --ui-heat-3:#3E6C95; --ui-heat-4:#8CBCDF;
   --ui-alert-soft:#4C312C; --ui-alert-ink:#E89A86;
 
   --ui-knob:#FFFFFF;
@@ -394,7 +394,7 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v4.1</span>
+  <span class="ver">v4.2</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -846,8 +846,8 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
         <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.9;color:var(--ui-ink-2)">
           <li>背景 <b>#0F1210</b> 带绿调的墨黑，不是纯黑</li>
           <li>卡片 <b>#1A1E1C</b>，仅比底亮一档，靠阴影分层</li>
-          <li>主色提亮为 <b>#4FC495</b>，主色上的文字改为深墨色</li>
-          <li>柔底变 <b>#1C3A2F</b>，选中态保持低饱和</li>
+          <li>主色提亮为 <b>#8CBCDF</b>，主色上的文字改为深墨色</li>
+          <li>柔底变 <b>#1C2C3A</b>，选中态保持低饱和</li>
           <li>用 <code style="font-family:var(--ui-font-mono);font-size:11px">data-theme</code> 切换令牌，不单独重写组件样式</li>
         </ul>
       </div>
@@ -929,16 +929,16 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
   --ui-ink:#151916; --ui-ink-2:#4B574F; --ui-ink-3:#67736C;
 
   /* 可替换主色：只改这 5 项 */
-  --ui-primary:#2E9E77; --ui-primary-2:#67C7A0;
-  --ui-primary-strong:#187654; --ui-primary-soft:#E4F4EC; --ui-on-primary:#FFFFFF;
+  --ui-primary:#3E7CB1; --ui-primary-2:#7FA9D1;
+  --ui-primary-strong:#2A5D8F; --ui-primary-soft:#E3EDF6; --ui-on-primary:#FFFFFF;
 
   --ui-gold:#C69B52; --ui-gold-ink:#82612B;
   --ui-warn:#C9715B; --ui-warn-ink:#A34B35;
-  --ui-info:#3E6F82; --ui-focus:#187654;
+  --ui-info:#3E6F82; --ui-focus:#2A5D8F;
 
   /* 强度色阶 0–4 + 警示浅底 */
-  --ui-heat-0:#EEF2EF; --ui-heat-1:#D5EEE1; --ui-heat-2:#A8E0C5;
-  --ui-heat-3:#66C299; --ui-heat-4:#187654;
+  --ui-heat-0:#EEF1F4; --ui-heat-1:#D7E4EF; --ui-heat-2:#B3CCE2;
+  --ui-heat-3:#7FA9D1; --ui-heat-4:#2A5D8F;
   --ui-alert-soft:#F4DFD9; --ui-alert-ink:#A34B35;
 
   /* 间距 · 4px 网格 */
@@ -986,15 +986,15 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
   --ui-line:#2A302D; --ui-line-strong:#363E3A;
   --ui-ink:#F0F2F1; --ui-ink-2:#A7B2AC; --ui-ink-3:#8B9690;
 
-  --ui-primary:#4FC495; --ui-primary-2:#7FD9B3;
-  --ui-primary-strong:#4FC495; --ui-primary-soft:#1C3A2F; --ui-on-primary:#08130E;
+  --ui-primary:#8CBCDF; --ui-primary-2:#A9CFE9;
+  --ui-primary-strong:#8CBCDF; --ui-primary-soft:#1C2C3A; --ui-on-primary:#0A1420;
 
   --ui-gold:#D8B475; --ui-gold-ink:#D8B475;
   --ui-warn:#E08B76; --ui-warn-ink:#E08B76;
-  --ui-info:#82BCCD; --ui-focus:#7FD9B3;
+  --ui-info:#82BCCD; --ui-focus:#A9CFE9;
 
-  --ui-heat-0:#222724; --ui-heat-1:#273D33; --ui-heat-2:#2F5C48;
-  --ui-heat-3:#35795B; --ui-heat-4:#4FC495;
+  --ui-heat-0:#20242A; --ui-heat-1:#263442; --ui-heat-2:#2E4860;
+  --ui-heat-3:#3E6C95; --ui-heat-4:#8CBCDF;
   --ui-alert-soft:#4C312C; --ui-alert-ink:#E89A86;
 
   --ui-knob:#FFFFFF;
@@ -1168,7 +1168,7 @@ node scripts/audit.mjs 页面</pre>
   </section>
 
   <footer>
-    <b>柔和卡片 · 通用设计规范 v4.1</b>
+    <b>柔和卡片 · 通用设计规范 v4.2</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>

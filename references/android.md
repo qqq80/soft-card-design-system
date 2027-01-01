@@ -162,6 +162,19 @@ class MainActivity : ComponentActivity() {
 | 动效 | `tween(DSMotion.base, easing = DSMotion.easeStandard)`；长位移用 `DSMotion.slow + easeEmphasized`；回弹用 `DSMotion.slow + easeSpring`；系统「移除动画」开启时直接切到终态 |
 | 大字 | 读 `LocalDensity.current.fontScale`；≥ 1.15 时字号乘 1.15（对应 `data-bigfont`），圆角、间距、底栏高度不变 |
 
+## 启动图标（adaptive icon）
+
+按 `DESIGN.md › App Icon` 配方落地，**禁止拿 `primaryStrong` 满铺当背景层**：
+
+| 层 | 值 |
+|---|---|
+| `ic_launcher_background` | `#F4F6F5`（`values-night`：`#0F1210`） |
+| `ic_launcher_foreground` | 单色矢量，`primaryStrong`（浅 `#2A5D8F` / night `#8CBCDF`），本体居中占约 60%，四周留 safe zone |
+| `ic_launcher_monochrome` | 与 foreground 同一矢量，交给系统主题着色 |
+
+- 图形风格：粗线条、圆角端点、单一符号 / 首字母；不加渐变、阴影与第二色。
+- day / night 两套资源都要出；深色模式桌面不应出现刺眼白块或大片主色。
+
 ## 验收清单
 
 - [ ] 返回键逐层返回：全屏查看层 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签 → 一级首页才退出；`window.dsBack()` 是唯一入口，没有自定义接口名；每个可打开叠层都实测过一次返回
@@ -172,4 +185,5 @@ class MainActivity : ComponentActivity() {
 - [ ] 键盘弹起时输入框可见，提交按钮不被遮住
 - [ ] 无边缘光晕；双指无法缩放页面；`localStorage` 可持久化
 - [ ] 点击热区 ≥ 44px，主要操作 ≥ 48px；TalkBack 能读出图标按钮名称
+- [ ] 启动图标为「浅底 + 主色图形」：background 用 `#F4F6F5` / `#0F1210`，foreground 单色主色；无主色满铺底（见 `DESIGN.md › App Icon`）
 - [ ] `node scripts/audit.mjs` 对页面 HTML 无 P0；`node scripts/check-android.mjs` 通过（用了 Compose 令牌时）

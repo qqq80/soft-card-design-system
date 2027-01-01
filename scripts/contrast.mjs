@@ -4,7 +4,7 @@
  *
  * 用法：
  *   node scripts/contrast.mjs [tokens.css] [--json]
- *   node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF" [--min 4.5]
+ *   node scripts/contrast.mjs --fg "#2A5D8F" --bg "#FFFFFF" [--min 4.5]
  *
  * 不带参数时读取仓库根目录的 tokens.css，检查浅色与深色两套令牌里
  * 规范依赖的全部文字 / 图形配对。任一项不达下限，退出码为 1。

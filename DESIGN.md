@@ -32,11 +32,11 @@ description: "网页与安卓共用的柔和卡片设计系统：暖灰底、纯
 
 **主色五件套**（换主色只改这 5 个）
 
-- `primary`：图形、图标、装饰、开关轨道（浅色下对白底 3.35:1，**不承载正文**）。
-- `primary-strong`：主色文字、主按钮底、选中标签底（对 `surface` 5.59:1）。
+- `primary`：图形、图标、装饰、开关轨道（浅色下对白底 4.45:1，**不承载正文**）。
+- `primary-strong`：主色文字、主按钮底、选中标签底（对 `surface` 6.86:1）。
 - `primary-2`：渐变起点、焦点外框、图表次级。
-- `primary-soft`：选中底、图标底、横幅底（与 `primary-strong` 文字 4.91:1）。
-- `on-primary`：主色底上的文字（浅色 `#FFFFFF`，深色取深墨 `#08130E`）。
+- `primary-soft`：选中底、图标底、横幅底（与 `primary-strong` 文字 5.79:1）。
+- `on-primary`：主色底上的文字（浅色 `#FFFFFF`，深色取深墨 `#0A1420`）。
 
 **状态色分工**：`gold` / `gold-ink` 只做荣誉与提示；`warn` / `warn-ink` 与 `alert-soft` / `alert-ink` 只做警示、失败、错误；`info` 只做中性提示；`heat-0…4` 只表示数量 / 程度（0 空 → 4 满，`heat-4` 与 `primary-strong` 同值）。状态色不得当装饰色，也不得作为第二个品牌色。
 
@@ -44,7 +44,7 @@ description: "网页与安卓共用的柔和卡片设计系统：暖灰底、纯
 
 **遮罩**：`overlay` 浅色 `rgba(16,20,26,.38)`、深色 `rgba(0,0,0,.55)`，只用于弹层 / 二级页遮罩，可叠 `backdrop-filter: blur(8px)`；不用于卡片或正文。
 
-**深色策略**：表面是带绿相的墨色而不是纯黑（页面 `#0F1210`、卡片 `#1A1E1C`）；主色提亮（`#4FC495`），`on-primary` 反转为深墨；层级靠底色差与加深的阴影，不靠描边。
+**深色策略**：表面是带绿相的墨色而不是纯黑（页面 `#0F1210`、卡片 `#1A1E1C`）；主色提亮（`#8CBCDF`），`on-primary` 反转为深墨；层级靠底色差与加深的阴影，不靠描边。
 
 ```yaml
 colors:
@@ -58,22 +58,22 @@ colors:
   ink: "#151916"              # 标题、正文、主数字
   ink-2: "#4B574F"            # 正文说明、次按钮文字
   ink-3: "#67736C"            # 副标题、角标、未选中项、占位符
-  primary: "#2E9E77"          # 图形、图标、装饰（不承载正文）
-  primary-2: "#67C7A0"        # 渐变、图表次级、焦点底
-  primary-strong: "#187654"   # 主色文字、主按钮底、选中标签底
-  primary-soft: "#E4F4EC"     # 选中态浅底、图标底、横幅底
+  primary: "#3E7CB1"          # 图形、图标、装饰（不承载正文）
+  primary-2: "#7FA9D1"        # 渐变、图表次级、焦点底
+  primary-strong: "#2A5D8F"   # 主色文字、主按钮底、选中标签底
+  primary-soft: "#E3EDF6"     # 选中态浅底、图标底、横幅底
   on-primary: "#FFFFFF"       # 主色底上的文字
   gold: "#C69B52"             # 荣誉、会员、提示图形
   gold-ink: "#82612B"         # 金色文字
   warn: "#C9715B"             # 警示图形、图标
   warn-ink: "#A34B35"         # 警示文字
   info: "#3E6F82"             # 中性提示
-  focus: "#187654"            # 焦点环、输入聚焦描边
-  heat-0: "#EEF2EF"           # 强度色阶 0（空）
-  heat-1: "#D5EEE1"           # 强度色阶 1
-  heat-2: "#A8E0C5"           # 强度色阶 2
-  heat-3: "#66C299"           # 强度色阶 3
-  heat-4: "#187654"           # 强度色阶 4（满）
+  focus: "#2A5D8F"            # 焦点环、输入聚焦描边
+  heat-0: "#EEF1F4"           # 强度色阶 0（空）
+  heat-1: "#D7E4EF"           # 强度色阶 1
+  heat-2: "#B3CCE2"           # 强度色阶 2
+  heat-3: "#7FA9D1"           # 强度色阶 3
+  heat-4: "#2A5D8F"           # 强度色阶 4（满）
   alert-soft: "#F4DFD9"       # 异常、失败、错误浅底
   alert-ink: "#A34B35"        # 异常、失败、错误文字
   knob: "#FFFFFF"             # 开关圆点等中性小件
@@ -90,22 +90,22 @@ colors:
     ink: "#F0F2F1"
     ink-2: "#A7B2AC"
     ink-3: "#8B9690"
-    primary: "#4FC495"
-    primary-2: "#7FD9B3"
-    primary-strong: "#4FC495"
-    primary-soft: "#1C3A2F"
-    on-primary: "#08130E"
+    primary: "#8CBCDF"
+    primary-2: "#A9CFE9"
+    primary-strong: "#8CBCDF"
+    primary-soft: "#1C2C3A"
+    on-primary: "#0A1420"
     gold: "#D8B475"
     gold-ink: "#D8B475"
     warn: "#E08B76"
     warn-ink: "#E08B76"
     info: "#82BCCD"
-    focus: "#7FD9B3"
-    heat-0: "#222724"
-    heat-1: "#273D33"
-    heat-2: "#2F5C48"
-    heat-3: "#35795B"
-    heat-4: "#4FC495"
+    focus: "#A9CFE9"
+    heat-0: "#20242A"
+    heat-1: "#263442"
+    heat-2: "#2E4860"
+    heat-3: "#3E6C95"
+    heat-4: "#8CBCDF"
     alert-soft: "#4C312C"
     alert-ink: "#E89A86"
     knob: "#FFFFFF"
@@ -265,6 +265,21 @@ rounded:
   lg: 28px
   full: 999px
 ```
+
+## App Icon（应用启动图标）
+
+**核心原则**：启动图标是品牌面，不是 UI 的一角——**不拿 `primary` 满铺当底色**。主色只出现在图形上，「浅底 + 主色图形」才与本规范「浅灰底 + 白卡 + 单一强调色点缀」的气质一致。AI 打包 / 生成图标时默认采用以下配方，不要把界面里的主按钮底当成图标底：
+
+| 层 | 配方 | 说明 |
+|---|---|---|
+| 底色 | `--ui-bg`（#F4F6F5，深色 #0F1210）或 `--ui-bg-soft`（#ECF1EE） | 禁止 `primary` / `primary-strong` 满铺；可带 1px `--ui-line` 描边 |
+| 图形 | `--ui-primary-strong`（#2A5D8F，深色 #8CBCDF）或 `--ui-primary` | 单色粗线条、圆角端点、简单符号 / 首字母，与 12px 图标底圆角呼应 |
+| 层次（可选） | `--ui-bg-soft` 垫底 + 白色 12px 圆角卡 + 主色图形 | 「卡上卡」，复刻组件层级，最像本规范 |
+
+- **禁止**：主色 / 渐变满铺底、彩色玻璃拟态、emoji 直接当图形、多色堆叠。
+- **Android adaptive icon**：`ic_launcher_background` 用 `#F4F6F5`（night `#0F1210`），`foreground` 与 `monochrome` 共用同一主色矢量图形，本体居中、缩进 safe zone（约 66/33%）；day / night 资源区分深浅。
+- **PWA**：manifest 图标同配方；512×512 必须附 `maskable` 版本，图形占 60–70%，四角留安全边。
+- 换主色后图标只跟着换 `primary-strong` / `primary` 两处，底色永远取中性 `bg` 系（见 `references/tokens.md › 换主色的算法`）。
 
 ## Motion & Micro-interaction
 
@@ -510,7 +525,7 @@ components:
 4. Don't 混用圆角：卡片 / 弹层 / 横幅 28、内嵌组件与输入 16、图标底 12、按钮 / 标签 / 底栏 999；不要出现 6 / 10 / 14 / 18 / 20 / 22 / 24 / 26 / 32 等自造值。
 5. Don't 用非 4px 网格的间距（5 / 6 / 10 / 13 / 14 / 18 / 22 / 26 / 30）；卡片间距固定 12，卡内 16 20。
 6. Don't 给卡片加 1px 描边、重投影，或在卡片里再嵌套一张卡片（改用 `surface-muted` 区块或分隔线）。
-7. Don't 在同一屏放两个 `.sc-btn-primary`；不要用 `primary`（中明度）当按钮底配白字（仅 3.35:1）。
+7. Don't 在同一屏放两个 `.sc-btn-primary`；不要用 `primary`（中明度）当按钮底配白字（仅 4.45:1，低于正文级 4.5:1）。
 8. Don't 用 `primary` 写正文，或用 `ink-3` 写长段说明；不透明度低于 60% 的颜色不得当文字色。
 9. Don't 用刺眼正红、感叹号、大叉渲染失败；错误用 `alert-soft` + `alert-ink` 写原因与下一步。
 10. Don't 做循环装饰动画（呼吸、漂浮、旋转光球）、错误抖动闪烁、倒数脉冲；加载指示除外且须受减弱动态控制。
@@ -625,4 +640,4 @@ components:
 7. **缺现成风格 / 动效 / 流程 / 设计 Skill**：先查 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers（`design-md/<brand>/DESIGN.md`、`stringers.io/styles|motion|flows|skills`），网页动效与交互细节查夏夏动效库（`catalog.json`、`notes/`、`zips/` 的 README 与提示词），可商用网页组件结构与工程门禁查 Vela UI（`r/index.json`、`scripts/check*.mjs`），网页成品微交互查 DawnUI（`dawnui.csuyincs.dpdns.org/components/`、只读 MCP；**PolyForm 非商业许可，核心层只借思路**）；核心层只抽参数与结构，映射到本文件令牌与红线，上游源码 / ZIP / 素材不入核心，商业项目不取用 DawnUI 实现。表现层（`data-surface="expressive"`）例外：可直接用 `expressive/vendor/` 隔离收录的现成组件（DawnUI 8 个仅非商业、夏夏 2 个 MIT），规则见 `DESIGN-EXPRESSIVE.md` 与 `THIRD-PARTY-NOTICES.md`。
 8. **JS 计时与减弱动态双保险**：JS 等待时长须读 `--ui-dur-*` 或由 `transitionend` 驱动，补间统一用 `performance.now()`，不与 rAF 回调时间戳混用（安卓 WebView 时钟起点不同会让动画停不下来）；令牌层兜底之外，独立组件 / 单文件 HTML 保留显式 `@media (prefers-reduced-motion: reduce)` 守卫与 JS 媒体查询，并提供 `html[data-motion="reduce"]` 手动 kill-switch。
 9. **仓库改动与发版**：改本仓库时先在分支（`feat/*`）提交与推送，不直接改 `main`；一版做完、校验全过再合入 `main` 发版（Pages 从 `main` 构建），只快进不强推，发版打 tag（见 `AGENTS.md › 分支与发布`）。
-10. **版本**：`4.1.0`（schema `alpha`）。表现层子规范见 `DESIGN-EXPRESSIVE.md`（独立 `--ex-*` 令牌，不改变本文件）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
+10. **版本**：`4.2.0`（schema `alpha`）。表现层子规范见 `DESIGN-EXPRESSIVE.md`（独立 `--ex-*` 令牌，不改变本文件）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。

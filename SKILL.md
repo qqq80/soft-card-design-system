@@ -1,6 +1,6 @@
 ---
 name: soft-card-design
-description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子。
+description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、启动图标、app 图标、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子。
 ---
 
 # Soft Card Design
@@ -19,6 +19,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | 接安卓 WebView 壳：返回键、安全区、字体缩放、深色同步 | Android | `references/platforms.md`、`references/android.md` |
 | 查代码 / CSS / 安卓页面哪里不合规、审计 | Audit | `references/audit.md`，运行 `node scripts/audit.mjs <文件...>` |
 | 换主色、加深色、接大字模式 | Restyle | `references/tokens.md › 换主色的算法`、`references/accessibility.md` |
+| 生成 / 评审启动图标、打包 app 图标 | Build / Review | `DESIGN.md › App Icon`、`references/android.md › 启动图标`（浅底 + 主色图形，禁止主色满铺） |
 | 要给 AI 写页面提示词 | Prompt | `references/prompts.md` |
 | 缺现成风格 / 动效 / 流程 / 设计 Skill，想找参考 | Upstream | `references/upstream.md`（Stringers 移动端、夏夏动效库网页动效、Vela UI 可商用组件结构与门禁、DawnUI 网页微交互〔非商业〕；核心层只取参数与结构，表现层可直用 vendor 现成组件） |
 | 做炫酷的演示 / 汇报 / 落地页 / 高光时刻，想开表现层 | Expressive | `DESIGN-EXPRESSIVE.md`、`references/expressive.md`（显式 `data-surface="expressive"`、`--ex-*` 令牌、现成组件展台与配方） |
@@ -54,7 +55,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `references/build.md` | 新建页面的 7 步与最小骨架、交付说明 |
 | `references/audit.md` | 代码审计项：规则、怎么找、怎么修 |
 | `references/checklists.md` | 做与不做 10 条、反 AI 味底线、上线前清单、六种组合验收 |
-| `scripts/contrast.mjs` | 校验浅 / 深 54 对对比度；也可单查一对：`--fg #187654 --bg #FFFFFF` |
+| `scripts/contrast.mjs` | 校验浅 / 深 54 对对比度；也可单查一对：`--fg #2A5D8F --bg #FFFFFF` |
 | `scripts/check-tokens.mjs` | 校验 `tokens.css`、`index.html` 内联 / `#tokenCode`、`references/tokens.md` 颜色表一致，且组件无写死颜色 |
 | `scripts/check-android.mjs` | 校验 `android/DSTheme.kt` 与 `tokens.css` 的颜色、间距、圆角、字号、动效逐条一致 |
 | `scripts/check-css.mjs` | 校验 `soft-card.css` 与 `examples/*.html` 不写死圆角、字号、间距、颜色、时长、曲线与 `z-index` |
@@ -70,7 +71,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 - **数值以 `tokens.css` 为准**。文档与代码冲突时，指出冲突并按 `tokens.css` 计算；不要发明令牌或圆角档位。安卓端数值以 `tokens.css` 为准、由 `android/DSTheme.kt` 映射。
 - **不造轮子**：核心层缺现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取（Stringers 移动端原生 / 风格 / 流程 / Skill，夏夏动效库网页动效，Vela UI 可商用组件结构与工程门禁，均 MIT；DawnUI 网页微交互为 PolyForm 非商业许可）；核心只取参数、结构与检查项，换成 `--ui-*` 令牌、3 曲线 5 时长后落地，不搬上游色板与源码。表现层不手搓微交互，直接用 `expressive/vendor/` 的现成组件（DawnUI 目录隔离、仅非商业；夏夏 MIT）。
 - **表现层只在显式开启时生效**：`<html data-surface="expressive">` + `--ex-*` 令牌（5 时长 / 3 曲线 / 错峰 70ms）；核心 `tokens.css` / `soft-card.css` 不引用 `--ex-*`、`expressive.css` 不覆盖 `--ui-*`；业务表单 / 列表 / 设置 / 结算保持核心层；同屏 2 个主动动效组件（演示页可 3 个）、一个 `.sc-btn-primary`；所有自绘动效可被 `prefers-reduced-motion` 关闭。
-- **对比度要算出来**：写进意见时带比值与算式（如 `#187654` on `#FFFFFF` = 5.59:1）。可以用 `node scripts/contrast.mjs --fg ... --bg ...`。
+- **对比度要算出来**：写进意见时带比值与算式（如 `#2A5D8F` on `#FFFFFF` = 6.86:1）。可以用 `node scripts/contrast.mjs --fg ... --bg ...`。
 - **每条意见四件套**：位置（文件行 / 选择器 / 屏内位置）、现象、证据（分册 › 标题，如 `references/review.md › 输出模板`，或计算）、修复（可直接抄的 CSS / 类名 / 数值）。
 - **规范没覆盖的**：明确说「规范未覆盖，以下是建议」，并说明它会成为新的建议项，不冒充条款。
 - **不做的范围**：不改用户业务逻辑、存储结构、数据流；只改视觉、交互与无障碍层。不整站重写——在现有代码上做最小可行修改。
@@ -97,7 +98,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 
 ```bash
 node scripts/contrast.mjs                       # 检查 tokens.css 全部配对（当前 54 对全过）
-node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
+node scripts/contrast.mjs --fg "#2A5D8F" --bg "#FFFFFF"
 node scripts/check-tokens.mjs                   # 令牌一致性（tokens.css ↔ index.html ↔ tokens.md）
 node scripts/check-android.mjs                  # 安卓映射一致性（tokens.css ↔ android/DSTheme.kt）
 node scripts/check-css.mjs                      # 组件与示例页无绕过令牌的字面量
