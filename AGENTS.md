@@ -9,7 +9,7 @@
 - 所有数值以 `tokens.css` 为准；对比度必须计算；不要发明令牌、圆角或曲线。
 - 安卓任务先读 `references/platforms.md` 与 `references/android.md`；改令牌后同步 `android/DSTheme.kt` 并跑 `node scripts/check-android.mjs`。
 - 安卓 WebView 壳任务（出包 / 改版页面）先读 `references/android.md › 返回键约定`：页面只暴露 `window.dsBack()`，按叠层逐级返回（灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签），一级首页才返回 `false`；改版重写页面不得删改这个入口。出包前跑 `node scripts/check-backkey.mjs <页面.html> --shell <壳源码>` 必须 0 条 P0，并逐层实测返回。
-- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`；核心层不 vendor 上游源码 / ZIP / 素材，不搬逐帧画布，商业项目不取用 DawnUI 实现；唯一例外是表现层 `expressive/vendor/` 的白名单现成组件（DawnUI 8 个隔离非商业、夏夏 2 个 MIT，保留许可）。
+- 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库，可商用网页组件结构与工程门禁查 Vela UI（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`，不搬上游色板与源码；核心层不 vendor 上游源码 / ZIP / 素材，不搬逐帧画布，商业项目不取用 DawnUI 实现；唯一例外是表现层 `expressive/vendor/` 的白名单现成组件（DawnUI 8 个隔离非商业、夏夏 2 个 MIT，保留许可）。
 
 ## 目录
 
@@ -30,7 +30,7 @@
 | `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion` + `DSExpressSpring`（Stringers 弹簧参数） |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的核心样板页 |
 | `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`） |
-| `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`audit.mjs` 与测试 |
+| `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`audit.mjs` 与测试 |
 | `evals/` | 20 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层用例 |
 
 ## 改动约定
@@ -46,6 +46,7 @@
    node scripts/check-tokens.mjs
    node scripts/check-android.mjs
    node scripts/check-css.mjs
+   node scripts/check-presets.mjs
    node scripts/check-expressive.mjs
    node scripts/check-refs.mjs
    node --test scripts/*.test.mjs
@@ -62,7 +63,7 @@
 
 1. **开分支**：从最新 `main` 切出，一版一条（如 `feat/v3.4`）。切之前同步本地 `main`：不在 `main` 分支时跑 `git fetch origin main:main`，再 `git switch -c feat/v3.4`。
 2. **开发中**：在分支上随时 commit / push（`git push -u origin feat/v3.4`）。推分支**不会**更新线上页面，可放心把分支推送当远端备份，也可在分支上强推整理提交。
-3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），全绿才继续。
+3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-presets` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），全绿才继续。
 4. **合入 `main`**：个人项目直接快进 `git push origin HEAD:main`，或开 PR 合并；**禁止强推 `main`**。推上去即发版，Actions 完成后 1–2 分钟 GitHub Pages 自动重建上线。
 5. **收尾**：打标签 `git tag vX.Y && git push origin vX.Y`；分支可留可删；顺手把本地 `main` 指到最新（`git branch -f main HEAD`，不在 `main` 分支时）。
 

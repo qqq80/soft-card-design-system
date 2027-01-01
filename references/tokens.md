@@ -71,6 +71,23 @@ node scripts/contrast.mjs
 node scripts/check-android.mjs
 ```
 
+## 主题预设层协议（项目层按需叠加）
+
+本仓库默认只有一组主色（换主色即替换 5 个值），**不入库预设文件**。项目需要多套气质时，可按正交覆盖层协议叠加，顺序固定、互不覆盖非目标键：
+
+1. **颜色预设**（`color`）：覆盖该项目的浅 / 深底色、表面、文字与 5 个主色；默认预设必须是空覆盖（零漂移）。
+2. **强调色预设**（`accent`）：只覆盖 `--ui-primary` 与 `--ui-primary-2` 等强调色键，可叠加到任意颜色预设上。
+3. **动效预设**（`motion`）：只缩放 `--ui-dur-*`，默认 45ms 错峰保持不变；高频操作界面可整体缩短，叙事页可整体放长，但**仍须保持 5 档时长单调递增、3 条曲线不变**。
+
+在 `<html>` 上用 `data-preset` / `data-accent` / `data-motion-preset` 显式声明，令牌按「`tokens.css` → 颜色 → 强调色 → 动效」顺序引入；`prefers-reduced-motion: reduce` 的收敛覆盖始终最后生效且优先级最高。
+
+**门禁要求**（`node scripts/check-presets.mjs`，思路源自 Vela UI 的 `check-presets.mjs`）：
+
+- 每套浅 / 深配色满足 WCAG AA：正文 ≥ 4.5:1、图形 ≥ 3:1、主色底上文字 ≥ 4.5:1；
+- 时长档单调递增，曲线仍只用 3 条，reduced-motion 收敛到 1ms；
+- 设计工具导入变量（如 Figma Variables）与 CSS 令牌逐条一致；
+- 默认预设零漂移：不叠加任何覆盖时与 `tokens.css` 完全一致。
+
 ## 动效与层级
 
 动效令牌只负责「曲线 + 时长」两件事，`soft-card.css` 与页面自定义动画都引用它们；语义与场景见 `references/motion.md`。

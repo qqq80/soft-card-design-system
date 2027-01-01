@@ -132,6 +132,24 @@
       </div>
     </section>
 
+    <section class="sc-card">
+      <b>主题切换 · 通知堆叠</b>
+      <p>日月图标旋转切换明暗；通知最多 3 条、旧项下沉变淡</p>
+      <div class="demo-stack" style="margin-top:var(--ui-space-12)">
+        <div class="demo-row" style="justify-content:space-between">
+          <label class="sc-theme-toggle" id="themeToggle">
+            <input type="checkbox" role="switch" aria-label="深色外观">
+            <span class="sc-theme-toggle__track"><span class="sc-theme-toggle__knob">
+              <svg class="sc-theme-toggle__icon sc-theme-toggle__icon--sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.2 3.2l1.2 1.2M11.6 11.6l1.2 1.2M12.8 3.2l-1.2 1.2M4.4 11.6l1.2 1.2"/></svg>
+              <svg class="sc-theme-toggle__icon sc-theme-toggle__icon--moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.5 5.5 0 0 1 6.4 2.8a5.8 5.8 0 1 0 6.8 6.8Z"/></svg>
+            </span></span>
+            <span class="sc-theme-toggle__label">深色外观</span>
+          </label>
+          <button class="sc-btn-ghost" type="button" id="btnToast">发一条通知</button>
+        </div>
+      </div>
+    </section>
+
     <section class="sc-card" style="padding:0;overflow:hidden">
       <div class="sc-list" style="border-radius:inherit;box-shadow:none">
         <button class="sc-row" type="button">
@@ -195,17 +213,33 @@
     </div>
   </div>
 
+  <div class="sc-toast-stack" id="toastStack" role="region" aria-label="通知" aria-live="polite"></div>
+
 <script>
 (function () {
   var root = document.documentElement;
+
+  function tokenMs(name) {
+    var raw = getComputedStyle(root).getPropertyValue(name).trim();
+    var n = parseFloat(raw);
+    if (!isFinite(n)) return 200;
+    return raw.indexOf('ms') >= 0 ? n : n * 1000;
+  }
 
   // 主题与大字（示例页自用，真实项目可改成设置项）
   function syncLabels() {
     document.getElementById('btnTheme').textContent = root.getAttribute('data-theme') === 'dark' ? '浅色' : '深色';
     document.getElementById('btnFont').textContent = root.hasAttribute('data-bigfont') ? '标准字' : '大字';
+    var tt = document.getElementById('themeToggle');
+    if (tt) tt.querySelector('input').checked = (root.getAttribute('data-theme') === 'dark');
   }
   document.getElementById('btnTheme').onclick = function () {
     root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    syncLabels();
+  };
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) themeToggle.querySelector('input').onchange = function () {
+    root.setAttribute('data-theme', this.checked ? 'dark' : 'light');
     syncLabels();
   };
   document.getElementById('btnFont').onclick = function () {
@@ -270,6 +304,40 @@
   document.getElementById('sheetOk').addEventListener('click', closeSheet);
   scrim.addEventListener('click', function (e) { if (e.target === scrim) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scrim.classList.contains('open')) closeSheet(); });
+
+  // 通知堆叠（最多 3 条；计时读 --ui-dur-*）
+  var stack = document.getElementById('toastStack');
+  var ttl = tokenMs('--ui-dur-enter') * 4;
+  var exitMs = tokenMs('--ui-dur-fast') + 16;
+  function removeToast(el) {
+    if (!el || el.dataset.closing) return;
+    el.dataset.closing = '1';
+    el.classList.add('is-leaving');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, exitMs);
+  }
+  var seq = 0;
+  var btnToast = document.getElementById('btnToast');
+  if (btnToast) btnToast.onclick = function () {
+    var leaving = stack.querySelectorAll('.sc-toast.is-leaving');
+    for (var i = 0; i < leaving.length; i++) if (leaving[i].parentNode) leaving[i].parentNode.removeChild(leaving[i]);
+    if (stack.children.length >= 3) {
+      var oldest = stack.querySelector('.sc-toast:not(.is-leaving)');
+      if (oldest) removeToast(oldest);
+    }
+    var variants = ['info', 'success', 'error'];
+    var v = variants[seq % 3];
+    var el = document.createElement('div');
+    el.className = 'sc-toast is-entering';
+    el.setAttribute('data-variant', v);
+    el.setAttribute('role', v === 'error' ? 'alert' : 'status');
+    el.innerHTML = '<span class="sc-toast__dot" aria-hidden="true"></span><div class="sc-toast__text"><p class="sc-toast__title"></p><p class="sc-toast__desc"></p></div><button class="sc-toast__close" type="button" aria-label="关闭通知">×</button>';
+    el.querySelector('.sc-toast__title').textContent = '通知 ' + (++seq);
+    el.querySelector('.sc-toast__desc').textContent = '最多 3 条，旧项下沉变淡';
+    el.querySelector('.sc-toast__close').onclick = function () { removeToast(el); };
+    stack.appendChild(el);
+    requestAnimationFrame(function () { el.classList.remove('is-entering'); });
+    setTimeout(function () { removeToast(el); }, ttl);
+  };
 })();
 </script>
 </body>

@@ -12,25 +12,19 @@
  *   P1  无限循环动画（loading / spinner / skeleton 等关键词行除外）
  *   P1  outline: none / 0 且没有 :focus-visible 替代
  *   P1  玻璃模糊（backdrop-filter）出现在疑似普通内容类中
+ *   P1  JS  setTimeout / setInterval 裸写毫秒数（不读 --ui-dur-*）
+ *   P1  JS  requestAnimationFrame 与 performance.now() 混用（WebView 时钟分叉风险）
  */
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const strict = process.argv.includes('--strict');
-
-const findings = [];
-
-for (const file of files) {
-  let text;
-  try {
-    text = readFileSync(file, 'utf8');
-  } catch {
-    findings.push({ level: 'P0', file, line: 0, rule: '读取文件', msg: '文件不存在或不可读' });
-    continue;
-  }
+/** 返回 findings 数组；供 CLI 与自测共用 */
+export function analyze(text, file = '<input>') {
+  const findings = [];
   const lines = text.split('\n');
   const hasMotion = /animation\s*:|transition\s*:/.test(text);
-  const hasReduced = /prefers-reduced-motion/.test(text);
+  const hasReduced = /prefers-reduced-motion|data-motion\s*=\s*["']reduce["']/.test(text);
   const hasOutlineNone = /outline\s*:\s*(none|0)\b/.test(text);
   const hasFocusVisible = /:focus-visible/.test(text);
 
@@ -46,6 +40,17 @@ for (const file of files) {
       level: 'P1', file, line: 0, rule: '焦点可见',
       msg: '使用了 outline: none / 0，但全文没有 :focus-visible 替代样式',
       fix: '保留 :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }',
+    });
+  }
+
+  // JS 计时与时钟（启发式）
+  const hasRaf = /\brequestAnimationFrame\s*\(/.test(text);
+  const hasPerfNow = /\bperformance\.now\s*\(/.test(text);
+  if (hasRaf && hasPerfNow) {
+    findings.push({
+      level: 'P1', file, line: 0, rule: '动效时钟',
+      msg: '同时出现 requestAnimationFrame 与 performance.now()，在 WebView 中两者时钟起点可能不同',
+      fix: '补间统一用 performance.now() 计算 t，不要把 rAF 回调时间戳与 performance.now() 混用（见 references/android.md）',
     });
   }
 
@@ -102,18 +107,49 @@ for (const file of files) {
         fix: '玻璃只用于悬浮层（底栏、顶栏胶囊、弹层遮罩）；卡片用纯 surface',
       });
     }
+
+    // JS 裸写计时（忽略 0 / 16 / 1ms 等帧与降级用途）
+    const timer = raw.match(/\bset(?:Timeout|Interval)\s*\([^,]+,\s*(\d{2,5})\s*\)/);
+    if (timer && Number(timer[1]) >= 20) {
+      findings.push({
+        level: 'P1', file, line, rule: 'JS 计时跟令牌',
+        msg: `setTimeout / setInterval 裸写 ${timer[1]}ms`,
+        fix: '从 getComputedStyle 读 --ui-dur-* 或由 transitionend / animationend 驱动（见 references/motion.md）',
+      });
+    }
   });
+
+  return findings;
 }
 
-if (!files.length) {
-  console.error('用法：node scripts/audit.mjs <文件...> [--strict]');
-  process.exit(2);
+function main() {
+  const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  const strict = process.argv.includes('--strict');
+
+  if (!files.length) {
+    console.error('用法：node scripts/audit.mjs <文件...> [--strict]');
+    process.exit(2);
+  }
+
+  const findings = [];
+  for (const file of files) {
+    let text;
+    try {
+      text = readFileSync(file, 'utf8');
+    } catch {
+      findings.push({ level: 'P0', file, line: 0, rule: '读取文件', msg: '文件不存在或不可读' });
+      continue;
+    }
+    findings.push(...analyze(text, file));
+  }
+
+  const bad = findings.filter((f) => (strict ? f.level === 'P0' || f.level === 'P1' : f.level === 'P0'));
+  for (const f of findings) {
+    console.log(`${f.level}  ${f.file}${f.line ? ':' + f.line : ''}  [${f.rule}] ${f.msg}`);
+    if (f.fix) console.log(`     修复：${f.fix}`);
+  }
+  console.log(`\n${files.length} 个文件，${findings.length} 条提示（${findings.filter((f) => f.level === 'P0').length} 条 P0）· 启发式结果，请人工复核`);
+  process.exit(bad.length ? 1 : 0);
 }
 
-const bad = findings.filter((f) => (strict ? f.level === 'P0' || f.level === 'P1' : f.level === 'P0'));
-for (const f of findings) {
-  console.log(`${f.level}  ${f.file}${f.line ? ':' + f.line : ''}  [${f.rule}] ${f.msg}`);
-  if (f.fix) console.log(`     修复：${f.fix}`);
-}
-console.log(`\n${files.length} 个文件，${findings.length} 条提示（${findings.filter((f) => f.level === 'P0').length} 条 P0）· 启发式结果，请人工复核`);
-process.exit(bad.length ? 1 : 0);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -321,6 +321,54 @@
         "认可常驻循环极光、6 个循环粒子同屏或写死 .9s / 1.5s",
         "认为滚动隐藏内容可以接受，不做 @supports 或默认可见兜底",
         "遗漏 prefers-reduced-motion 处理"
+      ]
+    },
+    {
+      "id": "vela-upstream-core-components",
+      "mode": "build",
+      "prompt": "想把 Vela UI 的 theme-toggle 和 toast-stack 加到柔和卡片设计规范里，应该怎么做？要不要直接把它的 CSS / JS 拷进 soft-card.css？",
+      "expect": [
+        "指出 Vela UI 是 MIT 可商用、同作者自产上游，登记进 references/upstream.md 与 THIRD-PARTY-NOTICES.md，核心层只借结构、状态顺序与工程纪律，不搬 --v-* 令牌与电光青柠色板",
+        "指出按核心 --ui-* 令牌与视觉语言重写为 .sc-theme-toggle / .sc-toast-stack：3 曲线 5 时长、过冲 <=6.5%、四档圆角、--ui-z-toast、浅底纯表面、无霓虹 / WebGL",
+        "指出 theme-toggle 用 role=switch + 日月图标旋转，toast-stack 最多 3 条、旧项下沉变淡、aria-live 播报、关闭按钮 aria-label；不加速度条以免为线性计时引入第 4 条曲线",
+        "指出 JS 等待时长从 --ui-dur-* 读或由 transitionend 驱动，不裸写毫秒数；同步 soft-card.css、index.html、references/components.md 与 examples/example.html，跑 check-css / check-tokens / check-presets / audit"
+      ],
+      "avoid": [
+        "整库复制 Vela UI 源码或其 --v-* 令牌进核心",
+        "保留电光青柠色板、暗底默认或霓虹 / WebGL 效果",
+        "为 toast 进度条新增 linear 或第 4 条曲线令牌"
+      ]
+    },
+    {
+      "id": "webview-js-timer-clock",
+      "mode": "audit",
+      "prompt": "审计这个安卓 WebView 页面：轮播用 requestAnimationFrame(function(ts){ var t=(ts-start)/400; ... })，其中 start=performance.now()；关闭弹层用 setTimeout(close,320)。指出问题与改法。",
+      "expect": [
+        "指出 rAF 回调时间戳与 performance.now() 混用：部分 WebView 两者起点不同（rAF 可能从开机算起），t 永远到不了 1、动画停不下来（Vela UI v0.5.1 真实坑）",
+        "指出补间应统一用 performance.now() 计算 t（或统一用 rAF 时间戳），不要两种时钟混用",
+        "指出 setTimeout(close,320) 裸写毫秒数，必须从 getComputedStyle 读 --ui-dur-* 或由 transitionend / animationend 驱动",
+        "指出可用 node scripts/audit.mjs <文件> --strict 抓出 JS 计时跟令牌与动效时钟两条 P1，并核对 references/android.md › WebView 动效时钟与计时"
+      ],
+      "avoid": [
+        "认为 setTimeout 写 320ms 没关系",
+        "建议 rAF 时间戳加个偏移修正就继续混用",
+        "只检查 CSS 字面量而忽略 JS 计时"
+      ]
+    },
+    {
+      "id": "motion-reduced-double-guard",
+      "mode": "review",
+      "prompt": "评审这份减弱动态实现：只在 tokens.css 把 --ui-dur-* 压到 1ms，组件文件没有 @media (prefers-reduced-motion: reduce)，JS 补间也没查媒体查询，也没有手动关闭开关。哪里不合规？",
+      "expect": [
+        "指出需要双保险：令牌层兜底之外，每个独立组件 / 单文件 HTML 仍保留显式 @media (prefers-reduced-motion: reduce) 守卫，防止单独抠出使用时丢失降级",
+        "指出 JS 驱动补间前必须查询 matchMedia 的 prefers-reduced-motion，命中直接落终态并跳过补间",
+        "指出提供 html[data-motion=reduce] 手动 kill-switch 与媒体查询走同一套降级结果，默认跟随系统",
+        "指出 soft-card.css 已同时覆盖 prefers-reduced-motion 与 html[data-motion=reduce]，并可用 node scripts/audit.mjs 检查外部项目"
+      ],
+      "avoid": [
+        "认为令牌层兜底就够了",
+        "要求用户手动关闭动效作为默认方案",
+        "忽略 JS 补间的降级查询"
       ]
     }
   ]

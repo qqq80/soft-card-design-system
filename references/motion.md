@@ -68,6 +68,7 @@
 7. **弹层 / 二级页可中断**：动画进行中再点返回立即反向，不排队。
 8. **合成层与 60fps**：位移与缩放只走合成层（`transform` / `opacity`）；不通过 JS 逐帧改布局属性或用 React state 驱动每帧动画；`will-change` / 提升合成的写法只给正在动的元素，结束即撤（参考 Stringers `motion.md` 的 60fps 纪律，MIT）。
 9. **触觉只在原生**：轻触觉反馈只用于安卓 Compose 原生（`HapticFeedback` 一类），且只在吸附、阈值、完成等关键节点触发；网页与 WebView 不用 `navigator.vibrate()` 模拟。
+10. **JS 计时跟令牌**：组件脚本里的 `setTimeout` / `transitionend` 等待时长必须从 `getComputedStyle` 读 `--ui-dur-*`（或由 CSS 事件驱动），不写死毫秒数；补间统一用 `performance.now()` 计算 `t`，**不要拿 `requestAnimationFrame` 回调的时间戳与 `performance.now()` 混用**——在部分安卓 WebView 中两者时钟起点不同（rAF 时间戳可能从开机算起），会让 `t` 永远到不了 1、动画停不下来（源自 Vela UI v0.5.1 的真实修复，MIT）。
 
 ## 减弱动态（必须实现）
 
@@ -84,7 +85,9 @@
 
 - 关闭后：没有位移、缩放回弹、错峰入场；状态切换直接到位，保留透明度变化即可。
 - 自动轮播 / 自动播放的内容在减弱动态下不自动开始。
-- 在 `soft-card.css` 中已对 `.sc` 作用域内置上述规则。
+- **双保险**：令牌层兜底之外，每个独立组件 / 单文件 HTML 仍显式写 `@media (prefers-reduced-motion: reduce)` 守卫，防止有人把组件或样式片段抠出去单独用时丢失降级；JS 驱动补间前也须查询 `matchMedia('(prefers-reduced-motion: reduce)')`，命中时直接落终态。
+- **手动 kill-switch**：提供 `html[data-motion="reduce"]` 作为系统设置之外的临时关闭开关，与媒体查询走同一套降级结果；默认跟随系统，无需用户手动关闭。
+- 在 `soft-card.css` 中已对 `.sc` 作用域内置上述规则（同时覆盖 `html[data-motion="reduce"]`）。
 
 ## 表现层（Expressive Tier）
 

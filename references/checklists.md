@@ -58,6 +58,7 @@
 - [ ] 底栏 64 高、指示器滑动 0.40s、再点当前页签回顶
 - [ ] 按压缩放与回弹符合 `references/motion.md`（松手 0.40s spring、图标 0.82 → 1.065 → 1）；无整页「刷新感」
 - [ ] 组件里无裸写 `ease` / `linear` 关键字；45ms 只出现在 `transition-delay` / `animation-delay` 的错峰里
+- [ ] JS 等待时长读 `--ui-dur-*` 或由 `transitionend` 驱动，不裸写毫秒数；补间只用 `performance.now()`，不与 rAF 回调时间戳混用（安卓 WebView 时钟分叉会让动画停不下来）
 
 ### 主题与无障碍
 
@@ -75,7 +76,8 @@
 - [ ] 可切换控件支持键盘（方向键 / Tab / Enter / Space），重复点选当前项也有按压反馈
 - [ ] 动画可被中断并从当前姿态接住下一次交互，不锁死、不排队
 - [ ] 页面状态变化有文字或 `aria-live` 播报，不只靠动画表达结果
-- [ ] `prefers-reduced-motion: reduce` 跟随系统，默认无需用户手动关闭
+- [ ] `prefers-reduced-motion: reduce` 跟随系统，默认无需用户手动关闭；令牌层兜底之外，独立组件 / 单文件 HTML 仍保留显式守卫，JS 补间前也查询媒体查询
+- [ ] 提供 `html[data-motion="reduce"]` 手动 kill-switch，与媒体查询走同一套降级结果
 
 ### 状态与内容
 
@@ -101,6 +103,7 @@ node scripts/audit.mjs <css|html 文件...>        # 审计外部项目
 node scripts/check-backkey.mjs <页面.html> --shell <壳文件>  # 安卓 WebView 壳返回键契约
 node scripts/check-tokens.mjs                    # 改过本仓库
 node scripts/check-css.mjs                       # 组件与示例页无字面量 / 无裸写 ease
+node scripts/check-presets.mjs                   # 换主色 / 预设层协议门禁
 node scripts/check-refs.mjs                      # 改过本仓库文档
 node scripts/check-expressive.mjs                # 改过表现层 / vendor / showcase
 node --test scripts/*.test.mjs                   # 脚本自身测试

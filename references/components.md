@@ -2,7 +2,7 @@
 
 `soft-card.css` 是这些组件的现成实现（容器加 `.sc`）；`index.html` 第 06 节有同款活样例。实现与本文冲突时以本文数值为准并修 `soft-card.css`。所有组件：不描边、无重投影、按压有反馈、支持 `:focus-visible`。
 
-缺组件模式或想要现成参考：先按 `references/upstream.md` 去 Stringers 上游取，只借结构与状态顺序；数值仍以本文与 `soft-card.css` 为准，上游资产不入库。
+缺组件模式或想要现成参考：先按 `references/upstream.md` 去上游（Stringers / 夏夏 / DawnUI / Vela UI）取，只借结构与状态顺序；数值仍以本文与 `soft-card.css` 为准，上游资产不入库。
 
 通用尺寸约定：
 
@@ -42,6 +42,7 @@
 - **分段** `.sc-seg`：`surface-muted` 胶囊槽、内边距 4、间隙 0；按钮等分、内边距 12 0、13px / 600、`ink-3`；选中按钮 `surface` 底 + `primary-strong` 字 / 700 + `shadow-sm`。2–4 项；超过 4 项改用标签或列表。
 - **开关** `.sc-switch`：42×24 轨道、圆点 18（`--ui-knob`）、`::before` 透明热区 48×48、`role="switch"` + `aria-checked`；关 = `line` 底，开 = `primary` 底，圆点右移 18px（`0.40s` spring）。
 - **输入框** `.sc-input`：无边框、`surface-muted` 底、圆角 16、内边距 12 16、13px；占位符 `ink-3`；聚焦 `2px primary-2` 外框偏移 2。多行用 `textarea.sc-input`；输入区不只靠占位符说明（要有可见标签或 `aria-label`）。
+- **主题切换** `.sc-theme-toggle`：`<label>` 包隐藏 `<input type="checkbox" role="switch">` + `.sc-theme-toggle__track`（48×28、`surface-muted` 底 + `shadow-sm`）与 `.sc-theme-toggle__knob`（20×20 圆点，内叠日 / 月两枚 12px 描边图标）。关闭 = 日 icon、`knob` 底 + `ink-2` 图标；开启 = 轨道 `primary-soft` 底、滑块右移 20px（`0.40s` spring）且换 `primary-strong` 底 + `on-primary` 图标，日月图标旋转 ±80° 并缩放 0.6 → 1（`0.40s` emphasized）；`data-size="sm"` 为 40×24 紧凑变体。焦点环画在轨道上（`input:focus-visible + .sc-theme-toggle__track`）；禁用态 `opacity: .45`。语义与交互顺序参考 Vela UI `theme-toggle`（MIT），数值与配色按本规范重写。
 
 ## 列表与二级页头
 
@@ -75,6 +76,17 @@
 
 `.sc-toppill`：左点 6×6 主色圆点、13px / 700、内边距 8 16 8 12、胶囊、`surface` 74% + `blur(20px) saturate(1.5)`、自算玻璃阴影。只在页面滚动超过 120px 后出现，显示当前页名，点击回到顶部；有吸顶区或弹层时不启用。
 
+## 通知堆叠（Toast）
+
+`.sc-toast-stack` + `.sc-toast`：用于「操作已完成」的轻量反馈，不打断当前页面；长时间阅读与表单页不用。
+
+- 容器固定底部居中、距底 24 + 安全区、宽 `min(360px, 86vw)`、`z-index: var(--ui-z-toast)`、`pointer-events: none`；子项 `pointer-events: auto`。
+- 单项 `.sc-toast`：28 圆角、`surface` 底、`--ui-shadow-lg`、无描边、内边距 12 16；16px 状态圆点 + 15px / 700 标题（`.sc-toast__title`）+ 12px / `ink-3` 说明（`.sc-toast__desc`，可选）+ 44×44 关闭按钮（`.sc-toast__close`）。三态：`info` → `--ui-info`、`success` → `--ui-primary`、`error` → `--ui-warn`（浅暖，不用大红大叉）。
+- 状态顺序：JS 插入时先带 `.is-entering`（`opacity: 0` + 下移 16px + `scale(.95)`），下一帧移除走 `0.40s` spring 入场；非最新项下沉 4px、`scale(.97)`、`opacity: .68` 形成堆叠；退出加 `.is-leaving`（`0.20s` standard 淡出下移）后再移除节点。
+- 最多同时 3 条（超出丢弃最早一条）；自动消失时长由项目定，但**必须从 `--ui-dur-*` 令牌读取**（`getComputedStyle`），退出节点等待时长也读 `--ui-dur-fast`，不裸写毫秒数。暂停计时：悬停或聚焦时清除定时器，移出后按剩余时间续计。
+- 无障碍：容器 `role="region" aria-label="通知" aria-live="polite"`，单项 `role="status"`（`error` 用 `role="alert"`），关闭按钮 `aria-label="关闭通知"`；状态不只靠圆点颜色，要有文字标题。
+- 规范克制：不加速度条（避免为线性计时引入第 4 条曲线），不用弹跳 / 闪烁强调。交互顺序参考 Vela UI `toast-stack`（MIT），样式与令牌按本规范重写。
+
 ## 组件对照表
 
 | 规范页类名（文档站内联） | `soft-card.css` 导出类名 |
@@ -86,6 +98,8 @@
 | `.banner` | `.sc-banner` |
 | `.seg` | `.sc-seg` |
 | `.switch` | `.sc-switch`（`aria-checked="true"` 代替 `.on`） |
+| `.theme-toggle` | `.sc-theme-toggle` |
+| `.toast-stack` / `.toast` | `.sc-toast-stack` / `.sc-toast` |
 | `.list-demo` / `.row` / `.r-ico` / `.r-txt` / `.chev` | `.sc-list` / `.sc-row` / `.sc-r-ico` / `.sc-r-txt` / `.sc-chev` |
 | `.subhead` / `.sub-back` | `.sc-subhead` / `.sc-back` |
 | `.sheet-demo` / `.sheet-bar` | `.sc-sheet` / `.sc-sheet-bar` |

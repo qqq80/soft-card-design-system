@@ -8,6 +8,7 @@
 | `expressive/vendor/xiaxia/nav-label/` | [夏夏的 AI 灵感 · 动态效果库](https://github.com/xiaxia-motion/xiaxia-motion-library)（commit `a590b58`）第 37 期 `37-nav-label` | **MIT** | 取 `effect.js` 原实现 + README + LICENSE；嵌入壳 `nav-label.html` 仅按 README 示例调用 `effect.mount()` |
 | `expressive/vendor/xiaxia/count-roll/` | 同上，第 38 期 `38-count-roll` | **MIT** | 取 `effect.js` 原实现 + README + LICENSE；嵌入壳 `count-roll.html` 仅调用 `effect.mount()` |
 | 弹簧参数（仅数值） | [Stringers](https://github.com/komako-workshop/stringers)（commit `b15986e`）`motion/elastic-quantity-stepper`、`motion/wallet-stack-card-peek` | **MIT** | 只取 response / damping 数值写入 `android/DSExpress.kt`，不收录源码与素材 |
+| 组件结构、交互状态顺序与门禁纪律（仅思路） | [Vela UI](https://github.com/qqq80/vela-ui)（v0.5.2，同作者自产上游） | **MIT** | 只借 `theme-toggle` / `toast-stack` 的结构与状态顺序、`check-presets` 的门禁思路、JS 计时跟令牌与 WebView rAF 时钟坑；按核心 `--ui-*` 令牌重写为 `.sc-theme-toggle` / `.sc-toast-stack`，未复制其源码、色板或 `--v-*` 令牌 |
 
 ## DawnUI 非商业边界
 
@@ -24,6 +25,10 @@
 ## Stringers
 
 - MIT：`DSExpress.kt` 只标注参考数值与出处，未复制 SwiftUI / Expo 源码；商用与修改均允许。
+
+## Vela UI
+
+- MIT：可商用、可修改；本仓库未复制其组件源码。`.sc-theme-toggle` 与 `.sc-toast-stack` 为按本规范令牌与视觉语言独立重写的实现，仅参考其组件结构、交互状态顺序与无障碍语义。
 
 ## 维护
 

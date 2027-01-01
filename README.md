@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`；v4.1 接入同作者自产上游 Vela UI（MIT 可商用）的结构与工程纪律，新增核心组件 `.sc-theme-toggle` / `.sc-toast-stack`，补入 JS 计时跟令牌、WebView rAF 时钟分叉、减弱动态双保险与预设层协议门禁。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.0**（2026-12）
+- 当前版本：**v4.1**（2027-01）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`；表现层展台：`showcase.html`（显式启用 `data-surface="expressive"`，含现成组件实机）
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -103,7 +103,7 @@
 - 文字对比度 ≥ 4.5:1（浅 / 深各 27 对已校验）；`primary` 不写正文，`primary-strong` 才承载文字与主按钮。
 - 网页与安卓共用同一套令牌：改 `tokens.css` 必须同步 `android/DSTheme.kt` 与 `index.html` 内联，并跑 `check-tokens` / `check-android` / `check-css`。
 - 安卓页面必须逐级返回（`window.dsBack()` 唯一入口；按叠层 灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签 依次关闭，一级首页才退出），系统字体放大只切 `data-bigfont`，深色不强制反色。
-- 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库（均 MIT），网页成品微交互查 DawnUI（**PolyForm 非商业许可**）；核心层只取参数、结构与检查项，资产不入库；表现层可直接使用 `expressive/vendor/` 现成组件（DawnUI 目录隔离、仅非商业，夏夏 MIT）。
+- 不造轮子：本仓库没有的现成风格 / 动效 / 流程 / 设计 Skill，先按 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库，可商用网页组件结构与工程门禁查 Vela UI（均 MIT），网页成品微交互查 DawnUI（**PolyForm 非商业许可**）；核心层只取参数、结构与检查项，资产不入库；表现层可直接使用 `expressive/vendor/` 现成组件（DawnUI 目录隔离、仅非商业，夏夏 MIT）。
 - 表现层双轨：核心 `tokens.css` / `soft-card.css` 不引用 `--ex-*` 与 `expressive`；表现层只在 `data-surface="expressive"` 下生效、不覆盖 `--ui-*`，复杂微交互取现成组件不手搓，所有自绘动效可被 `prefers-reduced-motion` 关闭。
 - 分支开发、`main` 发版：日常改动留在分支（推分支不触发 Pages），攒够一版且校验全过再合入 `main`；`main` 只快进、不强推，发版打标签。
 
@@ -115,6 +115,7 @@ node scripts/contrast.mjs --fg "#187654" --bg "#FFFFFF"
 node scripts/check-tokens.mjs                  # tokens.css ↔ index.html ↔ tokens.md
 node scripts/check-android.mjs                 # tokens.css ↔ android/DSTheme.kt
 node scripts/check-css.mjs                     # soft-card.css 与示例页令牌化（无字面量）
+node scripts/check-presets.mjs                 # 换主色 / 预设层协议门禁（AA、时长单调、默认零漂移）
 node scripts/check-expressive.mjs              # 表现层令牌 / 隔离 / 许可 / showcase / 安卓映射（8 项）
 node scripts/check-refs.mjs                    # 引用与路径
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
@@ -128,13 +129,22 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 
 `main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不想频繁发版，就把改动留在分支上**：推分支不会更新线上页面；攒够一版、全量校验通过，再推 `main` 发版。
 
-1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.0`（一版一条）。
-2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.0`），可当远端备份；推分支不影响线上。
+1. 开分支：不在 `main` 分支时先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.1`（一版一条）。
+2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.1`），可当远端备份；推分支不影响线上。
 3. 发版前：跑完上面的全部自检命令（含两个 Google lint），全绿。
 4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。推送后 1–2 分钟 Pages 自动重建上线。
-5. 收尾：`git tag v4.0 && git push origin v4.0`；分支可留可删。
+5. 收尾：`git tag v4.1 && git push origin v4.1`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v4.1 改了什么
+
+- **新增两个核心组件**：按 `--ui-*` 令牌与柔和卡片视觉语言重写 `.sc-theme-toggle`（48×28 日月图标旋转、`role="switch"`、`--ui-dur-slow` spring 位移）与 `.sc-toast-stack` / `.sc-toast`（底部居中、最多 3 条、旧项下沉变淡、`aria-live` 播报、无线性进度条）；同步 `index.html` 第 06 节活样例、`examples/example.html`、`references/components.md` 与组件对照表；
+- **接入 Vela UI 上游**：登记 [Vela UI](https://github.com/qqq80/vela-ui)（MIT 可商用，同作者自产上游）到 `references/upstream.md`、`README` 致谢与 `THIRD-PARTY-NOTICES.md`；只借组件结构、交互状态顺序与工程纪律，不搬 `--v-*` 令牌、电光青柠色板与霓虹 / WebGL 场景动效；
+- **JS 计时与 WebView 时钟硬规则**：`references/motion.md`、`android.md`、`checklists.md` 补入「JS 等待时长读 `--ui-dur-*` 或由 `transitionend` 驱动」「补间统一用 `performance.now()`，不与 rAF 回调时间戳混用（安卓 WebView 时钟起点分叉会让动画停不下来）」；`scripts/audit.mjs` 新增两条 P1 检查与自测；
+- **减弱动态双保险与 kill-switch**：令牌层兜底之外，独立组件 / 单文件 HTML 保留显式 `@media (prefers-reduced-motion: reduce)` 守卫，JS 补间前查媒体查询；`soft-card.css` 与 `index.html` 同步支持 `html[data-motion="reduce"]` 手动开关；
+- **主题预设层协议与门禁**：`references/tokens.md` 沉淀正交覆盖协议（颜色 × 强调色 × 动效、默认零漂移、WCAG AA、时长单调、reduced-motion 收敛），新增 `scripts/check-presets.mjs`（4 项）与自测；
+- **版本与用例**：`README` / `index.html` / `showcase.html` v4.1，`DESIGN.md` `4.1.0`；`evals/cases.json` 20 → 23 条（`version: 8`）。
 
 ## v4.0 改了什么
 
@@ -227,6 +237,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 | Stringers（什么值得做） | MIT | 上游现成库：300+ 风格卡（`design-md/`）、100 个 60fps 动效、160 组流程卡、780+ 设计 Skill；另有 Craft Floor 与 60fps 纪律（v3.1）。需要时按 `references/upstream.md` 取，不 vendor（v3.2）；表现层 `DSExpress.kt` 取其弹簧数值 response 0.42 / damping 0.68、叠卡 0.50 / 0.85（v4.0） |
 | 夏夏的 AI 灵感动效库 | MIT | 网页动效上游：38 期、362 组独立动效、265 组真实交互 + 中文提示词，纯网页实现，与 WebView 直接匹配；表现层直接收录 `37-nav-label`（伸缩标签底栏）与 `38-count-roll`（回弹滚字）现成实现并保留 `LICENSE.txt`（v4.0） |
 | DawnUI | **PolyForm Noncommercial 1.0.0（非商业）** | 网页微交互上游：387 个组件、单文件导出与只读 MCP；表现层原样收录 8 个交互组件于 `expressive/vendor/dawnui/`，保留 `Required Notice` 与 `LICENSE.md`；**仅非商业**，商业项目不得使用该目录，需作者授权（v4.0） |
+| Vela UI（同作者自产） | MIT | 可商用网页组件结构与工程门禁上游（v4.1）：47 组件 + 6 blocks、零依赖内核与三框架薄封装；只借 `theme-toggle` / `toast-stack` 的结构与状态顺序、预设门禁思路、JS 计时跟令牌与 WebView rAF 时钟坑，按核心 `--ui-*` 重写，不搬 `--v-*` 令牌与电光青柠色板 |
 
 ## 致谢
 

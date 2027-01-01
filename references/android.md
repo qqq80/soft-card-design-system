@@ -38,6 +38,13 @@
 | 无障碍 | 不禁用 WebView 无障碍（让 TalkBack 读 `aria-label` / `role`）；触控热区 ≥ 44px，主要操作 ≥ 48px | 系统读屏可逐项朗读，手指可点中 |
 | 页面性能 | 只用 `transform` / `opacity` 动画（见 `references/motion.md`）；不加载外部字体与脚本 | 60fps 与离线可用 |
 
+## WebView 动效时钟与计时
+
+- 页面 JS 的等待时长必须读 `--ui-dur-*` 令牌（`getComputedStyle(document.documentElement).getPropertyValue('--ui-dur-fast')` 等），不写死毫秒数；优先用 `transitionend` / `animationend` 事件驱动收尾。
+- 补间统一用 `performance.now()` 计算进度 `t`；**不把 `requestAnimationFrame` 回调参数的时间戳与 `performance.now()` 混用**。在部分 WebView 中 rAF 时间戳可能从系统启动开始计时，与 `performance.now()` 起点不同，导致 `t` 永远小于 1、动画无法结束（例如轮播点「下一张」后无限循环）。
+- 需要动画完成时，先查 `matchMedia('(prefers-reduced-motion: reduce)')` 与 `html[data-motion="reduce"]`，命中则直接落终态并跳过补间。
+- `node scripts/audit.mjs <页面.html>` 会对裸写 `setTimeout` 毫秒数、混用两种时钟给出 P1 提示（`--strict` 下视为失败）。
+
 ## 返回键约定
 
 **唯一入口**：页面只暴露 `window.dsBack()`，壳只调用它。**禁止自造接口名**（`__yuejiBack`、`qxBack`、`androidBack` 之类）——改版重写页面时最容易把接口丢掉或改名，壳收不到 `true` 就直接退出，这是反复出过的问题。
