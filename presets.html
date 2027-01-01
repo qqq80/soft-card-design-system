@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>主题色预设 · 柔和卡片 v4.3</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="soft-card.css">
+<link rel="stylesheet" href="presets/emerald.css">
+<link rel="stylesheet" href="presets/terracotta.css">
+<link rel="stylesheet" href="presets/violet.css">
+<link rel="stylesheet" href="presets/rose.css">
+<link rel="stylesheet" href="presets/ocean.css">
+<link rel="stylesheet" href="presets/slate.css">
+<link rel="stylesheet" href="presets/moss.css">
+<style>
+  body{margin:0;font-family:var(--ui-font-sans);background:var(--ui-bg);color:var(--ui-ink);}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 96px;}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;}
+  .ver{font-size:var(--ui-fs-micro);color:var(--ui-ink-3);border:1px solid var(--ui-line);border-radius:999px;padding:2px 10px;}
+  h1{font-size:var(--ui-fs-title);margin:6px 0 4px;}
+  .lead{font-size:var(--ui-fs-body);color:var(--ui-ink-2);line-height:1.7;margin:0 0 18px;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px;}
+  @media (max-width:480px){.grid{grid-template-columns:1fr;}}
+  .preset{background:var(--ui-surface);border-radius:var(--ui-radius-lg);padding:14px;box-shadow:var(--ui-shadow-card);
+          border:2px solid transparent;cursor:pointer;transition:transform var(--ui-dur-fast) var(--ui-ease-standard),border-color var(--ui-dur-fast) var(--ui-ease-standard);}
+  .preset:active{transform:scale(.98);}
+  .preset[aria-pressed="true"]{border-color:var(--ui-focus);}
+  .swatches{display:flex;gap:6px;margin-bottom:10px;}
+  .sw{width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(16,20,26,.06);}
+  .pname{font-size:var(--ui-fs-h2);font-weight:800;}
+  .pslug{font-size:var(--ui-fs-micro);color:var(--ui-ink-3);font-family:ui-monospace,monospace;}
+  .pvibe{font-size:var(--ui-fs-caption);color:var(--ui-ink-2);margin-top:4px;line-height:1.5;}
+  .live{background:var(--ui-surface);border-radius:var(--ui-radius-lg);padding:18px;box-shadow:var(--ui-shadow-card);margin-bottom:14px;}
+  .live h2{font-size:var(--ui-fs-page);margin:0 0 4px;}
+  .live p{font-size:var(--ui-fs-caption);color:var(--ui-ink-3);margin:0 0 14px;}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
+  .heat{display:flex;gap:6px;margin-bottom:4px;}
+  .heat i{width:44px;height:22px;border-radius:8px;}
+  .heat-label{font-size:var(--ui-fs-micro);color:var(--ui-ink-3);}
+  .ico{width:34px;height:34px;border-radius:var(--ui-radius-sm);display:inline-flex;align-items:center;justify-content:center;background:var(--ui-primary-soft);}
+  .ico svg{width:18px;height:18px;stroke:var(--ui-primary-strong);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .foot{font-size:var(--ui-fs-caption);color:var(--ui-ink-3);line-height:1.7;}
+  .foot code{font-family:ui-monospace,monospace;font-size:var(--ui-fs-micro);background:var(--ui-surface-muted);border-radius:6px;padding:1px 6px;}
+  @media (prefers-reduced-motion: reduce){
+    .preset{transition:none;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <span class="sc-badge">Soft Card · 官方主题色预设</span>
+    <span class="ver">v4.3</span>
+  </div>
+  <h1>8 套强调色，按气质选</h1>
+  <p class="lead">规范不圈死强调色：下面 7 套预设 + 默认雾靛蓝，全部通过对比度门禁（浅 / 深两套）。点任意一张卡，整页实时换色——换色是选预设，不是改规范。</p>
+
+  <div class="grid" id="cards"></div>
+
+  <section class="live" aria-label="实机预览">
+    <h2>实机预览</h2>
+    <p>以下组件全部引用 <code>--ui-*</code> 令牌，随上方选中的预设实时变化。</p>
+    <div class="row">
+      <button class="sc-btn-primary" type="button">主按钮</button>
+      <button class="sc-btn-ghost" type="button">次按钮</button>
+      <span class="sc-badge">选中标签</span>
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span>
+    </div>
+    <div class="heat" aria-hidden="true">
+      <i style="background:var(--ui-heat-0)"></i><i style="background:var(--ui-heat-1)"></i>
+      <i style="background:var(--ui-heat-2)"></i><i style="background:var(--ui-heat-3)"></i>
+      <i style="background:var(--ui-heat-4)"></i>
+    </div>
+    <span class="heat-label">强度色阶 heat-0 → heat-4</span>
+  </section>
+
+  <p class="foot">
+    接入方式：① 产品内多主题 —— <code>&lt;link rel="stylesheet" href="presets/ocean.css"&gt;</code> + <code>&lt;html data-accent="ocean"&gt;</code>；
+    ② 写死一套 —— <code>node scripts/apply-preset.mjs --set ocean</code>（<code>--reset</code> 恢复默认）。
+    选型表与约束见 <a href="references/tokens.md">references/tokens.md › 官方主题色预设</a> · <a href="index.html">核心规范</a> · <a href="showcase.html">表现层展台</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  var PRESETS = [
+    { slug: '',           name: '雾靛蓝（默认）', vibe: '冷静 · 专业通用；最不容易出错', s: ['#3E7CB1', '#2A5D8F', '#E3EDF6'] },
+    { slug: 'emerald',    name: '翡翠绿', vibe: '自然 · 生机；通用偏自然 / 记录类', s: ['#2E9E77', '#187654', '#E4F4EC'] },
+    { slug: 'terracotta', name: '陶土珊瑚', vibe: '温暖 · 有质感；生活 / 餐饮 / 手作类', s: ['#C4643C', '#A34A28', '#F9EAE3'] },
+    { slug: 'violet',     name: '紫藤', vibe: '优雅 · 有格调；工具 / 创作 / 知识类', s: ['#7B5EA7', '#5D4484', '#EFEAF7'] },
+    { slug: 'rose',       name: '玫瑰豆沙', vibe: '柔和 · 亲和；健康 / 社区类', s: ['#B25B7A', '#8E3F5C', '#F7E8ED'] },
+    { slug: 'ocean',      name: '海雾青', vibe: '清爽 · 平静；效率 / 阅读 / 天气类', s: ['#2B7A8C', '#1D5C6D', '#E2EFF3'] },
+    { slug: 'slate',      name: '石墨蓝灰', vibe: '中性 · 冷静；写作 / 笔记 / 极简类', s: ['#56677A', '#3E4E5F', '#E8EDF2'] },
+    { slug: 'moss',       name: '苔绿', vibe: '松弛 · 田园；园艺 / 环保 / 慢生活', s: ['#6E8F3C', '#516B2A', '#EBF2E1'] },
+  ];
+  var root = document.documentElement;
+  var cards = document.getElementById('cards');
+  PRESETS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset';
+    b.setAttribute('aria-pressed', p.slug === '' ? 'true' : 'false');
+    b.innerHTML = '<div class="swatches">'
+      + p.s.map(function (c) { return '<span class="sw" style="background:' + c + '"></span>'; }).join('')
+      + '</div><div class="pname">' + p.name + '</div>'
+      + '<div class="pslug">' + (p.slug || 'indigo · 默认') + '</div>'
+      + '<div class="pvibe">' + p.vibe + '</div>';
+    b.addEventListener('click', function () {
+      if (p.slug) root.setAttribute('data-accent', p.slug); else root.removeAttribute('data-accent');
+      cards.querySelectorAll('.preset').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+    });
+    cards.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
