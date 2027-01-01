@@ -1,6 +1,6 @@
 ---
 name: soft-card-design
-description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、启动图标、app 图标、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子。
+description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）；v4.3 强调色不再圈死：入库 7 套官方主题色预设（presets/*.css）与烘焙脚本 apply-preset.mjs，项目按气质选色。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、主题色、换主题、选配色、启动图标、app 图标、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子。
 ---
 
 # Soft Card Design
@@ -18,7 +18,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | 新建页面 / 组件 / 落地页，或把规范用到新项目 | Build | `references/build.md`、`references/components.md` |
 | 接安卓 WebView 壳：返回键、安全区、字体缩放、深色同步 | Android | `references/platforms.md`、`references/android.md` |
 | 查代码 / CSS / 安卓页面哪里不合规、审计 | Audit | `references/audit.md`，运行 `node scripts/audit.mjs <文件...>` |
-| 换主色、加深色、接大字模式 | Restyle | `references/tokens.md › 换主色的算法`、`references/accessibility.md` |
+| 换主色、选主题色、换主题、接大字模式 | Restyle | `references/tokens.md › 换主色的算法`、`references/tokens.md › 官方主题色预设`、`references/accessibility.md` |
 | 生成 / 评审启动图标、打包 app 图标 | Build / Review | `DESIGN.md › App Icon`、`references/android.md › 启动图标`（浅底 + 主色图形，禁止主色满铺） |
 | 要给 AI 写页面提示词 | Prompt | `references/prompts.md` |
 | 缺现成风格 / 动效 / 流程 / 设计 Skill，想找参考 | Upstream | `references/upstream.md`（Stringers 移动端、夏夏动效库网页动效、Vela UI 可商用组件结构与门禁、DawnUI 网页微交互〔非商业〕；核心层只取参数与结构，表现层可直用 vendor 现成组件） |
@@ -59,7 +59,9 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `scripts/check-tokens.mjs` | 校验 `tokens.css`、`index.html` 内联 / `#tokenCode`、`references/tokens.md` 颜色表一致，且组件无写死颜色 |
 | `scripts/check-android.mjs` | 校验 `android/DSTheme.kt` 与 `tokens.css` 的颜色、间距、圆角、字号、动效逐条一致 |
 | `scripts/check-css.mjs` | 校验 `soft-card.css` 与 `examples/*.html` 不写死圆角、字号、间距、颜色、时长、曲线与 `z-index` |
-| `scripts/check-presets.mjs` | 换主色 / 预设层协议门禁：5 主色 WCAG AA、5 档时长单调、3 曲线、默认零漂移与协议文档 |
+| `presets/` | 官方主题色预设（7 套，`data-accent` 运行时叠加或 `apply-preset.mjs` 烘焙） |
+| `scripts/check-presets.mjs` | 换主色 / 预设层协议门禁：5 主色 WCAG AA、5 档时长单调、3 曲线、默认零漂移、协议文档与官方预设（presets/*.css）校验 |
+| `scripts/apply-preset.mjs` | 主题色烘焙：`--list` 挑选官方预设，`--set <slug>` 同步写 tokens.css / index.html / DSTheme.kt / 文档表，`--reset` 恢复默认 |
 | `scripts/check-refs.mjs` | 校验文档路径与 `references/<文件>.md › 标题` 式引用 |
 | `scripts/check-expressive.mjs` | 校验表现层（8 项）：`--ex-*` 令牌、与核心隔离、字面量、作用域与减弱动态、showcase、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等） |

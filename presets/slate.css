@@ -1,0 +1,33 @@
+/* 主题预设 · 石墨蓝灰（slate）—— 强调色覆盖层，只动主色系令牌。
+ * 用法：<link rel="stylesheet" href="presets/slate.css"> + <html data-accent="slate">
+ * 深浅两套均已通过对比度门禁（node scripts/check-presets.mjs 校验）。
+ * 气质：中性 · 冷静；写作 / 笔记 / 极简类（近单色）
+ * 选型与产物说明见 references/tokens.md › 官方主题色预设。
+ */
+[data-accent="slate"]{
+  --ui-primary:#56677a;
+  --ui-primary-2:#8fa3b5;
+  --ui-primary-strong:#3e4e5f;
+  --ui-primary-soft:#e8edf2;
+  --ui-on-primary:#ffffff;
+  --ui-focus:#3e4e5f;
+  --ui-heat-0:#eef0f2;
+  --ui-heat-1:#dae1e8;
+  --ui-heat-2:#b3c1ce;
+  --ui-heat-3:#8fa3b5;
+  --ui-heat-4:#3e4e5f;
+}
+
+[data-accent="slate"][data-theme="dark"]{
+  --ui-primary:#9db2c6;
+  --ui-primary-2:#b7c7d6;
+  --ui-primary-strong:#9db2c6;
+  --ui-primary-soft:#212830;
+  --ui-on-primary:#0a0f14;
+  --ui-focus:#b7c7d6;
+  --ui-heat-0:#1f2226;
+  --ui-heat-1:#272e36;
+  --ui-heat-2:#333f4c;
+  --ui-heat-3:#4c5e70;
+  --ui-heat-4:#9db2c6;
+}

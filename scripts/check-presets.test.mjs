@@ -5,7 +5,7 @@ import { loadTokensCss } from './check-tokens.mjs';
 
 test('预设层协议门禁全部通过', () => {
   const checks = run();
-  assert.equal(checks.length, 4);
+  assert.equal(checks.length, 5);
   assert.deepEqual(checks.filter((c) => !c.ok), []);
 });
 

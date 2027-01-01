@@ -1,0 +1,33 @@
+/* 主题预设 · 翡翠绿（emerald）—— 强调色覆盖层，只动主色系令牌。
+ * 用法：<link rel="stylesheet" href="presets/emerald.css"> + <html data-accent="emerald">
+ * 深浅两套均已通过对比度门禁（node scripts/check-presets.mjs 校验）。
+ * 气质：自然 · 生机；通用偏自然 / 记录类
+ * 选型与产物说明见 references/tokens.md › 官方主题色预设。
+ */
+[data-accent="emerald"]{
+  --ui-primary:#2e9e77;
+  --ui-primary-2:#67c7a0;
+  --ui-primary-strong:#187654;
+  --ui-primary-soft:#e4f4ec;
+  --ui-on-primary:#ffffff;
+  --ui-focus:#187654;
+  --ui-heat-0:#eef2ef;
+  --ui-heat-1:#d5eee1;
+  --ui-heat-2:#a8e0c5;
+  --ui-heat-3:#66c299;
+  --ui-heat-4:#187654;
+}
+
+[data-accent="emerald"][data-theme="dark"]{
+  --ui-primary:#4fc495;
+  --ui-primary-2:#7fd9b3;
+  --ui-primary-strong:#4fc495;
+  --ui-primary-soft:#1c3a2f;
+  --ui-on-primary:#08130e;
+  --ui-focus:#7fd9b3;
+  --ui-heat-0:#222724;
+  --ui-heat-1:#273d33;
+  --ui-heat-2:#2f5c48;
+  --ui-heat-3:#35795b;
+  --ui-heat-4:#4fc495;
+}

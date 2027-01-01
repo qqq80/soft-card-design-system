@@ -2,16 +2,18 @@
 /**
  * check-presets.mjs — 主题预设层协议门禁（零依赖）。
  *
- * 本仓库不入库预设文件，只守「换肤 / 正交预设叠加」的协议底线：
+ * 守「换肤 / 正交预设叠加」的协议底线：
  *   1. 5 个可替换主色令牌在浅 / 深两套主题中齐备，且满足 WCAG AA（正文 4.5:1、图形 3:1）；
  *   2. 5 档时长单调递增，3 条曲线不变，45ms 错峰不进时长令牌；
  *   3. 默认零漂移：tokens.css 全部令牌在 index.html 内联与 #tokenCode 中逐条一致；
  *   4. 预设叠加时不覆盖 --ui-* 以外的命名空间、reduced-motion 收敛仍为 1ms；
- *   5. 协议文档入口（references/tokens.md › 主题预设层协议）齐备。
+ *   5. 协议文档入口（references/tokens.md › 主题预设层协议）齐备；
+ *   6. 官方主题色预设（presets/*.css）：只覆盖主色系键（5 主色 + focus + heat-0..4）、
+ *      浅深两块齐备，且叠加到默认令牌后 WCAG AA 全过。
  *
  * 用法：node scripts/check-presets.mjs [--json]   任一项失败退出码 1。
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadTokensCss, loadIndexTokens } from './check-tokens.mjs';
@@ -80,6 +82,47 @@ export function run() {
     if (!doc.includes(kw)) ed.push(`references/tokens.md 缺少协议要点「${kw}」`);
   }
   add('预设协议文档与 reduced-motion 收敛条款齐备', ed);
+
+  // 5. 官方主题色预设（presets/*.css）：键合规 + 浅深齐备 + WCAG AA
+  const pd = [];
+  const ALLOWED = new Set([...MAIN_COLORS, '--ui-focus', '--ui-heat-0', '--ui-heat-1', '--ui-heat-2', '--ui-heat-3', '--ui-heat-4']);
+  const presetsDir = path.join(ROOT, 'presets');
+  const files = existsSync(presetsDir) ? readdirSync(presetsDir).filter((f) => f.endsWith('.css')).sort() : [];
+  if (files.length === 0) pd.push('presets/ 下没有预设文件（官方预设色板缺失）');
+  const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const f of files) {
+    const src = strip(read(path.join('presets', f)));
+    const slug = f.replace(/\.css$/, '');
+    const pick = (sel) => {
+      const i = src.indexOf(sel);
+      if (i < 0) return {};
+      const start = src.indexOf('{', i);
+      const end = src.indexOf('}', start);
+      const out = {};
+      for (const m of src.slice(start + 1, end).matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) out[`--${m[1]}`] = m[2].trim();
+      return out;
+    };
+    const light = pick(`[data-accent="${slug}"]`);
+    const dark = pick(`[data-accent="${slug}"][data-theme="dark"]`);
+    if (Object.keys(light).length === 0) pd.push(`${f} 缺少浅色块 [data-accent="${slug}"]`);
+    if (Object.keys(dark).length === 0) pd.push(`${f} 缺少深色块 [data-accent="${slug}"][data-theme="dark"]`);
+    for (const [theme, vars] of [['light', light], ['dark', dark]]) {
+      const bad = Object.keys(vars).filter((k) => !ALLOWED.has(k));
+      if (bad.length) pd.push(`${f} ${theme} 覆盖了非主色系键：${bad.join(' ')}`);
+      const missing = [...ALLOWED].filter((k) => !vars[k]);
+      if (missing.length) pd.push(`${f} ${theme} 缺少键：${missing.join(' ')}`);
+      const merged = { ...t[theme], ...vars };
+      for (const [fgKey, bgKey, min, use] of PAIRS) {
+        if (!ALLOWED.has(fgKey) && !ALLOWED.has(bgKey)) continue;
+        const fg = merged[fgKey];
+        const bg = merged[bgKey];
+        if (!fg || !bg) continue;
+        const r = contrast(fg, bg);
+        if (!Number.isFinite(r) || r < min) pd.push(`${f} ${theme} ${fgKey}/${bgKey}（${use}）${r.toFixed(2)} < ${min}:1`);
+      }
+    }
+  }
+  add(`官方主题色预设键合规且满足 WCAG AA（${files.length} 套）`, pd);
 
   return checks;
 }

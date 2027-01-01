@@ -1,0 +1,33 @@
+/* 主题预设 · 海雾青（ocean）—— 强调色覆盖层，只动主色系令牌。
+ * 用法：<link rel="stylesheet" href="presets/ocean.css"> + <html data-accent="ocean">
+ * 深浅两套均已通过对比度门禁（node scripts/check-presets.mjs 校验）。
+ * 气质：清爽 · 平静；效率 / 阅读 / 天气类
+ * 选型与产物说明见 references/tokens.md › 官方主题色预设。
+ */
+[data-accent="ocean"]{
+  --ui-primary:#2b7a8c;
+  --ui-primary-2:#6fb1c2;
+  --ui-primary-strong:#1d5c6d;
+  --ui-primary-soft:#e2eff3;
+  --ui-on-primary:#ffffff;
+  --ui-focus:#1d5c6d;
+  --ui-heat-0:#edf1f2;
+  --ui-heat-1:#d5e7ec;
+  --ui-heat-2:#a8d0db;
+  --ui-heat-3:#6fb1c2;
+  --ui-heat-4:#1d5c6d;
+}
+
+[data-accent="ocean"][data-theme="dark"]{
+  --ui-primary:#7cc0d4;
+  --ui-primary-2:#9dd4e2;
+  --ui-primary-strong:#7cc0d4;
+  --ui-primary-soft:#16282e;
+  --ui-on-primary:#071114;
+  --ui-focus:#9dd4e2;
+  --ui-heat-0:#1d2224;
+  --ui-heat-1:#22333a;
+  --ui-heat-2:#2a4e58;
+  --ui-heat-3:#387486;
+  --ui-heat-4:#7cc0d4;
+}

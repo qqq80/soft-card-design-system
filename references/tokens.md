@@ -73,7 +73,7 @@ node scripts/check-android.mjs
 
 ## 主题预设层协议（项目层按需叠加）
 
-本仓库默认只有一组主色（换主色即替换 5 个值），**不入库预设文件**。项目需要多套气质时，可按正交覆盖层协议叠加，顺序固定、互不覆盖非目标键：
+规范**不圈死强调色**：默认只有一组主色（雾靛蓝），换主色即替换 5 个值；项目需要多套气质时，按正交覆盖层协议叠加，顺序固定、互不覆盖非目标键：
 
 1. **颜色预设**（`color`）：覆盖该项目的浅 / 深底色、表面、文字与 5 个主色；默认预设必须是空覆盖（零漂移）。
 2. **强调色预设**（`accent`）：只覆盖 `--ui-primary` 与 `--ui-primary-2` 等强调色键，可叠加到任意颜色预设上。
@@ -87,6 +87,35 @@ node scripts/check-android.mjs
 - 时长档单调递增，曲线仍只用 3 条，reduced-motion 收敛到 1ms；
 - 设计工具导入变量（如 Figma Variables）与 CSS 令牌逐条一致；
 - 默认预设零漂移：不叠加任何覆盖时与 `tokens.css` 完全一致。
+
+### 官方主题色预设（presets/）
+
+规范入库 7 套预校验的强调色预设（默认雾靛蓝不入库，即 `tokens.css` 本身），每套覆盖同一组 12 个键（5 主色 + `focus` + `heat-0..4`）的浅 / 深两套值，全部通过对比度门禁（`check-presets.mjs` 第 5 项自动校验）。**项目按气质选一套**，不是只能用默认：
+
+| 预设 | 浅色 `primary` / `primary-strong` | 气质与适用 |
+|---|---|---|
+| `emerald` 翡翠绿 | `#2E9E77` / `#187654` | 自然 · 生机；通用偏自然 / 记录类 |
+| `terracotta` 陶土珊瑚 | `#C4643C` / `#A34A28` | 温暖 · 有质感；生活 / 餐饮 / 手作类 |
+| `violet` 紫藤 | `#7B5EA7` / `#5D4484` | 优雅 · 有格调；工具 / 创作 / 知识类 |
+| `rose` 玫瑰豆沙 | `#B25B7A` / `#8E3F5C` | 柔和 · 亲和；健康 / 社区类 |
+| `ocean` 海雾青 | `#2B7A8C` / `#1D5C6D` | 清爽 · 平静；效率 / 阅读 / 天气类 |
+| `slate` 石墨蓝灰 | `#56677A` / `#3E4E5F` | 中性 · 冷静；写作 / 笔记 / 极简类（近单色） |
+| `moss` 苔绿 | `#6E8F3C` / `#516B2A` | 松弛 · 田园；园艺 / 环保 / 慢生活 |
+
+两种接入方式：
+
+1. **运行时叠加**（产品内多主题，用户可切换）：引入选中预设并声明——
+
+   ```html
+   <link rel="stylesheet" href="tokens.css">
+   <link rel="stylesheet" href="presets/terracotta.css">
+   <html lang="zh-CN" data-accent="terracotta">
+   ```
+
+   预设只覆盖主色系键，底色 / 文字 / 组件样式全部沿用默认；`data-theme="dark"` 时自动切到预设的深色值。
+2. **静态烘焙**（单文件 HTML / WebView 壳，固定一套强调色）：`node scripts/apply-preset.mjs --list` 挑选，`--set <slug>` 把主色值同步写进 `tokens.css`、`index.html`、`android/DSTheme.kt` 与本页颜色表，烘焙后全部门禁仍绿；`--reset` 恢复默认雾靛蓝。
+
+自造颜色时仍走「换主色的算法」并把新配对加进 `scripts/contrast.mjs` 的 `PAIRS` 校验；预设文件自身只允许主色系键，覆盖其他键会被 `check-presets.mjs` 拦下。
 
 ## 动效与层级
 

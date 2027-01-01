@@ -1,0 +1,33 @@
+/* 主题预设 · 陶土珊瑚（terracotta）—— 强调色覆盖层，只动主色系令牌。
+ * 用法：<link rel="stylesheet" href="presets/terracotta.css"> + <html data-accent="terracotta">
+ * 深浅两套均已通过对比度门禁（node scripts/check-presets.mjs 校验）。
+ * 气质：温暖 · 有质感；生活 / 餐饮 / 手作类
+ * 选型与产物说明见 references/tokens.md › 官方主题色预设。
+ */
+[data-accent="terracotta"]{
+  --ui-primary:#c4643c;
+  --ui-primary-2:#e0916c;
+  --ui-primary-strong:#a34a28;
+  --ui-primary-soft:#f9eae3;
+  --ui-on-primary:#ffffff;
+  --ui-focus:#a34a28;
+  --ui-heat-0:#f3efec;
+  --ui-heat-1:#f2ddd2;
+  --ui-heat-2:#e7bba5;
+  --ui-heat-3:#d88c63;
+  --ui-heat-4:#a34a28;
+}
+
+[data-accent="terracotta"][data-theme="dark"]{
+  --ui-primary:#e29269;
+  --ui-primary-2:#ecac8c;
+  --ui-primary-strong:#e29269;
+  --ui-primary-soft:#3a2318;
+  --ui-on-primary:#1a0d06;
+  --ui-focus:#ecac8c;
+  --ui-heat-0:#242020;
+  --ui-heat-1:#3a2a22;
+  --ui-heat-2:#553a2b;
+  --ui-heat-3:#7c553c;
+  --ui-heat-4:#e29269;
+}

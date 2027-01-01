@@ -1,0 +1,33 @@
+/* 主题预设 · 玫瑰豆沙（rose）—— 强调色覆盖层，只动主色系令牌。
+ * 用法：<link rel="stylesheet" href="presets/rose.css"> + <html data-accent="rose">
+ * 深浅两套均已通过对比度门禁（node scripts/check-presets.mjs 校验）。
+ * 气质：柔和 · 亲和；健康 / 社区类
+ * 选型与产物说明见 references/tokens.md › 官方主题色预设。
+ */
+[data-accent="rose"]{
+  --ui-primary:#b25b7a;
+  --ui-primary-2:#d18ca4;
+  --ui-primary-strong:#8e3f5c;
+  --ui-primary-soft:#f7e8ed;
+  --ui-on-primary:#ffffff;
+  --ui-focus:#8e3f5c;
+  --ui-heat-0:#f2eff0;
+  --ui-heat-1:#efdbe2;
+  --ui-heat-2:#dfb3c3;
+  --ui-heat-3:#c77e96;
+  --ui-heat-4:#8e3f5c;
+}
+
+[data-accent="rose"][data-theme="dark"]{
+  --ui-primary:#d690a8;
+  --ui-primary-2:#e2aabc;
+  --ui-primary-strong:#d690a8;
+  --ui-primary-soft:#331e28;
+  --ui-on-primary:#1b0c12;
+  --ui-focus:#e2aabc;
+  --ui-heat-0:#232022;
+  --ui-heat-1:#33252c;
+  --ui-heat-2:#4a3340;
+  --ui-heat-3:#6e4b5c;
+  --ui-heat-4:#d690a8;
+}

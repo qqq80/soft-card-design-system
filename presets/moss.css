@@ -1,0 +1,33 @@
+/* 主题预设 · 苔绿（moss）—— 强调色覆盖层，只动主色系令牌。
+ * 用法：<link rel="stylesheet" href="presets/moss.css"> + <html data-accent="moss">
+ * 深浅两套均已通过对比度门禁（node scripts/check-presets.mjs 校验）。
+ * 气质：松弛 · 田园；园艺 / 环保 / 慢生活
+ * 选型与产物说明见 references/tokens.md › 官方主题色预设。
+ */
+[data-accent="moss"]{
+  --ui-primary:#6e8f3c;
+  --ui-primary-2:#9bb86e;
+  --ui-primary-strong:#516b2a;
+  --ui-primary-soft:#ebf2e1;
+  --ui-on-primary:#ffffff;
+  --ui-focus:#516b2a;
+  --ui-heat-0:#eff1ec;
+  --ui-heat-1:#dfead0;
+  --ui-heat-2:#c1d8a0;
+  --ui-heat-3:#9bb86e;
+  --ui-heat-4:#516b2a;
+}
+
+[data-accent="moss"][data-theme="dark"]{
+  --ui-primary:#a4c478;
+  --ui-primary-2:#bdd49b;
+  --ui-primary-strong:#a4c478;
+  --ui-primary-soft:#242d18;
+  --ui-on-primary:#0d1206;
+  --ui-focus:#bdd49b;
+  --ui-heat-0:#212420;
+  --ui-heat-1:#2b3322;
+  --ui-heat-2:#3b4a2c;
+  --ui-heat-3:#586c3e;
+  --ui-heat-4:#a4c478;
+}

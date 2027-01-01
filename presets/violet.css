@@ -1,0 +1,33 @@
+/* 主题预设 · 紫藤（violet）—— 强调色覆盖层，只动主色系令牌。
+ * 用法：<link rel="stylesheet" href="presets/violet.css"> + <html data-accent="violet">
+ * 深浅两套均已通过对比度门禁（node scripts/check-presets.mjs 校验）。
+ * 气质：优雅 · 有格调；工具 / 创作 / 知识类
+ * 选型与产物说明见 references/tokens.md › 官方主题色预设。
+ */
+[data-accent="violet"]{
+  --ui-primary:#7b5ea7;
+  --ui-primary-2:#a48bc9;
+  --ui-primary-strong:#5d4484;
+  --ui-primary-soft:#efeaf7;
+  --ui-on-primary:#ffffff;
+  --ui-focus:#5d4484;
+  --ui-heat-0:#f0eff3;
+  --ui-heat-1:#e2dcf0;
+  --ui-heat-2:#c5b8e2;
+  --ui-heat-3:#9c85c9;
+  --ui-heat-4:#5d4484;
+}
+
+[data-accent="violet"][data-theme="dark"]{
+  --ui-primary:#ac93d4;
+  --ui-primary-2:#c2afdf;
+  --ui-primary-strong:#ac93d4;
+  --ui-primary-soft:#271e38;
+  --ui-on-primary:#120c1e;
+  --ui-focus:#c2afdf;
+  --ui-heat-0:#212028;
+  --ui-heat-1:#2c2839;
+  --ui-heat-2:#3c3554;
+  --ui-heat-3:#584c7d;
+  --ui-heat-4:#ac93d4;
+}

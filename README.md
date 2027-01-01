@@ -3,10 +3,10 @@
 一套可跨项目复用的界面设计规范：**浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊**。
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需替换一组主色，其余全部沿用。
 
-从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`；v4.1 接入同作者自产上游 Vela UI（MIT 可商用）的结构与工程纪律，新增核心组件 `.sc-theme-toggle` / `.sc-toast-stack`，补入 JS 计时跟令牌、WebView rAF 时钟分叉、减弱动态双保险与预设层协议门禁；v4.2 主色由翡翠绿换为雾靛蓝（54 对对比度全部重算），并新增「应用启动图标」规范：图标一律「中性浅底 + 主色图形」，禁止主色满铺当图标底，AI 打包 app 时照配方出 adaptive icon 与 PWA maskable 图标。
+从 v1.1 起本仓库同时是一个**可被 AI 代理加载的设计技能（Agent Skill）**（入口 `SKILL.md`、分册、组件、脚本、用例）；v2.0 起补齐 **网页 + 安卓双端**：安卓令牌映射 `android/DSTheme.kt`、平台差异与壳集成规范、Google DESIGN.md 兼容入口 `DESIGN.md`；v3.0 起动效收敛为 **3 条曲线、5 档时长**（逐条标注开源出处），组件样式全部令牌化，并由 `scripts/check-css.mjs` 拦截写死的圆角 / 字号 / 间距 / 时长 / 曲线 / 层级；v3.1 补入 Stringers Craft Floor 的反 AI 味底线与 60fps 动效纪律，并更正致谢归类；v3.2 确立「上游取用」：缺现成风格 / 动效 / 流程 / 设计 Skill 先去 Stringers 取（`references/upstream.md`），资产不入库、不造轮子；v3.3 把「分支开发、攒够一版再推 `main` 发版」写进仓库规则（见 `AGENTS.md › 分支与发布`）；v3.4 把规范文字与组件实现对齐：松手回弹与折叠箭头回到 `0.40s`（`--ui-dur-slow`）、图标选中过冲收到 `1.065`（6.5%）、45ms 错峰明确为延迟间隔，`check-css.mjs` 新增拦截裸写 `ease` / `linear` 与非 45ms 延迟；v3.5 接入网页动效上游「夏夏动效库」（MIT）与非商业微交互上游「DawnUI」（PolyForm Noncommercial 1.0.0），与移动端上游 Stringers 互补，同样只取参数、结构与交互检查项，资产不入库；DawnUI 另标非商业许可边界。v4.0 拆出**表现层（Expressive Tier）** 双轨子规范：核心克制层不变，显式开启 `data-surface="expressive"` 才生效；现成微交互直接取上游（DawnUI 8 个隔离为非商业、夏夏 2 个 MIT），弹簧参数参考 Stringers，核心仍不依赖 `vendor/`；v4.1 接入同作者自产上游 Vela UI（MIT 可商用）的结构与工程纪律，新增核心组件 `.sc-theme-toggle` / `.sc-toast-stack`，补入 JS 计时跟令牌、WebView rAF 时钟分叉、减弱动态双保险与预设层协议门禁；v4.2 主色由翡翠绿换为雾靛蓝（54 对对比度全部重算），并新增「应用启动图标」规范：图标一律「中性浅底 + 主色图形」，禁止主色满铺当图标底，AI 打包 app 时照配方出 adaptive icon 与 PWA maskable 图标。；v4.3 强调色不再圈死：参照 REX-Player 的种子色思路，入库 7 套预校验主题色预设（`presets/*.css`，运行时 `data-accent` 叠加）与烘焙脚本 `apply-preset.mjs`（静态写死一套），项目按气质与项目特色选色。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.2**（2027-01）
+- 当前版本：**v4.3**（2027-01）
 - 样板页（只引 `tokens.css` + `soft-card.css`）：`examples/example.html`；表现层展台：`showcase.html`（显式启用 `data-surface="expressive"`，含现成组件实机）
 
 > 视觉与动效语言源自 [清心记](https://github.com/qqq80/qingxinji) v1.3 改版，借鉴了 [Melody](https://github.com/Haif-07/Melody) 的 Miuix 风格卡片与交互逻辑，并去掉了全部业务绑定后独立成册。针对清心记的专用规范保留在清心记仓库的 `design-system/` 目录。
@@ -115,7 +115,8 @@ node scripts/contrast.mjs --fg "#2A5D8F" --bg "#FFFFFF"
 node scripts/check-tokens.mjs                  # tokens.css ↔ index.html ↔ tokens.md
 node scripts/check-android.mjs                 # tokens.css ↔ android/DSTheme.kt
 node scripts/check-css.mjs                     # soft-card.css 与示例页令牌化（无字面量）
-node scripts/check-presets.mjs                 # 换主色 / 预设层协议门禁（AA、时长单调、默认零漂移）
+node scripts/check-presets.mjs                 # 换主色 / 预设层协议门禁（AA、时长单调、默认零漂移、官方预设校验）
+node scripts/apply-preset.mjs --list           # 官方主题色预设：--set <slug> 烘焙 / --reset 恢复默认
 node scripts/check-expressive.mjs              # 表现层令牌 / 隔离 / 许可 / showcase / 安卓映射（8 项）
 node scripts/check-refs.mjs                    # 引用与路径
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
@@ -136,6 +137,13 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 5. 收尾：`git tag v4.2 && git push origin v4.2`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
+
+## v4.3 改了什么
+
+- **强调色不再圈死**：v4.2 把主色换成雾靛蓝解决了「默认太丑」，但规范仍然只有一个默认值；v4.3 参照 REX-Player 的种子色思路（只定种子、色板由门禁保证），把默认值降级为「预设之一」，入库 **7 套官方主题色预设** `presets/{emerald,terracotta,violet,rose,ocean,slate,moss}.css`——每套只覆盖主色系 12 键（5 主色 + focus + heat-0..4）的浅 / 深两套值，全部预校验 WCAG AA；
+- **两种接入方式**：产品内多主题用运行时叠加（`presets/<slug>.css` + `<html data-accent="<slug>">`，`data-theme="dark"` 自动切深色值）；单文件 HTML / WebView 壳用 `node scripts/apply-preset.mjs --set <slug>` 静态烘焙（同步写 `tokens.css`、`index.html`、`android/DSTheme.kt` 与文档颜色表，`--reset` 恢复默认），烘焙后全部门禁保持全绿；
+- **门禁升级**：`check-presets.mjs` 4 → 5 项，新增「官方预设键合规 + 浅深齐备 + WCAG AA」自动校验（覆盖非主色系键会被拦下）；`references/tokens.md` 新增「官方主题色预设」节（选型表 + 接入方式），`SKILL.md` 加路由与触发词「主题色 / 换主题 / 选配色」；
+- **版本**：`README` / `index.html` / `showcase.html` v4.3，`DESIGN.md` `4.3.0`。
 
 ## v4.2 改了什么
 
