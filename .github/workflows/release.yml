@@ -31,12 +31,12 @@ jobs:
           const tag = process.env.TAG;
           const log = readFileSync('CHANGELOG.md', 'utf8').replace(/\r\n?/g, '\n');
           const esc = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const m = log.match(new RegExp(`^## ${esc}[^\\n]*\\n([\\s\\S]*?)(?=^## v|\\Z)`, 'm'));
+          const m = log.match(new RegExp(`^## ${esc}(?=[\\s·（(]|$)[^\\n]*\\n([\\s\\S]*?)(?=^## v|\\Z)`, 'm'));
           if (!m) {
             console.error(`CHANGELOG.md 中未找到 ${tag} 的段落`);
             process.exit(1);
           }
-          const header = log.match(new RegExp(`^## ${esc}([^\\n]*)`, 'm'))?.[1] || '';
+          const header = log.match(new RegExp(`^## ${esc}(?=[\\s·（(]|$)([^\\n]*)`, 'm'))?.[1] || '';
           const subtitle = header.split('·').slice(1).join('·').trim();
           const title = subtitle ? `${tag} · ${subtitle}` : tag;
           writeFileSync('/tmp/release-body.md', m[1].trim() + '\n');

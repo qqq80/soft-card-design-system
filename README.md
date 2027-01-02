@@ -68,6 +68,7 @@ node scripts/apply-preset.mjs --reset         # 恢复默认雾靛蓝
 | `references/` | 15 篇分册：令牌、组件、布局、动效、无障碍、平台差异、安卓、表现层、提示词、上游取用、评审、构建、审计、清单、[踩坑录](references/pitfalls.md) |
 | `scripts/*.mjs` | 校验与工具（见下方「自检命令」）；`scripts/*.test.mjs` 为配套自测；`package.json` 只声明可选依赖（axe 扫描用），运行时仍零依赖 |
 | `evals/cases.json` | 24 条中文评审 / 新建 / 审计 / 安卓 / 步进器等用例（含期望与禁止项） |
+| `reports/` | 一页式验收汇报（如 `v4.5.1-acceptance.html`），随预览产物上传、由 Pages 发布 |
 
 ## 快速开始
 
@@ -145,11 +146,14 @@ node scripts/apply-preset.mjs --list           # 主题色预设：--set <slug> 
 node scripts/check-expressive.mjs              # 表现层校验（8 项）
 node scripts/check-constraints.mjs             # 质量门槛一致性（constraints.json ↔ 令牌 ↔ 文档）
 node scripts/check-refs.mjs                    # 引用、路径、用例数与页面版本号
+node scripts/check-release.mjs                 # 发版预检（CHANGELOG ↔ constraints.json ↔ release.yml）
+node scripts/install-skill.mjs [--check]       # 同步安装本机 Skill（--check 只查漂移）
 node scripts/suggest-contrast.mjs --fg "#7FA9D1" --bg "#FFFFFF"   # 不达标时求最小改动合规色
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
 node scripts/audit.mjs path/to/app.css --baseline audit-baseline.json   # 只看新增问题
 node scripts/extract-design.mjs path/to/project --out DESIGN.extracted.md # 逆向抽取设计系统草稿
 node scripts/check-a11y.mjs                    # axe 扫描（需先 npm install；四页 × 深浅，0 条 serious/critical）
+node scripts/check-layout.mjs                  # 布局回归（320/390/1280 × 深浅 × 大字，0 横向溢出；需 npm install）
 node scripts/check-backkey.mjs page.html --shell MainActivity.java  # WebView 壳返回键契约
 node --test scripts/*.test.mjs                 # 脚本自测
 npx @google/design.md lint DESIGN.md           # 核心 DESIGN.md 兼容校验（0 error）
