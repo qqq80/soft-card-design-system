@@ -6,7 +6,7 @@
  *   --strict  P1 也视为失败（默认只有 P0 导致退出码 1）
  *
  * 检查项（启发式，结论需人工复核）：
- *   P0  写死颜色（hex / rgb / hsl）
+ *   P0  写死颜色（hex / rgb / hsl；meta theme-color 例外，浏览器不解析 var()）
  *   P0  font-size < 12px（底栏标签 11px 例外，会单独标注）
  *   P0  animation / transition 存在但未处理 prefers-reduced-motion
  *   P1  无限循环动画（loading / spinner / skeleton 等关键词行除外）
@@ -63,8 +63,9 @@ export function analyze(text, file = '<input>') {
     const t = raw.trim();
     if (!t || t.startsWith('/*') || t.startsWith('*') || t.startsWith('//')) return;
 
-    // 写死颜色（令牌定义行除外）
-    if (!/^\s*--[\w-]+\s*:/.test(raw)) {
+    // 写死颜色（令牌定义行与 meta theme-color 除外：meta content 不解析 CSS 变量）
+    const themeMetaLine = /<meta\b[^>]*name=["']theme-color["']|meta\[?name=["']?theme-color["']?\]?/i.test(raw);
+    if (!/^\s*--[\w-]+\s*:/.test(raw) && !themeMetaLine) {
       const hex = raw.match(/#[0-9a-fA-F]{3,8}\b/g);
       if (hex && !/href="#|xlink:href="#|url\(#/.test(raw)) {
         findings.push({

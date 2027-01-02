@@ -79,8 +79,8 @@ export function extractFromSources(sources) {
       hardcodedHex += 1;
     }
     for (const m of text.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
-      const v = m[2].trim().replace(/\s+/g, ' ').slice(0, 60);
-      vars[m[1]] = v;
+      const raw = m[2].trim().replace(/\s+/g, ' ');
+      vars[m[1]] = raw.length > 140 ? `${raw.slice(0, 139)}…` : raw;
     }
     for (const m of text.matchAll(/font-family\s*:\s*([^;{}]+)/g)) {
       const v = m[1].trim().replace(/\s+/g, ' ').slice(0, 80);
@@ -124,7 +124,7 @@ export function extractFromSources(sources) {
 const UNKNOWN = '未识别（unknown）';
 
 function row(label, value) {
-  return `| ${label} | ${value} |`;
+  return `| ${label} | ${String(value).replace(/\|/g, '\\|')} |`;
 }
 
 export function renderMarkdown(r, rootLabel = '<项目>') {
@@ -147,7 +147,7 @@ export function renderMarkdown(r, rootLabel = '<项目>') {
     lines.push('');
     lines.push('| 变量 | 值 |');
     lines.push('|---|---|');
-    for (const v of r.vars) lines.push(`| \`${v.name}\` | \`${v.value}\` |`);
+    for (const v of r.vars) lines.push(row('`' + v.name + '`', '`' + v.value + '`'));
     lines.push('');
     lines.push(`共 ${r.varCount} 个变量。`);
     lines.push('');

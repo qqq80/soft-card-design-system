@@ -1,6 +1,6 @@
 ---
 name: soft-card-design
-description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）；v4.3 强调色不再圈死：入库 7 套官方主题色预设（presets/*.css）与烘焙脚本 apply-preset.mjs，项目按气质选色；v4.4 新增核心数字步进器 `.sc-stepper`，并显式化质量门槛（constraints.json + check-constraints.mjs）、对比度自动求解（suggest-contrast.mjs）、源码逆向抽取（extract-design.mjs）、审计基线对比（audit.mjs --baseline）与踩坑录（references/pitfalls.md）。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、主题色、换主题、选配色、启动图标、app 图标、质量门槛、避坑、踩坑、踩过什么雷、对比度不达标、逆向抽取设计系统、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子、步进器、数字输入、number spinner。
+description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）；v4.3 强调色不再圈死：入库 7 套官方主题色预设（presets/*.css）与烘焙脚本 apply-preset.mjs，项目按气质选色；v4.4 新增核心数字步进器 `.sc-stepper`，并显式化质量门槛（constraints.json + check-constraints.mjs）、对比度自动求解（suggest-contrast.mjs）、源码逆向抽取（extract-design.mjs）、审计基线对比（audit.mjs --baseline）与踩坑录（references/pitfalls.md）；v4.5 打磨 `.sc-stepper` 交互（令牌派生长按连发、边界禁用、Home/End 与输入过滤、`aria-valuenow`、减弱动态降级），固化 4 页 × 浅深无障碍基线（`a11y-baseline.json` + `check-a11y.mjs`）与 CI 分支预览产物，沉淀 Vela UI 交互纪律映射（`references/vela-ui-mapping.md`），并由 `release.yml` 从 CHANGELOG 自动生成 Release notes。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、主题色、换主题、选配色、启动图标、app 图标、质量门槛、避坑、踩坑、踩过什么雷、对比度不达标、逆向抽取设计系统、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子、步进器、数字输入、number spinner、长按连发、无障碍基线、分支预览、预览产物、Release notes。
 ---
 
 # Soft Card Design
@@ -68,7 +68,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `presets/` | 官方主题色预设（7 套，`data-accent` 运行时叠加或 `apply-preset.mjs` 烘焙） |
 | `scripts/check-presets.mjs` | 换主色 / 预设层协议门禁：5 主色 WCAG AA、5 档时长单调、3 曲线、默认零漂移、协议文档与官方预设（presets/*.css）校验 |
 | `scripts/apply-preset.mjs` | 主题色烘焙：`--list` 挑选官方预设，`--set <slug>` 同步写 tokens.css / index.html / DSTheme.kt / 文档表，`--reset` 恢复默认 |
-| `scripts/check-refs.mjs` | 校验文档路径与 `references/<文件>.md › 标题` 式引用 |
+| `scripts/check-refs.mjs` | 校验文档路径与 `references/<文件>.md › 标题` 式引用、文档用例数/版本，以及三页标题/版本徽标/页脚与 SKILL 描述对齐 `constraints.json › version` |
 | `scripts/check-expressive.mjs` | 校验表现层（8 项）：`--ex-*` 令牌、与核心隔离、字面量、作用域与减弱动态、showcase、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等）；`--write-baseline` / `--baseline <json>` 只看新增问题 |
 | `scripts/check-a11y.mjs` | axe-core 扫描 index / presets / showcase / example 四页深浅两套（可选依赖：`npm install` 装 playwright-core + axe-core）；只报 serious / critical，与 `a11y-baseline.json` 对比只报新增 |
