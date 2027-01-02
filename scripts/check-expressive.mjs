@@ -8,7 +8,7 @@
  *   3. expressive.css 与夏夏嵌入壳不写死颜色 / 圆角 / 字号 / 动效字面量 / z-index，
  *      并包含显式作用域与 prefers-reduced-motion 降级；
  *   4. showcase.html 显式启用 data-surface="expressive"、本地 iframe 均存在、无外链资源；
- *   5. DawnUI（PolyForm Noncommercial）保留 Required Notice 与许可，夏夏（MIT）保留 LICENSE.txt；
+ *   5. DawnUI（PolyForm Noncommercial）保留 Required Notice 与许可，夏夏 / Uiverse（MIT）保留逐组件许可与署名；
  *   6. android/DSExpress.kt 的时长 / 曲线 / 错峰 / 弹簧与 expressive-tokens.css 一致；
  *   7. 文档入口 DESIGN-EXPRESSIVE.md、references/expressive.md、THIRD-PARTY-NOTICES.md 存在。
  *
@@ -144,6 +144,52 @@ function parseKtSprings(src) {
   return out;
 }
 
+/** 逐组件 MIT 文件头与 Uiverse 原作者署名校验（通用，不绑定具体组件清单） */
+export function checkVendorAttribution(root = ROOT) {
+  const readAt = (rel) => readFileSync(path.join(root, rel), 'utf8').replace(/\r\n?/g, '\n');
+  const existsAt = (rel) => existsSync(path.join(root, rel));
+  const dirOf = (rel) => {
+    if (!existsAt(rel)) return [];
+    try {
+      return readdirSync(path.join(root, rel), { withFileTypes: true });
+    } catch {
+      return [];
+    }
+  };
+  const hits = [];
+  const xiaxia = 'expressive/vendor/xiaxia';
+  if (existsAt(xiaxia)) {
+    for (const e of dirOf(xiaxia)) {
+      if (!e.isDirectory()) continue;
+      const lic = `${xiaxia}/${e.name}/LICENSE.txt`;
+      if (!existsAt(lic) || !/MIT License/.test(readAt(lic))) hits.push(`${lic} 缺失或不含 MIT License`);
+      for (const f of dirOf(`${xiaxia}/${e.name}`)) {
+        if (!f.isFile() || !f.name.endsWith('.html')) continue;
+        const t = readAt(`${xiaxia}/${e.name}/${f.name}`);
+        if (!t.includes('MIT License') || !/Copyright \(c\)/i.test(t)) {
+          hits.push(`xiaxia/${e.name}/${f.name} 缺少逐组件 MIT 文件头与版权声明`);
+        }
+      }
+    }
+  }
+  const uiverse = 'expressive/vendor/uiverse';
+  if (existsAt(uiverse)) {
+    const lic = `${uiverse}/LICENSE.txt`;
+    if (!existsAt(lic) || !/MIT License/.test(readAt(lic))) hits.push(`${lic} 缺失或不含 MIT License`);
+    const files = dirOf(uiverse).filter((e) => e.isFile() && e.name.endsWith('.html'));
+    if (!files.length) hits.push(`${uiverse} 无组件`);
+    for (const f of files) {
+      const t = readAt(`${uiverse}/${f.name}`);
+      if (!t.includes('From Uiverse.io by')) hits.push(`uiverse/${f.name} 缺少原作者署名（From Uiverse.io by）`);
+      if (!t.includes('MIT')) hits.push(`uiverse/${f.name} 缺少 MIT 标注`);
+    }
+    if (existsAt('THIRD-PARTY-NOTICES.md') && !readAt('THIRD-PARTY-NOTICES.md').includes('Uiverse')) {
+      hits.push('THIRD-PARTY-NOTICES.md 未标注 Uiverse');
+    }
+  }
+  return hits;
+}
+
 export function run() {
   const checks = [];
   const add = (name, hits) => checks.push({ name, ok: hits.length === 0, detail: hits });
@@ -218,7 +264,8 @@ export function run() {
     let m;
     const re = /<iframe[^>]*\ssrc="([^"]+)"/g;
     while ((m = re.exec(html))) {
-      if (!exists(m[1])) showHits.push(`showcase.html 的 iframe 源不存在：${m[1]}`);
+      const srcPath = m[1].split(/[?#]/)[0];
+      if (!exists(srcPath)) showHits.push(`showcase.html 的 iframe 源不存在：${m[1]}`);
     }
     const frames = [...html.matchAll(/<iframe[^>]*\ssrc="([^"]+)"/g)].map((x) => x[1]);
     if (!frames.some((s) => s.includes('dawnui/'))) showHits.push('showcase.html 未使用 DawnUI 现成组件');
@@ -243,12 +290,13 @@ export function run() {
       if (!t.includes('PolyForm Noncommercial License 1.0.0')) licHits.push(`${f} 缺少 PolyForm 许可声明`);
     }
   }
-  for (const dir of ['expressive/vendor/xiaxia', 'expressive/vendor/xiaxia/nav-label', 'expressive/vendor/xiaxia/count-roll']) {
-    if (!exists(`${dir}/LICENSE.txt`) || !/MIT License/.test(read(`${dir}/LICENSE.txt`))) licHits.push(`${dir} 缺少 MIT LICENSE.txt`);
+  if (!exists('expressive/vendor/xiaxia/LICENSE.txt') || !/MIT License/.test(read('expressive/vendor/xiaxia/LICENSE.txt'))) {
+    licHits.push('expressive/vendor/xiaxia 缺少 MIT LICENSE.txt');
   }
   for (const f of ['expressive/vendor/xiaxia/nav-label/effect.js', 'expressive/vendor/xiaxia/count-roll/effect.js']) {
     if (!exists(f)) licHits.push(`缺少现成组件实现 ${f}`);
   }
+  licHits.push(...checkVendorAttribution(ROOT));
   if (!exists('THIRD-PARTY-NOTICES.md')) licHits.push('缺少 THIRD-PARTY-NOTICES.md');
   else {
     const n = read('THIRD-PARTY-NOTICES.md');
@@ -256,7 +304,7 @@ export function run() {
       if (!n.includes(word)) licHits.push(`THIRD-PARTY-NOTICES.md 未标注 ${word}`);
     }
   }
-  add('上游组件保留许可与 Required Notice（DawnUI 非商业 / 夏夏 MIT / Stringers MIT）', licHits);
+  add('上游组件保留许可与 Required Notice（DawnUI 非商业 / 夏夏 MIT / Uiverse MIT / Stringers MIT）', licHits);
 
   // 7. 安卓映射
   const ktHits = [];

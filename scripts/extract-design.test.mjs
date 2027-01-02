@@ -46,6 +46,17 @@ test('markdown 草稿含全部章节，未识别项不编造', () => {
   assert.match(md, /font-family \| 未识别（unknown）/);
 });
 
+test('长变量值（如 font-family 栈）不被半截截断，且表格转义竖线', () => {
+  const stack = '-apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+  const r = extractFromSources([{ path: 'tokens.css', text: `:root { --font-sans: ${stack}; --shadow: 0 1px 2px rgba(0,0,0,.1) | 0 2px 8px rgba(0,0,0,.08); }` }]);
+  assert.equal(r.vars.find((v) => v.name === '--font-sans').value, stack);
+  const md = renderMarkdown(r, 'demo');
+  assert.match(md, /\| `--font-sans` \| [^\n]*"Microsoft YaHei", sans-serif` \|/);
+  const shadowRow = md.split('\n').find((l) => l.includes('`--shadow`'));
+  assert.match(shadowRow, /\\\|/);
+  assert.equal(shadowRow.split(/(?<!\\)\|/).length, 4, '竖线应被转义，表格仍为两列');
+});
+
 test('空输入不会抛错', () => {
   const r = extractFromSources([]);
   assert.equal(r.files, 0);

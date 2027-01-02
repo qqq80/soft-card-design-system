@@ -144,7 +144,7 @@ node scripts/check-presets.mjs                 # 预设层协议门禁（AA、�
 node scripts/apply-preset.mjs --list           # 主题色预设：--set <slug> 烘焙 / --reset 恢复默认
 node scripts/check-expressive.mjs              # 表现层校验（8 项）
 node scripts/check-constraints.mjs             # 质量门槛一致性（constraints.json ↔ 令牌 ↔ 文档）
-node scripts/check-refs.mjs                    # 引用与路径
+node scripts/check-refs.mjs                    # 引用、路径、用例数与页面版本号
 node scripts/suggest-contrast.mjs --fg "#7FA9D1" --bg "#FFFFFF"   # 不达标时求最小改动合规色
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
 node scripts/audit.mjs path/to/app.css --baseline audit-baseline.json   # 只看新增问题

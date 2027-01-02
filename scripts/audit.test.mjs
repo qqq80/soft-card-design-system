@@ -14,6 +14,15 @@ test('audit 捕捉裸写 setTimeout 毫秒数与混用 rAF / performance.now', (
   assert.ok(hits.some((h) => h.rule === '减弱动态' && h.level === 'P0'));
 });
 
+test('audit 不把 meta theme-color 的颜色字面量当成写死颜色误报', () => {
+  const code = `<meta name="theme-color" content="#F4F6F5">
+<script>const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#0F1210');</script>
+<style>.x { color: #ff0000; }</style>`;
+  const hits = analyze(code, 'demo.html').filter((h) => h.rule === '写死颜色');
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].msg, /#ff0000/);
+});
+
 test('audit 对令牌化写法与单一时钟不报计时类提示', () => {
   const code = `
     .x { transition: opacity var(--ui-dur-fast) var(--ui-ease-standard); }
@@ -52,7 +61,7 @@ test('audit CLI：--write-baseline 后 --baseline 让存量不再失败', async 
   const page = path.join(dir, 'page.html');
   const base = path.join(dir, 'baseline.json');
   writeFileSync(page, '.a { color: #ff0000; }');
-  const cli = path.resolve('scripts/audit.mjs');
+  const cli = new URL('./audit.mjs', import.meta.url).pathname;
   execFileSync(process.execPath, [cli, page, '--write-baseline', base]);
   const saved = JSON.parse(readFileSync(base, 'utf8'));
   assert.ok(Object.keys(saved.counts).length >= 1);

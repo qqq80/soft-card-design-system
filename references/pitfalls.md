@@ -41,6 +41,18 @@
 | 雷 | 根因 | 已固化 | 自查 |
 |---|---|---|---|
 | README 越写越长越乱（版本流水、章节堆叠） | 把「历史」和「当前能力」混在 README | 版本流水迁入 `CHANGELOG.md`；README 只留当前版本与当前能力 | 新版本写 CHANGELOG；README 只加「当前怎么用」 |
-| 版本号散在 4 处，发版时漏改 | 无单一来源 | Vela UI 站点版本从 `package.json` 读取；本仓库 `constraints.json › version` 与 `DESIGN.md` 由 `check-constraints.mjs` 对齐 | 发版前跑全量门禁找漂移 |
+| 版本号散在 4 处，发版时漏改 | 无单一来源 | `constraints.json › version` 与 `DESIGN.md` 由 `check-constraints.mjs` 对齐；`check-refs.mjs` 再核对三张主页面的 `<title>` / 版本徽标 / 页脚与 `SKILL.md` description 的最新版本 | 发版前跑全量门禁找漂移（v4.5 曾漏改 `presets.html` 与 `SKILL.md`） |
 | 文档引用了不存在的组件 / 文件 | 手写目录与实物脱节 | `check-refs.mjs` 校验路径与 `› 标题` 引用 | 写链接前先确认文件存在 |
 | 同样的坑在下一个项目重演 | 经验只留在提交记录里 | 本文件 | 踩坑当轮就补一条，并尽量升级成门禁或清单项 |
+
+## 工具链实战层
+
+来自 [清心记](https://github.com/qqq80/qingxinji)（单文件 HTML + 独立 tokens CSS）上跑 `extract-design.mjs` → `audit.mjs --baseline` → `suggest-contrast.mjs` 的端到端验收（6 个源文件、483 处硬编码颜色、65 条提示 / 38 条 P0）。
+
+| 雷 | 根因 | 已固化 | 自查 |
+|---|---|---|---|
+| `<meta name="theme-color" content="#F4F6F5">` 被审计报 P0 写死颜色，建议改成 `var()` | `meta` 的 `content` 不是 CSS 属性，浏览器根本不解析 CSS 变量；JS 动态切深浅时也只能写十六进制 | `audit.mjs` 跳过 `<meta name="theme-color">` 与 `meta[name="theme-color"]` 赋值行，保留其他颜色检测；补单测 | 遇到「颜色不能令牌化」的原生宿主属性（meta、manifest、Android XML），先确认宿主是否支持变量，别机械清零 |
+| 长 `font-family` 变量被抽成 `"PingFang SC", "HarmonyOS` 半截字符串 | `extract-design.mjs` 曾对变量值硬切 60 字符，正好切在字体栈中间；值含 `|` 还会撑破 Markdown 表格 | 变量值上限提到 140 字符并标省略号，`row()` 转义 `|`；补单测 | 抽取草稿里看到引号不闭合或截断，先查长度上限，不要当成源码问题 |
+| 图标内 11px 字形、业务 `setTimeout(…, 1000)` 被报 P1 | `audit.mjs` 是启发式：无法分辨「18px 圆圈里的 `?`」与正文小字，也无法分辨「动效时长」与「防抖 / 提醒定时」 | 无门禁（保持 P1 不阻断，避免误杀） | 只把 P0 当硬伤、P1 逐条人工复核；业务定时不要为了消警硬塞 `--ui-dur-*`，按 `references/motion.md` 区分动效与业务时钟 |
+| 主色在浅底上对比度不够，靠肉眼调不准 | 清心记的高频灰绿 `#8EA79D` 在白底仅 2.57:1 | `suggest-contrast.mjs --fg "#8EA79D" --bg "#FFFFFF"` 给出同色相最小改动 `#607C71`（4.55:1） | 换肤 / 迁令牌前先按浅深两套背景各求一次，再写进令牌 |
+| 单文件 HTML 与独立 design-tokens.css 双份维护，抽取结果混在一起 | 应用内嵌了一份令牌副本，设计系统目录另有一份；直接扫整仓会同时统计两份 | 无门禁（流程） | 先抽 `design-system/*.css` 得权威令牌，再抽主 HTML 查漂移；**基线按「规则 + 消息指纹」统计**，改一个色值会同时产生「新增 1 条 / 已消除 1 条」，属正常 |

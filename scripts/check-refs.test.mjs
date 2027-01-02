@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { run, verifyEvalDocs } from './check-refs.mjs';
+import { run, verifyEvalDocs, verifyPageVersions } from './check-refs.mjs';
 
 test('仓库当前引用检查全部通过', () => {
   const checks = run();
@@ -45,6 +45,45 @@ test('verifyEvalDocs 能发现用例数、version 与门槛漂移', () => {
     assert.ok(hits.some((h) => h.includes('README.md 写「20 条中文')));
     assert.ok(hits.some((h) => h.includes('version: 8')));
     assert.ok(hits.some((h) => h.includes('通过门槛 19')));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+function makeVersionFixture(overrides = {}) {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'scds-ver-'));
+  writeFileSync(path.join(dir, 'constraints.json'), JSON.stringify({ version: '4.5.0' }));
+  writeFileSync(path.join(dir, 'index.html'), '<title>通用设计规范 v4.5</title>\n<span class="ver">v4.5</span>\n<b>柔和卡片 v4.5</b>');
+  writeFileSync(path.join(dir, 'presets.html'), '<title>主题色预设 v4.5</title>\n<span class="ver">v4.5</span>');
+  writeFileSync(path.join(dir, 'showcase.html'), '<title>表现层 v4.5</title>\n<span class="sx-ver">v4.5</span>\n<b>柔和卡片 v4.5</b>');
+  writeFileSync(path.join(dir, 'SKILL.md'), '---\nname: soft-card-design\ndescription: v4.0 起 ... v4.4 新增 ... v4.5 打磨步进器\n---\n');
+  for (const [file, content] of Object.entries(overrides)) {
+    writeFileSync(path.join(dir, file), content);
+  }
+  return dir;
+}
+
+test('verifyPageVersions 对一致的页面与 SKILL 描述返回 0 条问题', () => {
+  const dir = makeVersionFixture();
+  try {
+    assert.deepEqual(verifyPageVersions(dir), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('verifyPageVersions 能发现页面徽标、标题与 SKILL 描述的版本漂移', () => {
+  const dir = makeVersionFixture({
+    'presets.html': '<title>主题色预设 v4.3</title>\n<span class="ver">v4.3</span>',
+    'index.html': '<title>通用设计规范 v4.5</title>\n<span class="ver">v4.4</span>',
+    'SKILL.md': '---\nname: soft-card-design\ndescription: v4.0 起 ... v4.4 新增\n---\n',
+  });
+  try {
+    const hits = verifyPageVersions(dir);
+    assert.ok(hits.some((h) => h.includes('presets.html 标题未标注当前版本 v4.5')));
+    assert.ok(hits.some((h) => h.includes('presets.html 版本徽标写 v4.3')));
+    assert.ok(hits.some((h) => h.includes('index.html 版本徽标写 v4.4')));
+    assert.ok(hits.some((h) => h.includes('SKILL.md description 未提及当前版本 v4.5')));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

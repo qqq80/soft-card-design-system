@@ -8,7 +8,8 @@
  *   3. index.html#锚点 指向的 id 存在；
  *   4. `references/x.md › 标题` 的标题在该文件的一级/二级标题里；
  *   5. README / SKILL 列出的文件都存在；
- *   6. README / evals/README / SKILL / AGENTS 手写的用例数、version 与通过门槛与 evals/cases.json 一致。
+ *   6. README / evals/README / SKILL / AGENTS 手写的用例数、version 与通过门槛与 evals/cases.json 一致；
+ *   7. 三张主页面的标题 / 版本徽标 / 页脚，以及 SKILL.md description 的最新版本与 constraints.json › version 一致。
  *
  * 用法：node scripts/check-refs.mjs [--json]
  */
@@ -77,6 +78,55 @@ export function verifyEvalDocs(root = ROOT) {
       const min = Math.ceil(n * 0.875);
       if (Number(tm[2]) !== min) hits.push(`evals/README.md 通过门槛 ${tm[2]}，按 87.5% 应为 ${min}`);
     }
+  }
+  return hits;
+}
+
+/** 核对页面标题/版本徽标/页脚与 SKILL 描述是否和 constraints.json › version 对齐 */
+export function verifyPageVersions(root = ROOT) {
+  const readAt = (rel) => readFileSync(path.join(root, rel), 'utf8').replace(/\r\n?/g, '\n');
+  const existsAt = (rel) => existsSync(path.join(root, rel));
+  const hits = [];
+  if (!existsAt('constraints.json')) return ['constraints.json 不存在'];
+  let raw;
+  try {
+    raw = JSON.parse(readAt('constraints.json')).version;
+  } catch {
+    return ['constraints.json 无法解析为 JSON'];
+  }
+  const m = String(raw ?? '').match(/^(\d+)\.(\d+)/);
+  if (!m) return [`constraints.json › version 无法解析为主次版本：${raw}`];
+  const tag = `v${m[1]}.${m[2]}`;
+
+  for (const f of ['index.html', 'presets.html', 'showcase.html']) {
+    if (!existsAt(f)) { hits.push(`${f} 不存在`); continue; }
+    const t = readAt(f);
+    const title = t.match(/<title>([\s\S]*?)<\/title>/i);
+    if (!title) hits.push(`${f} 缺少 <title>`);
+    else {
+      const vs = [...title[1].matchAll(/v\d+\.\d+/g)].map((x) => x[0]);
+      if (!vs.includes(tag)) hits.push(`${f} 标题未标注当前版本 ${tag}：${title[1].trim()}`);
+      const stale = [...new Set(vs.filter((x) => x !== tag))];
+      if (stale.length) hits.push(`${f} 标题含过期版本 ${stale.join(', ')}`);
+    }
+    const badges = [...t.matchAll(/<span class="(?:sx-)?ver">(v\d+\.\d+)<\/span>/g)].map((x) => x[1]);
+    if (!badges.length) hits.push(`${f} 缺少版本徽标 <span class="ver">${tag}</span>`);
+    for (const b of badges) {
+      if (b !== tag) hits.push(`${f} 版本徽标写 ${b}，应为 ${tag}`);
+    }
+    for (const line of t.split('\n')) {
+      if (!/<b>柔和卡片[^<]*v\d+\.\d+/.test(line)) continue;
+      for (const hit of line.matchAll(/v\d+\.\d+/g)) {
+        if (hit[0] !== tag) hits.push(`${f} 页脚版本写 ${hit[0]}，应为 ${tag}`);
+      }
+    }
+  }
+  if (existsAt('SKILL.md')) {
+    const fm = readAt('SKILL.md').match(/^---\n([\s\S]*?)\n---/);
+    const desc = fm?.[1].match(/^description:\s*(.*)$/m)?.[1] ?? '';
+    const vs = [...desc.matchAll(/v\d+\.\d+/g)].map((x) => x[0]);
+    if (!vs.includes(tag)) hits.push(`SKILL.md description 未提及当前版本 ${tag}`);
+    else if (vs[vs.length - 1] !== tag) hits.push(`SKILL.md description 最新版本为 ${vs[vs.length - 1]}，应为 ${tag}`);
   }
   return hits;
 }
@@ -173,6 +223,9 @@ export function run() {
 
   // 6. 文档用例数与 evals/cases.json 一致
   add('文档用例数、version 与通过门槛和 evals/cases.json 一致', verifyEvalDocs(ROOT));
+
+  // 7. 页面与 SKILL 描述版本对齐
+  add('页面标题/版本徽标/页脚与 SKILL 描述对齐 constraints.json 版本', verifyPageVersions(ROOT));
 
   return checks;
 }
