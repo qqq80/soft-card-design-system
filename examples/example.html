@@ -306,7 +306,7 @@
     sw.setAttribute('aria-checked', on ? 'false' : 'true');
   });
 
-  // 步进器：按钮 / 键盘 / 直接输入；失焦或回车提交并夹紧到 [min, max]
+  // 步进器：单击 / 长按连发 / 键盘 / 直接输入；计时读 --ui-dur-*，到边界与移出即停
   function initStepper(root) {
     if (!root) return;
     var input = root.querySelector('.sc-step-input');
@@ -316,33 +316,83 @@
     var max = root.dataset.max !== undefined ? Number(root.dataset.max) : Infinity;
     var step = root.dataset.step ? Number(root.dataset.step) : 1;
     var value = Number(input.value) || 0;
+    function tokenMs(name) {
+      var raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      var n = parseFloat(raw);
+      return isFinite(n) ? (raw.endsWith('ms') ? n : n * 1000) : 200;
+    }
+    var holdMs = tokenMs('--ui-dur-enter');  // 按住 500ms 后开始连发
+    var slowMs = tokenMs('--ui-dur-fast');   // 连发前期 200ms
+    var fastMs = tokenMs('--ui-dur-press');  // 连发 5 次后加速到 100ms
     if (isFinite(min)) input.setAttribute('aria-valuemin', String(min));
     if (isFinite(max)) input.setAttribute('aria-valuemax', String(max));
+    function bump() {
+      input.removeAttribute('data-bump');
+      void input.offsetWidth;               // 重启动画；到边界点不动也有反馈
+      input.setAttribute('data-bump', '');
+    }
     function clamp(n) { return Math.min(max, Math.max(min, n)); }
-    function render(next) {
+    function render(next, feedback) {
       value = clamp(next);
       input.value = String(value);
       input.setAttribute('aria-valuenow', String(value));
       minus.disabled = value <= min;
       plus.disabled = value >= max;
+      if (feedback) bump();
     }
     function commit() {
       var raw = String(input.value).trim();
       var n = raw === '' ? value : Number(raw);
-      render(isFinite(n) ? n : value);
+      render(isFinite(n) ? n : value, false);
     }
-    minus.addEventListener('click', function () { render(value - step); });
-    plus.addEventListener('click', function () { render(value + step); });
+    function bindRepeat(btn, dir) {
+      var hold = null, repeat = null, count = 0, repeated = false;
+      function stop() {
+        clearTimeout(hold); clearTimeout(repeat);
+        hold = null; repeat = null; count = 0;
+        btn.removeAttribute('data-pressing');
+      }
+      function tick() {
+        if (btn.disabled) { stop(); return; }
+        repeated = true;
+        render(value + step * dir, true);
+        if (btn.disabled) { stop(); return; }
+        count++;
+        repeat = setTimeout(tick, count >= 5 ? fastMs : slowMs);
+      }
+      btn.addEventListener('pointerdown', function (e) {
+        if (btn.disabled || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        repeated = false; count = 0;
+        btn.setAttribute('data-pressing', '');
+        hold = setTimeout(tick, holdMs);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(function (ev) {
+        btn.addEventListener(ev, stop);
+      });
+      btn.addEventListener('click', function (e) {
+        if (e.detail > 0 && repeated) { repeated = false; return; }  // 连发后的松手不再多跳一步；键盘激活 detail=0 不受影响
+        repeated = false;
+        render(value + step * dir, true);
+      });
+    }
+    bindRepeat(minus, -1);
+    bindRepeat(plus, 1);
+    input.addEventListener('input', function () {
+      var cleaned = String(input.value).replace(/[^\d-]/g, '');
+      if (cleaned !== input.value) input.value = cleaned;
+    });
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowUp') { e.preventDefault(); render(value + step); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); render(value - step); }
-      else if (e.key === 'PageUp') { e.preventDefault(); render(value + step * 10); }
-      else if (e.key === 'PageDown') { e.preventDefault(); render(value - step * 10); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); render(value + step, true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); render(value - step, true); }
+      else if (e.key === 'PageUp') { e.preventDefault(); render(value + step * 10, true); }
+      else if (e.key === 'PageDown') { e.preventDefault(); render(value - step * 10, true); }
+      else if (e.key === 'Home' && isFinite(min)) { e.preventDefault(); render(min, true); }
+      else if (e.key === 'End' && isFinite(max)) { e.preventDefault(); render(max, true); }
       else if (e.key === 'Enter') { commit(); input.select(); }
     });
     input.addEventListener('focus', function () { input.select(); });
     input.addEventListener('blur', commit);
-    render(value);
+    render(value, false);
   }
   initStepper(document.getElementById('stepper'));
 

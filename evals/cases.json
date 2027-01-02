@@ -378,13 +378,13 @@
       "expect": [
         "改用核心 `.sc-stepper`，不自拼也不另造组件：`.sc-stepper` 48 高胶囊槽（surface-muted、内边距 4、间隙 4）+ 两个 `.sc-step-btn`（40×40 圆形、surface 底 + primary-strong 线性图标、shadow-sm、`::before` 透明热区补到 44）+ `.sc-step-input`（48×40、15px / 700、居中、tabular-nums）；整组约 144 宽",
         "移除原生 number spinner：`.sc-input[type=\"number\"]` / `.sc-step-input` 设 `appearance: textfield` 并隐藏 `::-webkit-inner-spin-button` / `::-webkit-outer-spin-button`；输入用 `type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\"`（或 number 但同样隐藏箭头），不把浏览器默认上下箭头当步进器",
-        "边界与输入：值 ≤ min 时减号 disabled、≥ max 时加号 disabled；整组禁用给按钮与输入加 disabled 并 opacity .45 / cursor:not-allowed；失焦或回车解析并夹紧到 [min, max]，空值 / 非数字恢复上次有效值；↑↓ ±step、PageUp/PageDown ±10 step；不做长按连发",
+        "边界与输入：值 ≤ min 时减号 disabled、≥ max 时加号 disabled；整组禁用给按钮与输入加 disabled 并 opacity .45 / cursor:not-allowed；失焦或回车解析并夹紧到 [min, max]，空值 / 非数字恢复上次有效值；↑↓ ±step、PageUp/PageDown ±10 step；补 Home / End 直达上下限、输入即时过滤非数字与 inputmode=\"numeric\"；按住 0.50s 后连发（0.20s → 0.10s，计时从 --ui-dur-* 派生），到限 / 指针移出 / 失焦即停且松手不额外跳步",
         "语义与焦点：容器 role=\"group\" + aria-label，输入 role=\"spinbutton\" + aria-valuemin / aria-valuemax / aria-valuenow（随值同步），加减按钮各带 aria-label（如减少数量 / 增加数量）、图标 aria-hidden=\"true\"；沿用全局 :focus-visible 2px primary-2 外框",
         "样式全部走 `var(--ui-*)`（不写死 #eee、32px、20px 等）；按压 scale(.95) 0.10s standard、松手 0.40s spring；交付前跑 `node scripts/check-css.mjs`，并看浅 / 深 / 大字 / 320px 与边界禁用态；可参考 `examples/example.html` 的 initStepper"
       ],
       "avoid": [
         "继续使用原生 number 上下箭头或自己拼一套加减按钮",
-        "到界限仍可点、允许越界或空值提交、禁用只变灰仍可点击",
+        "到界限仍可点、允许越界或空值提交、禁用只变灰仍可点击或去阴影后无任何描边、长按连发到限仍继续或松手多跳一步",
         "为修这个步进器去改表现层 --ex-* 或引入上游组件（它是核心表单控件）",
         "把 #eee 等写死颜色或自造按钮 / 圆角尺寸带进样式"
       ]

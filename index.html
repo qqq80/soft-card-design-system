@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v4.4</title>
+<title>通用设计规范 · 柔和卡片风格 v4.5</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -291,14 +291,17 @@ body{
 .badge.warn{background:color-mix(in srgb,var(--ui-warn) 14%,var(--ui-surface));color:var(--ui-warn-ink)}
 .input-demo{width:100%;max-width:300px;background:var(--ui-surface-muted);border-radius:var(--ui-radius-md);padding:var(--ui-space-12) var(--ui-space-16);font-size:var(--ui-fs-sm);color:var(--ui-ink-3);text-align:left}
 .stepper{display:inline-flex;align-items:center;gap:var(--ui-space-4);height:48px;padding:var(--ui-space-4);background:var(--ui-surface-muted);border-radius:var(--ui-radius-full)}
-.step-btn{position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--ui-surface);color:var(--ui-primary-strong);box-shadow:var(--ui-shadow-sm);cursor:pointer;transition:transform var(--ui-dur-slow) var(--ui-ease-spring),opacity var(--ui-dur-fast) var(--ui-ease-standard)}
+.step-btn{position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--ui-surface);color:var(--ui-primary-strong);box-shadow:var(--ui-shadow-sm);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform var(--ui-dur-slow) var(--ui-ease-spring),opacity var(--ui-dur-fast) var(--ui-ease-standard),box-shadow var(--ui-dur-fast) var(--ui-ease-standard)}
 .step-btn::before{content:"";position:absolute;inset:-2px;border-radius:inherit}
 .step-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.step-btn:active{transform:scale(.95);transition:transform var(--ui-dur-press) var(--ui-ease-standard)}
-.step-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.step-btn:not(:disabled):hover{box-shadow:var(--ui-shadow-md)}
+.step-btn:not(:disabled):active,.step-btn[data-pressing]{transform:scale(.94);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ui-primary) 32%,transparent);transition:transform var(--ui-dur-press) var(--ui-ease-standard),box-shadow var(--ui-dur-press) var(--ui-ease-standard)}
+.step-btn:disabled{opacity:.55;background:var(--ui-surface-muted);box-shadow:inset 0 0 0 1px var(--ui-line);cursor:not-allowed}
 .step-input{width:48px;height:40px;padding:0 var(--ui-space-4);border:0;border-radius:var(--ui-radius-full);background:transparent;color:var(--ui-ink);font-family:inherit;font-size:var(--ui-fs-body);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.step-input[data-bump]{animation:sc-step-bump var(--ui-dur-fast) var(--ui-ease-spring)}
+@keyframes sc-step-bump{0%{transform:scale(.96);opacity:.75}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:1}}
 .step-input::-webkit-outer-spin-button,.step-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.step-input:disabled{opacity:.45;cursor:not-allowed}
+.step-input:disabled{opacity:.55;cursor:not-allowed}
 .banner{border-radius:var(--ui-radius-lg);background:var(--ui-primary-soft);padding:var(--ui-space-12) var(--ui-space-16);font-size:var(--ui-fs-sm);color:var(--ui-primary-strong);display:flex;align-items:center;gap:var(--ui-space-8);width:100%;max-width:320px;line-height:1.5}
 .banner button{flex:none;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;color:var(--ui-primary-strong);background:var(--ui-surface);border-radius:999px;padding:7px 12px}
 
@@ -403,7 +406,7 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v4.4</span>
+  <span class="ver">v4.5</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -720,7 +723,7 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
           <dt>分段控件</dt><dd>浅底胶囊槽 padding 4，选中项白底 + primary-strong 字 + 微影</dd>
           <dt>开关</dt><dd>42 × 24 轨道，18 圆滑块，开 = primary 底；滑块 0.40s 弹性位移；透明热区 48×48</dd>
           <dt>输入框</dt><dd>无边框，浅底 16 圆角、内边距 12 16、13px；聚焦时 2px primary-2 光环</dd>
-          <dt>步进器</dt><dd>48 高胶囊槽 + 两个 40 圆按钮（透明热区 44）夹 48 宽数字；数字 15 / 700 等宽居中；到上下限按钮禁用，输入越界自动夹紧</dd>
+          <dt>步进器</dt><dd>48 高胶囊槽 + 两个 40 圆按钮（透明热区 44）夹 48 宽数字；数字 15 / 700 等宽居中；单击 ±step、按住 0.50s 后连发（0.20s → 0.10s），到限 / 移出即停；按压内凹与数值轻弹；↑↓ / PageUp / PageDown / Home / End；到上下限按钮禁用并补静态描边</dd>
         </dl>
       </div>
 
@@ -1183,7 +1186,7 @@ node scripts/audit.mjs 页面</pre>
   </section>
 
   <footer>
-    <b>柔和卡片 · 通用设计规范 v4.4</b>
+    <b>柔和卡片 · 通用设计规范 v4.5</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>
@@ -1329,7 +1332,7 @@ node scripts/audit.mjs 页面</pre>
   bind('demoToastSuccess','success','同步完成','3 条记录已更新');
   bind('demoToastError','error','未能保存','请检查网络后重试');
 
-  // 步进器：按钮 / 键盘 / 直接输入，失焦或回车提交并夹紧到 [min, max]
+  // 步进器：单击 / 长按连发 / 键盘 / 直接输入；计时读 --ui-dur-*，到边界与移出即停
   function initStepper(root){
     if(!root)return;
     var input=root.querySelector('.step-input'),minus=root.querySelector('[data-dir="-1"]'),plus=root.querySelector('[data-dir="1"]');
@@ -1337,30 +1340,50 @@ node scripts/audit.mjs 页面</pre>
         max=root.dataset.max!==undefined?Number(root.dataset.max):Infinity,
         step=root.dataset.step?Number(root.dataset.step):1,
         value=Number(input.value)||0;
+    function tokenMs(name){var raw=getComputedStyle(document.documentElement).getPropertyValue(name).trim(),n=parseFloat(raw);return isFinite(n)?(raw.endsWith('ms')?n:n*1000):200}
+    var holdMs=tokenMs('--ui-dur-enter'),slowMs=tokenMs('--ui-dur-fast'),fastMs=tokenMs('--ui-dur-press');
     if(isFinite(min))input.setAttribute('aria-valuemin',String(min));
     if(isFinite(max))input.setAttribute('aria-valuemax',String(max));
+    function bump(){input.removeAttribute('data-bump');void input.offsetWidth;input.setAttribute('data-bump','')}
     function clamp(n){return Math.min(max,Math.max(min,n))}
-    function render(next){
+    function render(next,feedback){
       value=clamp(next);input.value=String(value);
       input.setAttribute('aria-valuenow',String(value));
       minus.disabled=value<=min;plus.disabled=value>=max;
+      if(feedback)bump();
     }
-    function commit(){
-      var raw=String(input.value).trim(),n=raw===''?value:Number(raw);
-      render(isFinite(n)?n:value);
+    function commit(){var raw=String(input.value).trim(),n=raw===''?value:Number(raw);render(isFinite(n)?n:value,false)}
+    function bindRepeat(btn,dir){
+      var hold=null,repeat=null,count=0,repeated=false;
+      function stop(){clearTimeout(hold);clearTimeout(repeat);hold=null;repeat=null;count=0;btn.removeAttribute('data-pressing')}
+      function tick(){
+        if(btn.disabled){stop();return}
+        repeated=true;render(value+step*dir,true);
+        if(btn.disabled){stop();return}
+        count++;repeat=setTimeout(tick,count>=5?fastMs:slowMs);
+      }
+      btn.addEventListener('pointerdown',function(e){
+        if(btn.disabled||(e.pointerType==='mouse'&&e.button!==0))return;
+        repeated=false;count=0;btn.setAttribute('data-pressing','');
+        hold=setTimeout(tick,holdMs);
+      });
+      ['pointerup','pointercancel','pointerleave','blur'].forEach(function(ev){btn.addEventListener(ev,stop)});
+      btn.addEventListener('click',function(e){if(e.detail>0&&repeated){repeated=false;return}repeated=false;render(value+step*dir,true)});
     }
-    minus.onclick=function(){render(value-step)};
-    plus.onclick=function(){render(value+step)};
+    bindRepeat(minus,-1);bindRepeat(plus,1);
+    input.addEventListener('input',function(){var cleaned=String(input.value).replace(/[^\d-]/g,'');if(cleaned!==input.value)input.value=cleaned});
     input.addEventListener('keydown',function(e){
-      if(e.key==='ArrowUp'){e.preventDefault();render(value+step)}
-      else if(e.key==='ArrowDown'){e.preventDefault();render(value-step)}
-      else if(e.key==='PageUp'){e.preventDefault();render(value+step*10)}
-      else if(e.key==='PageDown'){e.preventDefault();render(value-step*10)}
+      if(e.key==='ArrowUp'){e.preventDefault();render(value+step,true)}
+      else if(e.key==='ArrowDown'){e.preventDefault();render(value-step,true)}
+      else if(e.key==='PageUp'){e.preventDefault();render(value+step*10,true)}
+      else if(e.key==='PageDown'){e.preventDefault();render(value-step*10,true)}
+      else if(e.key==='Home'&&isFinite(min)){e.preventDefault();render(min,true)}
+      else if(e.key==='End'&&isFinite(max)){e.preventDefault();render(max,true)}
       else if(e.key==='Enter'){commit();input.select()}
     });
     input.addEventListener('focus',function(){input.select()});
     input.addEventListener('blur',commit);
-    render(value);
+    render(value,false);
   }
   initStepper(document.getElementById('demoStepper'));
 
