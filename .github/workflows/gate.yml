@@ -25,6 +25,7 @@ jobs:
           node scripts/check-presets.mjs
           node scripts/check-expressive.mjs
           node scripts/check-refs.mjs
+          node scripts/check-constraints.mjs
           node --test scripts/*.test.mjs
       - name: Google DESIGN.md lint
         run: |
@@ -34,3 +35,39 @@ jobs:
         run: |
           node scripts/audit.mjs examples/example.html
           node scripts/check-backkey.mjs examples/example.html
+      - name: 上传分支预览页面
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ github.run_id }}
+          path: |
+            index.html
+            presets.html
+            showcase.html
+            tokens.css
+            soft-card.css
+            expressive.css
+            expressive-tokens.css
+            README.md
+            DESIGN.md
+            DESIGN-EXPRESSIVE.md
+            examples/
+            presets/
+            expressive/
+            references/
+          retention-days: 14
+          if-no-files-found: error
+
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: 安装可选无障碍依赖
+        run: |
+          npm ci
+          npx playwright-core install --with-deps chromium
+      - name: 扫描四页 × 浅深主题（对比 a11y-baseline.json，只报新增严重违规）
+        run: node scripts/check-a11y.mjs

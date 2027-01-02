@@ -163,7 +163,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 1. 开分支：先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.4`（一版一条）。
 2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.4`），可当远端备份；推分支不影响线上。
 3. 发版前：跑完上面的全部自检命令（含两个 Google lint），全绿。
-4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。`.github/workflows/gate.yml` 在 `feat/**`、`main` 推送、`v*` 标签与 PR 上自动跑全量门禁，`main` 已开启必需 `gate` 检查与禁止强推。推送后 1–2 分钟 Pages 自动重建上线。
+4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。`.github/workflows/gate.yml` 在 `feat/**`、`main` 推送、`v*` 标签与 PR 上自动跑全量门禁，`main` 已开启必需 `gate` 检查与禁止强推。推送后 1–2 分钟 Pages 自动重建上线；每次 CI 还会把当前分支的页面打成 `preview-<run_id>` artifact，分支上随时可下载离线体验，不必先合 `main`。
 5. 收尾：`git tag v4.4 && git push origin v4.4`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
@@ -190,7 +190,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 | [Stringers · 什么值得做](https://github.com/komako-workshop/stringers) | MIT | 移动端上游：风格卡 / 60fps 动效 / 流程 / 设计 Skill，按 `references/upstream.md` 取用；反 AI 味底线与 60fps 纪律来源；表现层弹簧参数出处 |
 | [夏夏的 AI 灵感动效库](https://github.com/xiaxia-motion/xiaxia-motion-library) | MIT | 网页动效上游；表现层收录 `nav-label` / `count-roll` 现成实现 |
 | [DawnUI](https://github.com/csuyincs-creator/dawnui) | **PolyForm 非商业** | 网页微交互上游；表现层收录 8 个交互组件于 `expressive/vendor/dawnui/`，**仅限非商业** |
-| [Vela UI（同作者自产）](https://github.com/qqq80/vela-ui) | MIT | 可商用组件结构与工程门禁上游；只借结构与纪律，不搬令牌与色板 |
+| [Vela UI（同作者自产）](https://github.com/qqq80/vela-ui) | MIT | 可商用组件结构与工程门禁上游；只借结构与纪律，不搬令牌与色板；抽取实测见 [references/vela-ui-mapping.md](references/vela-ui-mapping.md) |
 
 另致谢 `awesome-design-md`（getdesign.md）的 DESIGN.md 集合思路。
 

@@ -163,6 +163,15 @@ class MainActivity : ComponentActivity() {
 | 动效 | `tween(DSMotion.base, easing = DSMotion.easeStandard)`；长位移用 `DSMotion.slow + easeEmphasized`；回弹用 `DSMotion.slow + easeSpring`；系统「移除动画」开启时直接切到终态 |
 | 大字 | 读 `LocalDensity.current.fontScale`；≥ 1.15 时字号乘 1.15（对应 `data-bigfont`），圆角、间距、底栏高度不变 |
 
+### 步进器长按连发（Compose 交互参考）
+
+网页端 `examples/example.html › initStepper` 的连发在 Compose 用 `Modifier.pointerInput(step, min, max) { awaitPointerEventScope { ... } }` 实现，状态顺序保持一致：
+
+1. 收到 `PointerEventType.Press` 后启动 `waitForLongPress(DSMotion.enter.toLong())`；等待期内抬起走一次单击 `onStep(dir)`，指针移出 44dp 热区或收到 `PointerEventType.Cancel` 立即停止计时。
+2. 等待期结束进入连发循环：前 5 次 `delay(DSMotion.fast.toLong())`、之后 `delay(DSMotion.press.toLong())`；每次 `onStep(dir)` 前检查是否已到 `min` / `max` 或指针离开热区，到限即停。
+3. 用局部变量标记 `repeated`：连发启动后抬起不再执行单击，避免松手多跳一步；键盘焦点下 `↑↓` / `PageUp` / `PageDown` / `Home` / `End` 与失焦夹紧同网页端，不经过指针连发分支。
+4. 系统「移除动画」开启时数值轻弹与按压缩放直接切终态，连发行为本身保留；等待与间隔只取 `DSMotion.enter` / `DSMotion.fast` / `DSMotion.press`，不在业务代码里裸写毫秒数。
+
 ## 启动图标（adaptive icon）
 
 按 `DESIGN.md › App Icon` 配方落地，**禁止拿 `primaryStrong` 满铺当背景层**：
