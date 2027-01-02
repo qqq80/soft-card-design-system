@@ -8,8 +8,8 @@
 - 评审 / 新建 / 审计 UI 之前先读 `SKILL.md`；一次最多加载 5 个参考文件（`references/tokens.md` 与 `references/accessibility.md` 必读）。
 - 所有数值以 `tokens.css` 为准、门槛以 `constraints.json` 为准；对比度必须计算；不要发明令牌、圆角或曲线。踩过的坑见 `references/pitfalls.md`，新踩的雷当轮补进去并尽量升级成门禁。
 - 安卓任务先读 `references/platforms.md` 与 `references/android.md`；改令牌后同步 `android/DSTheme.kt` 并跑 `node scripts/check-android.mjs`。
-- 安卓 WebView 壳任务（出包 / 改版页面）先读 `references/android.md › 返回键约定`：前端 `window.DS_LAYERS` + `data-ds-layer` 是返回顺序唯一真相，壳只注册一个 `OnBackPressedCallback` 并由 `window.dsCanGoBack()` 派生 `isEnabled`，回调仅调用 `window.dsBack()`（只有 `"true"` 才消费），按叠层逐级返回（灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签），一级首页才返回 `false`；改版重写页面不得删改入口或漏登记新浮层。出包前跑 `node scripts/check-backkey.mjs <页面.html> --shell <壳源码>`、`node scripts/check-hierarchy.mjs <页面.html>` 与 `node scripts/check-backkey-runtime.mjs <页面.html>`（逐层返回）均 0 条 P0。
-- 新建 / 评审页面先读 `DESIGN.md › 两级收纳与语义骨架`：生成前先出 3–6 行层级大纲，最多两级（一级 2–5 个主题分区、二级收进 `.sc-sheet` / 二级页），唯一活跃 `<h1>` + `<main>` 不跳级，一屏一个 `.sc-btn-primary`；交付前跑 `node scripts/check-hierarchy.mjs <页面.html>`。
+- 安卓 WebView 壳任务（出包 / 改版页面）先读 `references/android.md › 返回键约定`：前端 `window.DS_LAYERS` + `data-ds-layer` 是返回顺序唯一真相，壳只注册一个 `OnBackPressedCallback` 并由 `window.dsCanGoBack()` 派生 `isEnabled`，回调仅调用 `window.dsBack()`（只有 `"true"` 才消费，未就绪返回 `'pending'` 不退出），按叠层逐级返回（灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签），一级首页才返回 `false`；每次叠层 / 换页变化调 `window.dsNotifyBack()` 经 `dsBackBridge.sync()` 同步拦截态；改版重写页面不得删改入口或漏登记新浮层。出包前跑 `node scripts/check-backkey.mjs <页面.html> --shell <壳源码>`、`node scripts/check-hierarchy.mjs <页面.html>`、`node scripts/check-semantics.mjs <页面.html>` 与 `node scripts/check-backkey-runtime.mjs <页面.html>`（逐层返回与同步桥）均 0 条 P0。
+- 新建 / 评审页面先读 `DESIGN.md › 两级收纳与语义骨架`：生成前先出 3–6 行层级大纲，最多两级（一级 2–5 个主题分区、二级收进 `.sc-sheet` / 二级页），唯一活跃 `<h1>` + `<main>` 不跳级，一屏一个 `.sc-btn-primary`，视觉与交互语义同时生成（原生 `<button>` / `<a href>`、图标按钮与弹层可访问名、表单标签、步进器 `aria-valuenow` 同步）；交付前跑 `node scripts/check-hierarchy.mjs <页面.html>` 与 `node scripts/check-semantics.mjs <页面.html>`。
 - 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库，可商用网页组件结构与工程门禁查 Vela UI（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`，不搬上游色板与源码；核心层不 vendor 上游源码 / ZIP / 素材，不搬逐帧画布，商业项目不取用 DawnUI 实现；唯一例外是表现层 `expressive/vendor/` 的白名单现成组件（DawnUI 8 个隔离非商业、夏夏 2 个 MIT，保留许可）。
 
 ## 目录
@@ -32,8 +32,8 @@
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的核心样板页 |
 | `constraints.json` | 可校验质量门槛（对比度 / 字号 / 触控 / 圆角 / 时长 / 图标占比）；门槛数值只改这里，并跑 `check-constraints.mjs` |
 | `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`）、踩坑录（`pitfalls.md`）、Vela UI 接入映射（`vela-ui-mapping.md`） |
-| `scripts/` | `contrast.mjs`、`suggest-contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-constraints.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-release.mjs`（发版预检）、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`ds-layers.mjs`（叠层清单唯一数据源）、`check-hierarchy.mjs`（两级收纳与语义骨架）、`check-backkey-runtime.mjs`（逐层返回回归，可选依赖）、`audit.mjs`（含 `--baseline`）、`extract-design.mjs`、`apply-preset.mjs`、`install-skill.mjs`（本机 Skill 同步）、`check-a11y.mjs`（可选依赖，axe 扫描）、`check-layout.mjs`（可选依赖，布局回归）与测试 |
-| `evals/` | 26 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器 / 返回栈 / 层级收纳用例 |
+| `scripts/` | `contrast.mjs`、`suggest-contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-constraints.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-release.mjs`（发版预检）、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`ds-layers.mjs`（叠层清单唯一数据源）、`check-hierarchy.mjs`（两级收纳与语义骨架）、`check-semantics.mjs`（业务页交互语义门禁）、`check-backkey-runtime.mjs`（逐层返回与同步桥回归，可选依赖）、`audit.mjs`（含 `--baseline`）、`extract-design.mjs`、`apply-preset.mjs`、`install-skill.mjs`（本机 Skill 同步）、`check-a11y.mjs`（可选依赖，axe 扫描）、`check-layout.mjs`（可选依赖，布局回归）与测试 |
+| `evals/` | 28 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器 / 返回栈 / 层级收纳 / 时序竞态 / 交互语义用例 |
 
 ## 改动约定
 
@@ -54,6 +54,7 @@
    node scripts/check-refs.mjs
    node scripts/check-release.mjs
    node scripts/check-hierarchy.mjs examples/example.html
+   node scripts/check-semantics.mjs examples/example.html
    node --test scripts/*.test.mjs
    npx @google/design.md lint DESIGN.md
    npx @google/design.md lint DESIGN-EXPRESSIVE.md
@@ -68,7 +69,7 @@
 
 1. **开分支**：从最新 `main` 切出，一版一条（如 `feat/v3.4`）。切之前同步本地 `main`：不在 `main` 分支时跑 `git fetch origin main:main`，再 `git switch -c feat/v3.4`。
 2. **开发中**：在分支上随时 commit / push（`git push -u origin feat/v3.4`）。推分支**不会**更新线上页面，可放心把分支推送当远端备份，也可在分支上强推整理提交；CI 会为该次提交生成 `preview-<run_id>` artifact，下载解压即可直接体验分支页面。
-3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-presets` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），以及样板回归（`audit.mjs examples/example.html`、`check-backkey.mjs examples/example.html`、`check-hierarchy.mjs examples/example.html`、`check-backkey-runtime.mjs examples/example.html`），全绿才继续。CI 的 `gate.yml` 在 `feat/**`、`main` 推送、`v*` 标签与 PR 上自动跑同一套检查，`main` 已启用必需 `gate` 与 `a11y` 检查与禁止强推。
+3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-presets` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），以及样板回归（`audit.mjs examples/example.html`、`check-backkey.mjs examples/example.html`、`check-hierarchy.mjs examples/example.html`、`check-semantics.mjs examples/example.html`、`check-backkey-runtime.mjs examples/example.html`），全绿才继续。CI 的 `gate.yml` 在 `feat/**`、`main` 推送、`v*` 标签与 PR 上自动跑同一套检查，`main` 已启用必需 `gate` 与 `a11y` 检查与禁止强推。
 4. **合入 `main`**：个人项目直接快进 `git push origin HEAD:main`，或开 PR 合并；**禁止强推 `main`**。推上去即发版，Actions 完成后 1–2 分钟 GitHub Pages 自动重建上线。
 5. **收尾**：打标签 `git tag vX.Y && git push origin vX.Y`；分支可留可删；顺手把本地 `main` 指到最新（`git branch -f main HEAD`，不在 `main` 分支时）。
 

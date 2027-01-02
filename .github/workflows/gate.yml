@@ -28,6 +28,7 @@ jobs:
           node scripts/check-constraints.mjs
           node scripts/check-release.mjs
           node scripts/check-hierarchy.mjs examples/example.html
+          node scripts/check-semantics.mjs examples/example.html
           node --test scripts/*.test.mjs
       - name: Google DESIGN.md lint
         run: |

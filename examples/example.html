@@ -398,8 +398,12 @@
 
   // 弹层
   var scrim = document.getElementById('scrim');
-  function openSheet() { scrim.classList.add('open'); document.getElementById('sheetOk').focus(); }
-  function closeSheet() { scrim.classList.remove('open'); document.getElementById('rowSheet').focus(); }
+  // A7 叠层状态变化后通知壳同步返回拦截态；浏览器单独打开无壳桥时静默跳过
+  window.dsNotifyBack = function () {
+    if (window.dsBackBridge && typeof window.dsBackBridge.sync === 'function') window.dsBackBridge.sync();
+  };
+  function openSheet() { scrim.classList.add('open'); document.getElementById('sheetOk').focus(); window.dsNotifyBack(); }
+  function closeSheet() { scrim.classList.remove('open'); document.getElementById('rowSheet').focus(); window.dsNotifyBack(); }
   document.getElementById('rowSheet').addEventListener('click', openSheet);
   document.getElementById('sheetCancel').addEventListener('click', closeSheet);
   document.getElementById('sheetOk').addEventListener('click', closeSheet);

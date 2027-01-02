@@ -1,6 +1,6 @@
 ---
 name: soft-card-design
-description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）；v4.3 强调色不再圈死：入库 7 套官方主题色预设（presets/*.css）与烘焙脚本 apply-preset.mjs，项目按气质选色；v4.4 新增核心数字步进器 `.sc-stepper`，并显式化质量门槛（constraints.json + check-constraints.mjs）、对比度自动求解（suggest-contrast.mjs）、源码逆向抽取（extract-design.mjs）、审计基线对比（audit.mjs --baseline）与踩坑录（references/pitfalls.md）；v4.5 打磨 `.sc-stepper` 交互（令牌派生长按连发、边界禁用、Home/End 与输入过滤、`aria-valuenow`、减弱动态降级），固化 4 页 × 浅深无障碍基线（`a11y-baseline.json` + `check-a11y.mjs`）与 CI 分支预览产物，沉淀 Vela UI 交互纪律映射（`references/vela-ui-mapping.md`），并由 `release.yml` 从 CHANGELOG 自动生成 Release notes；v4.6 新增发版预检（`check-release.mjs`）与 CI 布局回归（48 组 0 横向溢出）、页面版本门禁与本机 Skill 一键同步（`install-skill.mjs`）、上游许可 / 署名通用化校验，并以清心记实战加固工具链（`references/pitfalls.md`）。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、主题色、换主题、选配色、启动图标、app 图标、质量门槛、避坑、踩坑、踩过什么雷、对比度不达标、逆向抽取设计系统、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子、步进器、数字输入、number spinner、长按连发、无障碍基线、分支预览、预览产物、Release notes、发版预检、布局回归、版本漂移、Skill 同步、上游署名、Dependabot、两级收纳、层级大纲、页面层级、平铺页、返回栈、dsCanGoBack、DS_LAYERS、层级门禁、逐层返回回归。
+description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）；v4.3 强调色不再圈死：入库 7 套官方主题色预设（presets/*.css）与烘焙脚本 apply-preset.mjs，项目按气质选色；v4.4 新增核心数字步进器 `.sc-stepper`，并显式化质量门槛（constraints.json + check-constraints.mjs）、对比度自动求解（suggest-contrast.mjs）、源码逆向抽取（extract-design.mjs）、审计基线对比（audit.mjs --baseline）与踩坑录（references/pitfalls.md）；v4.5 打磨 `.sc-stepper` 交互（令牌派生长按连发、边界禁用、Home/End 与输入过滤、`aria-valuenow`、减弱动态降级），固化 4 页 × 浅深无障碍基线（`a11y-baseline.json` + `check-a11y.mjs`）与 CI 分支预览产物，沉淀 Vela UI 交互纪律映射（`references/vela-ui-mapping.md`），并由 `release.yml` 从 CHANGELOG 自动生成 Release notes；v4.6 新增发版预检（`check-release.mjs`）与 CI 布局回归（48 组 0 横向溢出）、页面版本门禁与本机 Skill 一键同步（`install-skill.mjs`）、上游许可 / 署名通用化校验，并以清心记实战加固工具链（`references/pitfalls.md`）。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、主题色、换主题、选配色、启动图标、app 图标、质量门槛、避坑、踩坑、踩过什么雷、对比度不达标、逆向抽取设计系统、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子、步进器、数字输入、number spinner、长按连发、无障碍基线、分支预览、预览产物、Release notes、发版预检、布局回归、版本漂移、Skill 同步、上游署名、Dependabot、两级收纳、层级大纲、页面层级、平铺页、返回栈、dsCanGoBack、DS_LAYERS、层级门禁、逐层返回回归、dsNotifyBack、dsBackBridge、就绪哨兵、时序竞态、交互语义、语义门禁。
 ---
 
 # Soft Card Design
@@ -73,13 +73,14 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等）；`--write-baseline` / `--baseline <json>` 只看新增问题 |
 | `scripts/check-a11y.mjs` | axe-core 扫描 index / presets / showcase / example 四页深浅两套（可选依赖：`npm install` 装 playwright-core + axe-core）；只报 serious / critical，与 `a11y-baseline.json` 对比只报新增 |
 | `scripts/check-layout.mjs` | 轻量布局回归（可选依赖 playwright-core）：四页 × 320/390/1280 × 浅深 × 大字，断言 0 横向溢出 |
-| `scripts/check-backkey.mjs` | 安卓 WebView 壳返回键契约：唯一 `window.dsBack()`、自定义接口名、壳消费 `"true"`、`isEnabled` 由 `dsCanGoBack()` 派生，以及 `data-ds-layer` ↔ `window.DS_LAYERS` 叠层清单交叉校验 |
+| `scripts/check-backkey.mjs` | 安卓 WebView 壳返回键契约：唯一 `window.dsBack()`、自定义接口名、壳消费 `"true"`、`isEnabled` 由 `dsCanGoBack()` 派生、`dsNotifyBack()` / `dsBackBridge.sync()` 页内同步与 `'pending'` + `pageReady` 就绪保护（A7），以及 `data-ds-layer` ↔ `window.DS_LAYERS` 叠层清单交叉校验 |
 | `scripts/ds-layers.mjs` | 叠层清单唯一数据源解析器：`data-ds-layer` 与 `window.DS_LAYERS` 一一对应校验，被 `check-backkey.mjs` / `check-hierarchy.mjs` 共用 |
 | `scripts/check-hierarchy.mjs` | 两级收纳与语义骨架门禁：唯一活跃 `<h1>`、`<main>`、标题不跳级、一屏一个主按钮、`data-page-level ≤ 2`、分区语义、叠层清单交叉；`--mode=doc` 用于文档页，`data-hierarchy-mode="catalog"` 仅组件陈列样板可用 |
-| `scripts/check-backkey-runtime.mjs` | 逐层返回回归（可选依赖 playwright-core）：以 `window.DS_LAYERS` 为数据源逐层 open → dsCanGoBack → dsBack 断言，最后断言一级首页 `dsBack() === false` |
+| `scripts/check-semantics.mjs` | 业务页交互语义门禁：语义化交互元素、role=button 可达性、图标按钮可访问名、弹层角色与名、步进器 `aria-valuenow` 同步、表单标签、自定义控件状态与焦点顺序（5 项 P0 + 3 项 P1） |
+| `scripts/check-backkey-runtime.mjs` | 逐层返回回归（可选依赖 playwright-core）：以 `window.DS_LAYERS` 为数据源逐层 open → dsCanGoBack → dsBack 断言，并断言每次叠层开关触发 `dsNotifyBack()` → `dsBackBridge.sync()`，最后断言一级首页 `dsBack() === false` |
 | `scripts/check-release.mjs` | 发版预检：以 `constraints.json › version` 与 `release.yml` 同正则校验 `CHANGELOG.md` 最新版本段存在且非空，打 tag 前拦住漏写 |
 | `scripts/install-skill.mjs` | 一键把本仓库同步安装为 `~/.codebuddy/skills/soft-card-design`，`--check` 只检测本机副本漂移 |
-| `evals/cases.json` | 26 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器 / 返回栈 / 层级收纳用例，各带期望与禁止项，供人工对比答案 |
+| `evals/cases.json` | 28 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器 / 返回栈 / 层级收纳 / 时序竞态 / 交互语义用例，各带期望与禁止项，供人工对比答案 |
 
 ## 使用规则
 
@@ -136,7 +137,8 @@ node scripts/check-a11y.mjs                      # axe 扫描（需 npm install�
 node scripts/check-layout.mjs                    # 布局回归（320/390/1280 × 深浅 × 大字，0 横向溢出）
 node scripts/check-backkey.mjs page.html --shell MainActivity.java   # 安卓 WebView 壳返回键契约与叠层清单（0 P0 才可出包）
 node scripts/check-hierarchy.mjs page.html       # 两级收纳与语义骨架门禁（0 P0 才可出包）
-node scripts/check-backkey-runtime.mjs examples/example.html # 逐层返回回归（需 npm install / CHROMIUM_PATH）
+node scripts/check-semantics.mjs page.html       # 业务页交互语义门禁（0 P0 才可出包）
+node scripts/check-backkey-runtime.mjs examples/example.html # 逐层返回与同步桥回归（需 npm install / CHROMIUM_PATH）
 node --test scripts/*.test.mjs                  # 脚本自身测试
 npx @google/design.md lint DESIGN.md            # 核心 Google DESIGN.md 格式与对比度校验
 npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验
@@ -146,8 +148,9 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验
 
 - 评审：每条发现都有位置、数值与修复；P0 排最前；总分与判定符合 `references/review.md` 的评分卡。
 - 新建 / 改进：`audit.mjs` 无 P0；`contrast.mjs` 全过；六种组合无溢出；交付说明列出用了哪套主色、新增组件与已知未做项。
-- 安卓页面：`window.DS_LAYERS` + `data-ds-layer` 集中登记全部可打开层，`window.dsCanGoBack()` 由清单派生供壳侧 `isEnabled` 同步；`window.dsBack()` 按清单逐层返回——全屏灯箱 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页，一级首页才退出；只暴露 `dsBack` 一个返回入口（另允许同源 `dsCanGoBack`），每个能打开的浮层都实测一次返回并清状态；`node scripts/check-backkey.mjs <页面.html> --shell <壳文件>`、`node scripts/check-hierarchy.mjs <页面.html>` 与 `node scripts/check-backkey-runtime.mjs <页面.html>` 均 0 条 P0；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
+- 安卓页面：`window.DS_LAYERS` + `data-ds-layer` 集中登记全部可打开层，`window.dsCanGoBack()` 由清单派生供壳侧 `isEnabled` 同步；`window.dsBack()` 按清单逐层返回——全屏灯箱 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页，一级首页才退出；每次叠层 / 换页变化调 `window.dsNotifyBack()` 经壳桥 `dsBackBridge.sync()` 同步拦截态，壳未就绪用 `'pending'` 哨兵与 `pageReady` 判定，不在 `onPageFinished` 之外误退出；只暴露 `dsBack` 一个返回入口（另允许同源 `dsCanGoBack` / `dsNotifyBack`），每个能打开的浮层都实测一次返回并清状态；`node scripts/check-backkey.mjs <页面.html> --shell <壳文件>`、`node scripts/check-hierarchy.mjs <页面.html>` 与 `node scripts/check-backkey-runtime.mjs <页面.html>` 均 0 条 P0；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
 - 新建 / 页面的层级结构：先出 3–6 行层级大纲，唯一活跃 `<h1>` + `<main>`、标题不跳级、每个 `<section>` 带标题或 `aria-label`；一级 2–5 个主题分区、最多两级、一屏一个 `.sc-btn-primary`，`node scripts/check-hierarchy.mjs <页面.html>` 0 条 P0（业务页面不得声明 `data-hierarchy-mode="catalog"`）。
-- 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-release.mjs`、`check-hierarchy.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` / `DESIGN-EXPRESSIVE.md` 再各跑一次 Google lint；本机 Skill 用 `install-skill.mjs --check` 核对无漂移。
+- 交互语义：视觉令牌与层级对齐不等于可用；原生 `<button>` / `<a href>` 优先，图标按钮 `aria-label`、弹层 `role="dialog"` + `aria-modal` + `aria-labelledby`、表单 `<label for>` 或 `aria-label`、步进器 `aria-valuenow` 随值同步、自定义控件状态同步、不用正数 `tabindex`；`node scripts/check-semantics.mjs <页面.html>` 0 条 P0 并结合读屏复核。
+- 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-release.mjs`、`check-hierarchy.mjs`、`check-semantics.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` / `DESIGN-EXPRESSIVE.md` 再各跑一次 Google lint；本机 Skill 用 `install-skill.mjs --check` 核对无漂移。
 - 表现层页面：`data-surface="expressive"` 显式开启；只使用现成组件（`expressive/vendor/`）或核心 `.sc-*`，不手搓微交互；同屏 ≤ 2 个主动动效组件（演示页 ≤ 3）；DawnUI 标 PolyForm NC、夏夏标 MIT；`prefers-reduced-motion` 下无动效；320 / 390 / 1280 与浅 / 深 / 大字无溢出。
 - 上游取用：核心层注明来源（项目 / 路径 / 许可）并映射到系统令牌与红线，核心仓库中不引上游资产；表现层 `expressive/vendor/` 可直接收录现成组件，但必须保留许可与 `Required Notice`、更新 `THIRD-PARTY-NOTICES.md`，交互可用性按 `references/checklists.md › 上线前检查清单` 过一遍。
