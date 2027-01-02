@@ -11,8 +11,11 @@
  *   P0  页面用了自定义返回接口名（__yuejiBack、qxBack 等），没有统一到 dsBack
  *   P0  HTML 的 data-ds-layer 与 window.DS_LAYERS 叠层清单不一致（漏登记 / 幽灵登记）
  *   P0  页面有可打开层特征但没有任何叠层登记
+ *   P0  页面有 DS_LAYERS 但缺 window.dsNotifyBack()（A7 叠层变化未通知壳同步）
  *   P0  壳没有调用 window.dsBack()（返回键没接页面，直接 finish / 退出）
  *   P0  壳调用了自定义返回接口名，不是 dsBack
+ *   P0  壳未就绪时默认返回 false 直接退出，或缺少 'pending' + pageReady 就绪保护（A7）
+ *   P0  壳只有 onPageFinished 同步拦截态，缺 dsBackBridge.sync() 页内同步入口（A7）
  *   P1  页面有 dsBack 但全文没有 return true（可能永远返回 false 直接退出）
  *   P1  有叠层清单但缺 window.dsCanGoBack()，或壳未由它派生 isEnabled
  *   P1  壳调用了 dsBack 但没有对 true 的判断（可能无论返回值都退出）
@@ -28,7 +31,7 @@ import { extractLayerManifest, hasOverlayFeature } from './ds-layers.mjs';
 
 const PAGE_BACK_DEF = /(?:window\.dsBack\s*=|function\s+dsBack\s*\()/;
 const CUSTOM_BACK = /\bwindow\.(_*[A-Za-z]*Back)\b/g;
-const ALLOWED_BACK = new Set(['dsBack', 'dsCanGoBack']);
+const ALLOWED_BACK = new Set(['dsBack', 'dsCanGoBack', 'dsNotifyBack']);
 
 function customNames(text) {
   const names = new Set();
@@ -96,6 +99,13 @@ export function inspectHtml(text) {
       fix: '用 DS_LAYERS.some(isOpen) 派生 dsCanGoBack，供壳侧 backCallback.isEnabled 同步',
     });
   }
+  if (manifest.declared.length && !/\bwindow\.dsNotifyBack\s*=/.test(text)) {
+    findings.push({
+      level: 'P0', rule: '拦截态通知',
+      msg: '有 DS_LAYERS 但缺 window.dsNotifyBack()，页内换页 / 浮层开关时壳无法同步返回拦截态',
+      fix: '按 references/android.md › 返回键约定 A7 定义 window.dsNotifyBack() 转发到 window.dsBackBridge.sync()，并在每次叠层开关 / 切页后调用',
+    });
+  }
   return findings;
 }
 
@@ -129,6 +139,34 @@ export function inspectShell(text) {
       level: 'P1', rule: '壳拦截态派生',
       msg: '壳调用了 dsBack 但未由 window.dsCanGoBack() 派生 backCallback.isEnabled',
       fix: '每次页内跳转 / 浮层开关 / 页面加载后同步 isEnabled = Boolean(window.dsCanGoBack())，避免双栈漂移',
+    });
+  }
+  // A7 就绪保护：脚本未就绪时缺省返回 false 会让冷启动按返回直接退出应用
+  if (callsDsBack && /window\.dsBack\s*\?\s*String\(window\.dsBack\(\)\)\s*:\s*['"](?:false|null|0)['"]/.test(text)) {
+    findings.push({
+      level: 'P0', rule: '就绪哨兵',
+      msg: '壳在 window.dsBack 未定义时缺省返回 false，页面加载竞态期间按返回会直接退出',
+      fix: '按 references/android.md › 返回键约定 A7 改为缺省返回 \'pending\'（未就绪不消费也不退出）',
+    });
+  }
+  const hasReadyGuard = /['"]pending['"]/.test(text) && /\b(pageReady|isPageReady|isReady)\b/.test(text);
+  if (callsDsBack && /\bfinish\s*\(/.test(text) && !hasReadyGuard) {
+    findings.push({
+      level: 'P0', rule: '就绪保护',
+      msg: '壳调用 dsBack 后直接 finish()，缺少 \'pending\' 哨兵与 pageReady 就绪判定',
+      fix: '只有结果为 "true" 才消费、"false" 且 pageReady 才 finish()；\'pending\' / 异常 / 未就绪忽略本次返回',
+    });
+  }
+  // A7 同步时机：onPageFinished 不覆盖 SPA 换页与浮层开关，必须暴露 dsBackBridge.sync()
+  const hasBridge = /addJavascriptInterface\s*\([^;\n]*['"]dsBackBridge['"]/.test(text)
+    && /@JavascriptInterface/.test(text)
+    && /\bsync\s*\(/.test(text);
+  const syncCalls = (text.match(/\bsyncBackEnabled\s*\(/g) || []).length;
+  if (callsDsBack && (!hasBridge || syncCalls < 2)) {
+    findings.push({
+      level: 'P0', rule: '拦截态同步时机',
+      msg: '壳缺少 dsBackBridge.sync() 页内同步入口，仅在 onPageFinished 同步 isEnabled 会在 SPA 换页 / 浮层开关后失步',
+      fix: '按 references/android.md › 返回键约定 A7 用 addJavascriptInterface 暴露 dsBackBridge.sync()，回调 web.post { syncBackEnabled() }，页面在叠层 / 换页变化后调用 window.dsNotifyBack()',
     });
   }
   return findings;

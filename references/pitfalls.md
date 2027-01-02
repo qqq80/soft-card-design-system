@@ -55,6 +55,8 @@
 | 改版把 `window.dsBack()` 删掉或改名（`__yuejiBack` / `qxBack` / `androidBack`），壳拿不到 `true` 直接退出 | 返回接口没有唯一命名契约 | `window.dsBack()` 唯一入口 + `check-backkey.mjs` P0 拦自定义接口名与壳未消费 `"true"` | 重写 HTML 时先搬 `DS_LAYERS` / `dsBack` / `dsCanGoBack` 再改业务，出包前带 `--shell` 跑静态检查 |
 | AI 把「组件清单」当「页面结构」，几十个按钮、卡片、徽标无分组平铺成长卷 | 只约束了配色与单个组件，没有层级上限、分组单元与生成前大纲 | `DESIGN.md › 两级收纳与语义骨架` B1–B6 + Don't 33–35；`check-hierarchy.mjs` 校验语义骨架、活跃主按钮、层级深度与叠层清单交叉 | 生成页面先出 3–6 行层级大纲（一级分区 + 二级内容 / 浮层 + 返回链）；一级 2–5 个主题分区，查看 / 编辑 / 确认收进 `.sc-sheet` 或二级页 |
 | 页面「看起来是柔卡配色」却过了视觉自查，但无 `<main>`、多 `<h1>`、`h1 → h3` 跳级 | 视觉令牌与语义骨架分离，旧 `audit.mjs` 只查颜色 / 字号 / 动效 | `check-hierarchy.mjs` 纳入 gate：活跃视图 `<h1>` ≠ 1、缺 `<main>`、标题跳级、`data-page-level >= 3`、活跃主按钮 > 1 均为 P0 | 多视图单文件应用把隐藏视图标 `hidden` / `aria-hidden="true"`，DOM 顺序与视觉顺序保持一致 |
+| 壳与页面的初始化 / 导航时序竞态：脚本未就绪时 `dsBack` 缺省返回 `false` 直接退出；SPA 换页不触发 `onPageFinished`，壳的 `isEnabled` 停在旧值 | 把「页面加载完成」当成唯一同步时机，又把「函数不存在」等同于「在一级首页」 | `references/android.md › 返回键约定` A7：壳以 `pageReady` + `'pending'` 哨兵区分未就绪与首页，暴露 `dsBackBridge.sync()`；页面每次叠层 / 换页变化调 `window.dsNotifyBack()`；`check-backkey.mjs` 静态拦 3 条 P0，`check-backkey-runtime.mjs` 逐层断言同步桥被调用 | 改版时同步搬 `dsNotifyBack()` 与各叠层开关；新壳一律从 `android.md` 最小壳代码起改，别复用旧 `'false'` 缺省写法 |
+| 视觉令牌与层级都对，但控件语义被剥空：`<div onclick>` 冒充按钮、图标按钮无 `aria-label`、弹层缺 `role="dialog"`、步进器 `aria-valuenow` 不同步 | AI 把 `.sc-*` 类名当成「无障碍已完成」，只核对配色 / 结构，不核对控件语义 | `DESIGN.md › 两级收纳与语义骨架` B6 + Don't 36；`scripts/check-semantics.mjs` 纳入 gate（5 项 P0 + 3 项 P1：语义化元素、role=button 可达性、图标按钮名、弹层角色与名、步进器数值、表单标签、自定义控件状态、焦点顺序） | 用原生 `<button>` / `<a href>`，弹层 `aria-labelledby` 指向标题；交付前跑 `check-semantics.mjs` 并用 TalkBack / VoiceOver 复核 |
 
 ## 工具链实战层
 

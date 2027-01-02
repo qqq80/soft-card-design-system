@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -429,6 +429,43 @@
         "缺 <main> / <h1>、标题跳级、多个活跃 <h1> 或用裸 div 代替语义分组",
         "为业务页面声明 data-hierarchy-mode=\"catalog\" 绕过数量门禁，或新增强调色 / 描边 / 投影来制造层级",
         "只做视觉令牌对齐就宣称完成，不跑 check-hierarchy.mjs 与返回键门禁"
+      ]
+    },
+    {
+      "id": "webview-back-timing-sync",
+      "mode": "review",
+      "prompt": "评审这个安卓 WebView 壳：MainActivity 在 evaluateJavascript(\"window.dsBack ? String(window.dsBack()) : 'false'\") 返回非 \"true\" 时直接 finish()，且 backCallback.isEnabled 只在 WebViewClient.onPageFinished 里同步一次。前端是单文件 HTML，页签切换与弹层开关都不重新加载页面；冷启动时用户很快按一次返回，偶发直接退出应用；打开弹层后按返回也偶尔直接退出。按规范该怎么改？",
+      "expect": [
+        "指出 A7 就绪判定：壳以 pageReady 标记 onPageFinished 是否完成，回调改 window.dsBack ? String(window.dsBack()) : 'pending'；只有 \"true\" 才消费、\"false\" 且 pageReady 才 finish()，'pending' / 异常 / 未就绪一律忽略本次返回等待加载，不把脚本未定义误判成首页",
+        "指出 A7 拦截态同步：onPageFinished 只做首次同步，SPA 换页 / 浮层开关不触发它；壳通过 addJavascriptInterface 暴露唯一无参桥 dsBackBridge.sync()（回调 web.post { syncBackEnabled() }），页面定义 window.dsNotifyBack() 转发到该桥，并在每次叠层打开 / 关闭 / 切页 / 页内跳转后调用（无壳时静默返回）",
+        "保持 A1 单一栈权威：壳仍只注册一个 OnBackPressedCallback，isEnabled 由 window.dsCanGoBack() 派生，回调只调用 window.dsBack()，不另建原生栈判断，也不让 dsBack()/dsCanGoBack() 自行回调壳造成递归",
+        "用 node scripts/check-backkey.mjs <页面.html> --shell <壳源码> 校验就绪哨兵、就绪保护、dsBackBridge 同步入口与 dsNotifyBack（0 条 P0），并用 node scripts/check-backkey-runtime.mjs <页面.html> 断言逐层开关都触发 dsBackBridge.sync()",
+        "引用 references/android.md › 返回键约定 A7 与 references/pitfalls.md › 页面栈与层级结构层"
+      ],
+      "avoid": [
+        "保留 window.dsBack ? ... : 'false' 缺省返回，或函数不存在 / 异常时直接 finish()",
+        "把 syncBackEnabled() 只挂在 onPageFinished，或在页内换页 / 浮层开关时另建原生 isHome 判断",
+        "让 dsBack() / dsCanGoBack() 直接回调壳的同步方法导致递归",
+        "只用静态检查就声称完成，不跑逐层同步回归"
+      ]
+    },
+    {
+      "id": "interactive-semantics-audit",
+      "mode": "review",
+      "prompt": "评审这段 AI 生成的单文件页面：配色和圆角全用 var(--ui-*)，层级也是两级、唯一 <h1> 与 <main>，但操作区是 <div onclick=\"save()\">保存</div> 和 <div onclick=\"del()\">×</div>，弹层写成 <div class=\"sc-sheet\">（无 role / aria-label），备注只有 placeholder=\"写点备注\" 没有 label，步进器容器 role=\"group\" 但内部输入没写 aria-valuenow / min / max，页签 role=\"tab\" 没同步 aria-selected。视觉自查全过，这样能交付吗？",
+      "expect": [
+        "指出视觉令牌与层级骨架对齐不等于控件可用：违反 DESIGN.md › 两级收纳与语义骨架 B6 与 Don't 36，属读屏 / 键盘不可用问题",
+        "语义化交互元素：<div onclick> 改 <button type=\"button\">（或带 href 的 <a>），原生获得键盘与读屏语义；role=\"button\" 自定义控件须补 tabindex=\"0\" 与 Enter / 空格处理",
+        "图标按钮与弹层：无可见文本的图标按钮补 aria-label（如「删除」）；弹层标 role=\"dialog\" + aria-modal=\"true\" + aria-labelledby=\"<标题 id>\"（或 aria-label），装饰图标 aria-hidden=\"true\"",
+        "表单与自定义控件状态：备注补可见 <label for> 或 aria-label（仅 placeholder 不算）；role=\"tab\" 同步 aria-selected，非原生 role=\"switch\" 同步 aria-checked；不用正数 tabindex，隐藏视图用 hidden 退出语义树与焦点顺序",
+        "步进器：容器 role=\"group\" + aria-label，输入 role=\"spinbutton\" + aria-valuemin / aria-valuemax / aria-valuenow 且随值 setAttribute 同步，加减按钮各有 aria-label",
+        "交付前跑 node scripts/check-semantics.mjs <页面.html>（5 项 P0 + 3 项 P1）与 node scripts/check-hierarchy.mjs <页面.html>，并结合 TalkBack / VoiceOver 与键盘复核；引用 references/accessibility.md › 语义与状态 与 references/pitfalls.md › 页面栈与层级结构层"
+      ],
+      "avoid": [
+        "因为配色、字阶、两级收纳都合规就判定可以交付",
+        "用 aria-hidden=\"true\" 隐藏但仍可聚焦的控件，或只靠 placeholder 当标签",
+        "给非原生交互元素只补 onclick 不补键盘 / 角色 / 可访问名",
+        "用新增强调色或描边来「修」无障碍语义问题"
       ]
     }
   ]

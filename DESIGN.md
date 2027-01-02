@@ -239,6 +239,7 @@ spacing:
 - **B3 二级收纳动作**：查看 / 编辑 / 确认 / 明细类动作收进 `.sc-sheet` 或二级页，不在一级首屏平铺按钮矩阵；一屏仍只保留一个 `.sc-btn-primary`，其余为行内操作或 `.sc-btn-ghost`；弹层只完成一层任务，不作整页阅读容器。
 - **B4 语义骨架与视觉顺序一致**：每页唯一 `<h1>`、一个 `<main>`，标题按 `h1 → h2 → h3` 不跳级；多视图单文件应用在同一时刻只暴露一个活跃 `<h1>`（隐藏视图用 `hidden` / `aria-hidden="true"`，其余页签标题由导航按钮或 `<h2>` 承担）；每个 `<section>` 带标题或 `aria-label`；DOM 顺序 = 视觉阅读顺序，不得靠 CSS 重排改变语义次序。页面可声明 `data-page-level="1|2"` 与 `data-parent`，供深链祖先栈与返回链校验（见 `references/android.md › 返回键约定`）。
 - **B5 视觉层级只用既有令牌**：主次仅由字阶（38 / 23 / 17 / 15）、表面底色差（`surface` / `surface-muted` / `primary-soft`）与卡片阴影表达，不新增强调色、描边或投影；主操作放在内容末尾或吸底可达区。自检：「去掉背景色和阴影后，仍能一眼读出主次」。
+- **B6 交互语义随视觉一起生成**：视觉对齐不等于控件可用。原生 `<button type="button">` / `<a href>` 优先，禁止 `<div onclick>` 或无 `href` 的伪链接；图标按钮必带 `aria-label`；弹层标 `role="dialog"` + `aria-modal="true"` + `aria-labelledby`（或 `aria-label`）；表单控件配可见 `<label for>` 或 `aria-label`，仅 `placeholder` 不算；`role="tab"` 同步 `aria-selected`、非原生 `role="switch"` 同步 `aria-checked`；步进器容器 `role="group"` + 输入 `role="spinbutton"` 与 `aria-valuemin/max/now` 随值同步；不用正数 `tabindex`，隐藏视图用 `hidden` 退出语义树与焦点顺序（不得只加 `aria-hidden="true"` 仍可聚焦）。交付前跑 `node scripts/check-semantics.mjs <页面.html>` 并结合读屏复核（见 `references/accessibility.md › 语义与状态`）。
 
 **组件样板 / 展台例外**：仅用于陈列多种控件的页面可在 `<main>` 声明 `data-hierarchy-mode="catalog"` 豁免一级卡片数量与平铺提示，仍须满足语义骨架与叠层清单校验；业务页面不得声明该模式。
 
@@ -588,6 +589,7 @@ components:
 33. Don't 把几十个小组件无分组地顺次平铺成一张长卷；一级主题分区 / `.sc-card` 不超过 5 个，每张卡片只承载一个同级主题，查看 / 编辑 / 确认类动作收进 `.sc-sheet` 或二级页（见 `DESIGN.md › 两级收纳与语义骨架`）。
 34. Don't 生成三级以上子页链，或把二级详情塞进一级卡片；页面层级最多两级，返回链不含第三层子页。
 35. Don't 省略 `<main>` 或 `<h1>`、不用裸 `div` 代替语义分组，不要让标题跳级（`h1 → h3`）或同屏出现多个活跃 `<h1>`；隐藏视图用 `hidden` / `aria-hidden="true"` 退出语义树，DOM 顺序必须与视觉阅读顺序一致；交付前跑 `node scripts/check-hierarchy.mjs <页面.html>`。
+36. Don't 只对齐视觉令牌而剥空交互语义：不用 `<div onclick>` / 无 `href` 的伪链接冒充按钮，图标按钮、弹层、表单输入、页签 / 开关与步进器都要带对应 `role` / `aria-*` 并随状态同步；交付前跑 `node scripts/check-semantics.mjs <页面.html>`，并用 TalkBack / VoiceOver 复核（见 `DESIGN.md › 两级收纳与语义骨架` B6）。
 
 ## Platform Interaction Matrix
 
@@ -619,7 +621,7 @@ components:
 间距 4/8/12/16/20/24/32/40；圆角 12/16/28/999（圆形 50%）；字号取字阶，最小 12（底栏 11 例外）。
 动效只用 transform / opacity，时长五档 --ui-dur-* 与三条曲线 --ui-ease-*，必须包含 prefers-reduced-motion 降级。
 深色与大字只换令牌（data-theme="dark" / data-bigfont）；状态齐全；文案动词 + 结果，不用 emoji。
-交付前跑 node scripts/audit.mjs <页面> 与 node scripts/check-css.mjs，列出用到的令牌。
+交付前跑 node scripts/audit.mjs <页面>、node scripts/check-css.mjs 与 node scripts/check-semantics.mjs <页面>，列出用到的令牌。
 ```
 
 **② 安卓端（WebView 壳单文件页面）**
@@ -628,11 +630,12 @@ components:
 读取 SKILL.md、tokens.css、soft-card.css、references/platforms.md、references/android.md。
 零外部请求；viewport 加 viewport-fit=cover；meta color-scheme=light dark。
 安全区：顶部 env(safe-area-inset-top)；底栏 bottom: calc(14px + env(safe-area-inset-bottom))；底部留 96。
-实现 window.DS_LAYERS（唯一后进先出叠层清单，每个可打开层标 data-ds-layer）+ window.dsCanGoBack()（由清单派生）+ window.dsBack()（按清单逐级返回）；禁止散落 if 判断与自造返回接口名——灯箱/全屏预览 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页；只有一级首页才 return false；切页签不压栈，关闭即清状态，进程重建回固定起始页。
+实现 window.DS_LAYERS（唯一后进先出叠层清单，每个可打开层标 data-ds-layer）+ window.dsCanGoBack()（由清单派生）+ window.dsBack()（按清单逐级返回）+ window.dsNotifyBack()（每次叠层 / 换页变化后经壳桥 dsBackBridge.sync() 同步 isEnabled）；禁止散落 if 判断、自造返回接口名或只在 onPageFinished 同步拦截态——灯箱/全屏预览 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页；只有一级首页才 return false；壳未就绪时返回 'pending'，不误退出；切页签不压栈，关闭即清状态，进程重建回固定起始页。
 大字由壳设置 html[data-bigfont]；深色用 data-theme 或 prefers-color-scheme，只换令牌。
 不做横向滑动翻页；页面无横向滚动；可点区域 ≥ 44（主要按钮 ≥ 48 高）；touch-action: manipulation。
 状态齐全：骨架用 surface-muted，错误用 alert-soft + alert-ink，不用原生 alert()。
-交付前自检 window.dsBack 逐层返回（每个可打开的浮层都实测一次，一级首页才退出）、320px 无溢出，跑 node scripts/audit.mjs、node scripts/check-backkey.mjs page.html --shell MainActivity.java 与 node scripts/check-hierarchy.mjs page.html（均 0 条 P0）。
+用原生 button / a 与完整 aria-* 语义（图标按钮 aria-label、弹层 role="dialog" + aria-modal、步进器 aria-valuenow 同步），不写 <div onclick>。
+交付前自检 window.dsBack 逐层返回（每个可打开的浮层都实测一次，一级首页才退出）、320px 无溢出，跑 node scripts/audit.mjs、node scripts/check-backkey.mjs page.html --shell MainActivity.java、node scripts/check-hierarchy.mjs page.html 与 node scripts/check-semantics.mjs page.html（均 0 条 P0）。
 ```
 
 ## Android Integration
@@ -680,4 +683,4 @@ components:
 7. **缺现成风格 / 动效 / 流程 / 设计 Skill**：先查 `references/upstream.md` 去上游取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers（`design-md/<brand>/DESIGN.md`、`stringers.io/styles|motion|flows|skills`），网页动效与交互细节查夏夏动效库（`catalog.json`、`notes/`、`zips/` 的 README 与提示词），可商用网页组件结构与工程门禁查 Vela UI（`r/index.json`、`scripts/check*.mjs`），网页成品微交互查 DawnUI（`dawnui.csuyincs.dpdns.org/components/`、只读 MCP；**PolyForm 非商业许可，核心层只借思路**）；核心层只抽参数与结构，映射到本文件令牌与红线，上游源码 / ZIP / 素材不入核心，商业项目不取用 DawnUI 实现。表现层（`data-surface="expressive"`）例外：可直接用 `expressive/vendor/` 隔离收录的现成组件（DawnUI 8 个仅非商业、夏夏 2 个 MIT），规则见 `DESIGN-EXPRESSIVE.md` 与 `THIRD-PARTY-NOTICES.md`。
 8. **JS 计时与减弱动态双保险**：JS 等待时长须读 `--ui-dur-*` 或由 `transitionend` 驱动，补间统一用 `performance.now()`，不与 rAF 回调时间戳混用（安卓 WebView 时钟起点不同会让动画停不下来）；令牌层兜底之外，独立组件 / 单文件 HTML 保留显式 `@media (prefers-reduced-motion: reduce)` 守卫与 JS 媒体查询，并提供 `html[data-motion="reduce"]` 手动 kill-switch。
 9. **仓库改动与发版**：改本仓库时先在分支（`feat/*`）提交与推送，不直接改 `main`；一版做完、校验全过再合入 `main` 发版（Pages 从 `main` 构建），只快进不强推，发版打 tag（见 `AGENTS.md › 分支与发布`）。
-10. **版本**：`4.6.0`（schema `alpha`）。表现层子规范见 `DESIGN-EXPRESSIVE.md`（独立 `--ex-*` 令牌，不改变本文件）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。
+10. **版本**：`4.7.0`（schema `alpha`）。表现层子规范见 `DESIGN-EXPRESSIVE.md`（独立 `--ex-*` 令牌，不改变本文件）。修改 YAML 后先跑 `npx @google/design.md diff` 与 `lint`。

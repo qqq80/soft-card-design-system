@@ -43,6 +43,7 @@
 - 状态不只靠颜色：色阶同时给数字或文字；选中项同时改字重与底色；异常除暖色外有说明文字。
 - 表单输入有可见标签或 `aria-label`，不只是占位符；错误提示与输入框通过 `aria-describedby` 关联。
 - 标题层级连续（一个 `h1`，其后 `h2` → `h3`），不为了字号跳级；用 CSS 控制视觉大小。
+- 视觉令牌与层级对齐不等于控件可用：禁止 `<div onclick>` / 无 `href` 的伪链接，弹层须 `role="dialog"` + `aria-modal="true"` + `aria-labelledby`（或 `aria-label`），隐藏视图用 `hidden` 退出语义树与焦点顺序（不得只加 `aria-hidden="true"`）；交付前跑 `node scripts/check-semantics.mjs <页面.html>`（5 项 P0 + 3 项 P1）并结合读屏复核，见 `DESIGN.md › 两级收纳与语义骨架` B6。
 
 ## 减弱动态与系统偏好
 

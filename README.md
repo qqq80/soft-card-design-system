@@ -4,7 +4,7 @@
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需换一组主色（或直接选一套官方预设），其余全部沿用。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [主题色预设](https://qqq80.github.io/soft-card-design-system/presets.html) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.6**（2027-01）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+- 当前版本：**v4.7**（2027-01）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
 - AI 代理入口：`SKILL.md`（可整仓作为 Agent Skill 加载）
 - 许可：MIT + NO CLAUDE（见文末）
 
@@ -67,7 +67,7 @@ node scripts/apply-preset.mjs --reset         # 恢复默认雾靛蓝
 | `THIRD-PARTY-NOTICES.md` | 第三方许可告知 |
 | `references/` | 15 篇分册：令牌、组件、布局、动效、无障碍、平台差异、安卓、表现层、提示词、上游取用、评审、构建、审计、清单、[踩坑录](references/pitfalls.md) |
 | `scripts/*.mjs` | 校验与工具（见下方「自检命令」）；`scripts/*.test.mjs` 为配套自测；`package.json` 只声明可选依赖（axe 扫描用），运行时仍零依赖 |
-| `evals/cases.json` | 26 条中文评审 / 新建 / 审计 / 安卓 / 步进器 / 返回栈 / 层级收纳等用例（含期望与禁止项） |
+| `evals/cases.json` | 28 条中文评审 / 新建 / 审计 / 安卓 / 步进器 / 返回栈 / 层级收纳 / 时序竞态 / 交互语义等用例（含期望与禁止项） |
 | `reports/` | 一页式验收汇报（如 `v4.5.1-acceptance.html`），随预览产物上传、由 Pages 发布 |
 
 ## 快速开始
@@ -154,9 +154,10 @@ node scripts/audit.mjs path/to/app.css --baseline audit-baseline.json   # 只看
 node scripts/extract-design.mjs path/to/project --out DESIGN.extracted.md # 逆向抽取设计系统草稿
 node scripts/check-a11y.mjs                    # axe 扫描（需先 npm install；四页 × 深浅，0 条 serious/critical）
 node scripts/check-layout.mjs                  # 布局回归（320/390/1280 × 深浅 × 大字，0 横向溢出；需 npm install）
-node scripts/check-backkey.mjs page.html --shell MainActivity.java  # WebView 壳返回键契约与唯一叠层清单
+node scripts/check-backkey.mjs page.html --shell MainActivity.java  # WebView 壳返回键契约、唯一叠层清单与 A7 就绪/同步时序
 node scripts/check-hierarchy.mjs page.html        # 两级收纳与语义骨架门禁（与 backkey 共用叠层清单）
-node scripts/check-backkey-runtime.mjs examples/example.html # 逐层返回回归（需 npm install，可用 CHROMIUM_PATH）
+node scripts/check-semantics.mjs page.html        # 业务页交互语义门禁（语义化元素、可访问名、aria-* 同步）
+node scripts/check-backkey-runtime.mjs examples/example.html # 逐层返回与同步桥回归（需 npm install，可用 CHROMIUM_PATH）
 node --test scripts/*.test.mjs                 # 脚本自测
 npx @google/design.md lint DESIGN.md           # 核心 DESIGN.md 兼容校验（0 error）
 npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 error）
@@ -176,7 +177,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 
 ## 版本历史
 
-各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.6 发版预检、布局回归与工具链实战加固 · v4.5 步进器交互打磨 · v4.4 核心步进器 + 质量门槛与工具链 · v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
+各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.7 WebView 返回栈一致性、两级收纳与交互语义门禁 · v4.6 发版预检、布局回归与工具链实战加固 · v4.5 步进器交互打磨 · v4.4 核心步进器 + 质量门槛与工具链 · v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
 
 ## 参考与致谢
 
