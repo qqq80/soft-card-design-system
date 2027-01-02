@@ -157,6 +157,7 @@ class MainActivity : ComponentActivity() {
 | 卡片 | `Surface(shape = RoundedCornerShape(DSRadius.lg), color = c.surface, shadowElevation = 6.dp) { Column(Modifier.padding(16.dp, 20.dp)) }` |
 | 主按钮 | `Button(onClick, shape = CircleShape, colors = ButtonDefaults.buttonColors(containerColor = c.primaryStrong, contentColor = c.onPrimary)) { Text("保存", style = DSType.body) }`，最小高 48dp |
 | 次按钮 | `FilledTonalButton(shape = CircleShape, colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.surfaceMuted, contentColor = c.ink2))` |
+| 步进器 | 自绘 `Row(Modifier.height(48.dp).clip(CircleShape).background(c.surfaceMuted), verticalAlignment = Alignment.CenterVertically)`：两侧圆按钮视觉 40dp、点击热区 44dp（`Modifier.size(44.dp)` 内画 40dp 圆形，再用 `padding(2.dp)` 扩出透明边界），中间 48×40dp 等宽数字输入；到 min/max 时对应按钮 `enabled = false`，用 `SemanticsProperties` 暴露当前值与上下界，对应网页 `aria-valuenow` / `aria-valuemin` / `aria-valuemax`；键盘 ↑↓ / PageUp / PageDown 与失焦夹紧规则同 `examples/example.html` 的 `initStepper` |
 | 底栏 | 自绘 `Surface(shape = CircleShape, color = c.surface.copy(alpha = .8f))` 高 64dp；不用 Material `NavigationBar` |
 | 弹层 | `ModalBottomSheet(shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), containerColor = c.surface, scrimColor = c.overlay)` |
 | 动效 | `tween(DSMotion.base, easing = DSMotion.easeStandard)`；长位移用 `DSMotion.slow + easeEmphasized`；回弹用 `DSMotion.slow + easeSpring`；系统「移除动画」开启时直接切到终态 |
@@ -178,7 +179,7 @@ class MainActivity : ComponentActivity() {
 ## 验收清单
 
 - [ ] 返回键逐层返回：全屏查看层 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签 → 一级首页才退出；`window.dsBack()` 是唯一入口，没有自定义接口名；每个可打开叠层都实测过一次返回
-- [ ] `node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 0 条 P0
+- [ ] `node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 0 条 P0（`examples/example.html` 提供 `window.dsBack()` 逐级返回的参考实现，CI 门禁会检查它不回归；业务出包时仍需带 `--shell` 对真实壳源码检查并逐层实测返回）
 - [ ] 系统字体调到 1.3 后页面进入大字模式，320px 宽无横向滚动、无文字裁切
 - [ ] 系统深色切换后页面跟随，无白底闪烁；状态栏图标颜色正确
 - [ ] 边缘到边：底栏位于手势条上方 14px，内容不被状态栏遮挡
@@ -186,4 +187,4 @@ class MainActivity : ComponentActivity() {
 - [ ] 无边缘光晕；双指无法缩放页面；`localStorage` 可持久化
 - [ ] 点击热区 ≥ 44px，主要操作 ≥ 48px；TalkBack 能读出图标按钮名称
 - [ ] 启动图标为「浅底 + 主色图形」：background 用 `#F4F6F5` / `#0F1210`，foreground 单色主色；无主色满铺底（见 `DESIGN.md › App Icon`）
-- [ ] `node scripts/audit.mjs` 对页面 HTML 无 P0；`node scripts/check-android.mjs` 通过（用了 Compose 令牌时）
+- [ ] `node scripts/audit.mjs` 对页面 HTML 无 P0（`examples/example.html` 由 CI 门禁自动审计）；`node scripts/check-android.mjs` 通过（用了 Compose 令牌时）

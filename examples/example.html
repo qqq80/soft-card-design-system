@@ -355,6 +355,11 @@
   document.getElementById('sheetOk').addEventListener('click', closeSheet);
   scrim.addEventListener('click', function (e) { if (e.target === scrim) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scrim.classList.contains('open')) closeSheet(); });
+  // 安卓 WebView 返回键唯一入口：按叠层逐级返回，一级首页才返回 false
+  window.dsBack = function () {
+    if (scrim.classList.contains('open')) { closeSheet(); return true; }
+    return false;
+  };
 
   // 通知堆叠（最多 3 条；计时读 --ui-dur-*）
   var stack = document.getElementById('toastStack');

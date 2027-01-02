@@ -157,7 +157,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 1. 开分支：先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.4`（一版一条）。
 2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.4`），可当远端备份；推分支不影响线上。
 3. 发版前：跑完上面的全部自检命令（含两个 Google lint），全绿。
-4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。推送后 1–2 分钟 Pages 自动重建上线。
+4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。`.github/workflows/gate.yml` 在 `feat/**`、`main` 推送、`v*` 标签与 PR 上自动跑全量门禁，`main` 已开启必需 `gate` 检查与禁止强推。推送后 1–2 分钟 Pages 自动重建上线。
 5. 收尾：`git tag v4.4 && git push origin v4.4`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。

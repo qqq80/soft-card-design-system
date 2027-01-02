@@ -2,7 +2,8 @@ name: Design System Gate
 
 on:
   push:
-    branches: ["feat/**"]
+    branches: ["main", "feat/**"]
+    tags: ["v*"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -29,3 +30,7 @@ jobs:
         run: |
           npx -y @google/design.md lint DESIGN.md
           npx -y @google/design.md lint DESIGN-EXPRESSIVE.md
+      - name: 落地样板回归（审计与返回键契约）
+        run: |
+          node scripts/audit.mjs examples/example.html
+          node scripts/check-backkey.mjs examples/example.html

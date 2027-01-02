@@ -63,7 +63,7 @@
 
 1. **开分支**：从最新 `main` 切出，一版一条（如 `feat/v3.4`）。切之前同步本地 `main`：不在 `main` 分支时跑 `git fetch origin main:main`，再 `git switch -c feat/v3.4`。
 2. **开发中**：在分支上随时 commit / push（`git push -u origin feat/v3.4`）。推分支**不会**更新线上页面，可放心把分支推送当远端备份，也可在分支上强推整理提交。
-3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-presets` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），全绿才继续。
+3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-presets` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），以及样板回归（`audit.mjs examples/example.html`、`check-backkey.mjs examples/example.html`），全绿才继续。CI 的 `gate.yml` 在 `feat/**`、`main` 推送、`v*` 标签与 PR 上自动跑同一套检查，`main` 已启用必需 `gate` 检查与禁止强推。
 4. **合入 `main`**：个人项目直接快进 `git push origin HEAD:main`，或开 PR 合并；**禁止强推 `main`**。推上去即发版，Actions 完成后 1–2 分钟 GitHub Pages 自动重建上线。
 5. **收尾**：打标签 `git tag vX.Y && git push origin vX.Y`；分支可留可删；顺手把本地 `main` 指到最新（`git branch -f main HEAD`，不在 `main` 分支时）。
 

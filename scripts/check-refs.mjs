@@ -7,7 +7,8 @@
  *   2. 所有文档里提到的 references/*.md、scripts/*.mjs、examples/*.html 真实存在；
  *   3. index.html#锚点 指向的 id 存在；
  *   4. `references/x.md › 标题` 的标题在该文件的一级/二级标题里；
- *   5. README / SKILL 列出的文件都存在。
+ *   5. README / SKILL 列出的文件都存在；
+ *   6. README / evals/README / SKILL / AGENTS 手写的用例数、version 与通过门槛与 evals/cases.json 一致。
  *
  * 用法：node scripts/check-refs.mjs [--json]
  */
@@ -35,6 +36,49 @@ function headings(md) {
     .split('\n')
     .filter((l) => /^#{1,3}\s+/.test(l))
     .map((l) => l.replace(/^#{1,3}\s+/, '').replace(/[`*]/g, '').trim());
+}
+
+/** 核对文档手写的用例数、version 与通过门槛是否和 evals/cases.json 一致 */
+export function verifyEvalDocs(root = ROOT) {
+  const hits = [];
+  const readAt = (rel) => readFileSync(path.join(root, rel), 'utf8').replace(/\r\n?/g, '\n');
+  const existsAt = (rel) => existsSync(path.join(root, rel));
+  if (!existsAt('evals/cases.json')) return ['evals/cases.json 不存在'];
+
+  let data;
+  try {
+    data = JSON.parse(readAt('evals/cases.json'));
+  } catch {
+    return ['evals/cases.json 无法解析为 JSON'];
+  }
+  const n = Array.isArray(data?.cases) ? data.cases.length : -1;
+  const v = data?.version;
+  if (n < 0) hits.push('evals/cases.json 缺少 cases 数组');
+  if (v == null) hits.push('evals/cases.json 缺少 version');
+
+  const docs = ['README.md', 'evals/README.md', 'SKILL.md', 'AGENTS.md'].filter(existsAt);
+  const countRe = /(\d+)\s*条中文(?:评审|用例)/g;
+  for (const f of docs) {
+    const text = readAt(f);
+    let m;
+    while ((m = countRe.exec(text))) {
+      if (Number(m[1]) !== n) hits.push(`${f} 写「${m[1]} 条中文…」，cases.json 实际 ${n} 条`);
+    }
+  }
+  if (existsAt('evals/README.md')) {
+    const t = readAt('evals/README.md');
+    const vm = t.match(/`version:\s*(\d+)`/);
+    if (!vm) hits.push('evals/README.md 未标注 `version: N`');
+    else if (Number(vm[1]) !== v) hits.push(`evals/README.md 写 version: ${vm[1]}，cases.json 为 ${v}`);
+    const tm = t.match(/(\d+)\s*条里至少\s*(\d+)\s*条/);
+    if (!tm) hits.push('evals/README.md 未标注「N 条里至少 M 条」');
+    else {
+      if (Number(tm[1]) !== n) hits.push(`evals/README.md 门槛基数 ${tm[1]} 与实际 ${n} 条不一致`);
+      const min = Math.ceil(n * 0.875);
+      if (Number(tm[2]) !== min) hits.push(`evals/README.md 通过门槛 ${tm[2]}，按 87.5% 应为 ${min}`);
+    }
+  }
+  return hits;
 }
 
 export function run() {
@@ -126,6 +170,9 @@ export function run() {
     }
   }
   add('README 覆盖核心文件', repoHits);
+
+  // 6. 文档用例数与 evals/cases.json 一致
+  add('文档用例数、version 与通过门槛和 evals/cases.json 一致', verifyEvalDocs(ROOT));
 
   return checks;
 }

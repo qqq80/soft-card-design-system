@@ -26,7 +26,7 @@
 
 - 对比度：`node scripts/contrast.mjs` 检查 `tokens.css` 的 54 对配对（浅 / 深各 27），不是逐条答案的自动评分。
 - 令牌一致性：`node scripts/check-tokens.mjs`；安卓映射一致性：`node scripts/check-android.mjs`；字面量拦截：`node scripts/check-css.mjs`（`soft-card.css` 与 `examples/*.html`）。
-- 引用存在性：`node scripts/check-refs.mjs` 校验 `SKILL.md` / `references/` / `README.md` 中的路径与标题引用。
+- 引用存在性：`node scripts/check-refs.mjs` 校验 `SKILL.md` / `references/` / `README.md` 中的路径与标题引用，并自动核对本文与 `README.md` / `SKILL.md` / `AGENTS.md` 手写的用例数、`version` 与通过门槛是否和 `cases.json` 一致。
 - Google DESIGN.md 兼容：`npx @google/design.md lint DESIGN.md`。
 
 ## 不自动化的部分
