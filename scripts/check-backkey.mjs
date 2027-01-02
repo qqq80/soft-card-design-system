@@ -9,9 +9,12 @@
  * 检查项（结论需结合逐层回归测试复核）：
  *   P0  页面没有定义 window.dsBack()
  *   P0  页面用了自定义返回接口名（__yuejiBack、qxBack 等），没有统一到 dsBack
+ *   P0  HTML 的 data-ds-layer 与 window.DS_LAYERS 叠层清单不一致（漏登记 / 幽灵登记）
+ *   P0  页面有可打开层特征但没有任何叠层登记
  *   P0  壳没有调用 window.dsBack()（返回键没接页面，直接 finish / 退出）
  *   P0  壳调用了自定义返回接口名，不是 dsBack
  *   P1  页面有 dsBack 但全文没有 return true（可能永远返回 false 直接退出）
+ *   P1  有叠层清单但缺 window.dsCanGoBack()，或壳未由它派生 isEnabled
  *   P1  壳调用了 dsBack 但没有对 true 的判断（可能无论返回值都退出）
  *
  * 用法：
@@ -21,16 +24,18 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractLayerManifest, hasOverlayFeature } from './ds-layers.mjs';
 
 const PAGE_BACK_DEF = /(?:window\.dsBack\s*=|function\s+dsBack\s*\()/;
 const CUSTOM_BACK = /\bwindow\.(_*[A-Za-z]*Back)\b/g;
+const ALLOWED_BACK = new Set(['dsBack', 'dsCanGoBack']);
 
 function customNames(text) {
   const names = new Set();
   let m;
   CUSTOM_BACK.lastIndex = 0;
   while ((m = CUSTOM_BACK.exec(text))) {
-    if (m[1] !== 'dsBack') names.add(m[1]);
+    if (!ALLOWED_BACK.has(m[1])) names.add(m[1]);
   }
   return [...names];
 }
@@ -60,6 +65,37 @@ export function inspectHtml(text) {
       fix: '叠层打开时 dsBack() 必须返回 true 表示已消费；只有一级首页才返回 false',
     });
   }
+
+  // A4 唯一叠层清单交叉校验（与 check-hierarchy.mjs 共用 ds-layers.mjs）
+  const manifest = extractLayerManifest(text);
+  for (const id of manifest.missingInDeclared) {
+    findings.push({
+      level: 'P0', rule: '叠层漏登记',
+      msg: `HTML 标了 data-ds-layer="${id}"，但 window.DS_LAYERS 未登记`,
+      fix: '按 references/android.md › 返回键约定 A4 把该层按后进先出顺序加进 DS_LAYERS，并补逐层回归',
+    });
+  }
+  for (const id of manifest.missingInDom) {
+    findings.push({
+      level: 'P0', rule: '幽灵叠层',
+      msg: `window.DS_LAYERS 登记了 "${id}"，但 HTML 中没有对应 data-ds-layer`,
+      fix: '给该层最外层元素补 data-ds-layer="<id>"，或从清单移除',
+    });
+  }
+  if (hasOverlayFeature(text) && manifest.dom.length === 0 && manifest.declared.length === 0) {
+    findings.push({
+      level: 'P0', rule: '叠层无清单',
+      msg: '页面存在可打开层特征但没有任何叠层登记',
+      fix: '所有可打开层标 data-ds-layer 并集中登记到 window.DS_LAYERS',
+    });
+  }
+  if (manifest.declared.length && !/\bdsCanGoBack\b/.test(text)) {
+    findings.push({
+      level: 'P1', rule: '拦截态派生',
+      msg: '有 DS_LAYERS 但缺 window.dsCanGoBack()',
+      fix: '用 DS_LAYERS.some(isOpen) 派生 dsCanGoBack，供壳侧 backCallback.isEnabled 同步',
+    });
+  }
   return findings;
 }
 
@@ -86,6 +122,13 @@ export function inspectShell(text) {
       level: 'P1', rule: '壳返回值消费',
       msg: '壳调用了 dsBack，但没有看到对 true 的判断',
       fix: '只有 evaluateJavascript 回调结果是 "true"（或 true）时才消费返回，否则才退出',
+    });
+  }
+  if (callsDsBack && !/\bdsCanGoBack\b/.test(text)) {
+    findings.push({
+      level: 'P1', rule: '壳拦截态派生',
+      msg: '壳调用了 dsBack 但未由 window.dsCanGoBack() 派生 backCallback.isEnabled',
+      fix: '每次页内跳转 / 浮层开关 / 页面加载后同步 isEnabled = Boolean(window.dsCanGoBack())，避免双栈漂移',
     });
   }
   return findings;

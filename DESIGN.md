@@ -230,6 +230,18 @@ spacing:
 
 **断点**：≤ 360px 卡片内边距收紧到 16、标题允许两行；361–520 默认；> 520 内容列居中；> 768 可两列卡片；页面本身禁止横向滚动（表格可包 `overflow-x: auto`）。
 
+### 两级收纳与语义骨架（B1–B5）
+
+对照 Material 3「重要性线索 / 相关同级项成组 / 语义与视觉顺序一致」筛选，**不采纳** M3 nav rail / drawer 的组件形态（当前单列 520px + 3–5 项胶囊底栏不增侧栏顶栏）。目标是把 AI 生成页从「组件平铺长卷」拉回「两级收纳」：
+
+- **B1 两级上限**：最多两级——一级 = 页面标题 + 2–5 个主题分区 / `.sc-card`；二级 = 分区内条目、折叠区、`.sc-sheet` 或 `.sc-subhead` 二级页。不允许三级以上子页链；一级超过 5 个分区必须按主题合并或拆为二级页，禁止几十个小组件无分组顺次排成一张长卷。
+- **B2 一级收纳单元**：每张卡片只承载一个同级主题，内部按「标题 → 说明 → 内容 → 操作」排序；同主题条目成组（`.sc-list` + `.sc-row` 或 `surface-muted` 区块），不同主题组间留 24。沿用「卡片不描边、不嵌套卡片」，二级内容用 `surface-muted` 内嵌区或分隔线。
+- **B3 二级收纳动作**：查看 / 编辑 / 确认 / 明细类动作收进 `.sc-sheet` 或二级页，不在一级首屏平铺按钮矩阵；一屏仍只保留一个 `.sc-btn-primary`，其余为行内操作或 `.sc-btn-ghost`；弹层只完成一层任务，不作整页阅读容器。
+- **B4 语义骨架与视觉顺序一致**：每页唯一 `<h1>`、一个 `<main>`，标题按 `h1 → h2 → h3` 不跳级；多视图单文件应用在同一时刻只暴露一个活跃 `<h1>`（隐藏视图用 `hidden` / `aria-hidden="true"`，其余页签标题由导航按钮或 `<h2>` 承担）；每个 `<section>` 带标题或 `aria-label`；DOM 顺序 = 视觉阅读顺序，不得靠 CSS 重排改变语义次序。页面可声明 `data-page-level="1|2"` 与 `data-parent`，供深链祖先栈与返回链校验（见 `references/android.md › 返回键约定`）。
+- **B5 视觉层级只用既有令牌**：主次仅由字阶（38 / 23 / 17 / 15）、表面底色差（`surface` / `surface-muted` / `primary-soft`）与卡片阴影表达，不新增强调色、描边或投影；主操作放在内容末尾或吸底可达区。自检：「去掉背景色和阴影后，仍能一眼读出主次」。
+
+**组件样板 / 展台例外**：仅用于陈列多种控件的页面可在 `<main>` 声明 `data-hierarchy-mode="catalog"` 豁免一级卡片数量与平铺提示，仍须满足语义骨架与叠层清单校验；业务页面不得声明该模式。
+
 ## Elevation & Depth
 
 **原则**：阴影只用来区分「卡片 / 浮层」与底色，全部为中性单层柔影；不用彩色阴影，不做 hover 上浮，不叠两层以上阴影。深色下降饱和度并加深阴影，不补白描边（玻璃胶囊除外）。
@@ -573,6 +585,9 @@ components:
 30. Don't 在 JS 里裸写 `setTimeout` 毫秒数或把 rAF 回调时间戳与 `performance.now()` 混用；等待时长读 `--ui-dur-*`，补间时钟单一，`node scripts/audit.mjs --strict` 会提示。
 31. Don't 把原生 `<input type="number">` 的上下 spinner 当步进器，或自己拼两个风格不一的加减按钮；数字步进统一用 `.sc-stepper`，原生数字输入隐藏 spinner（`appearance: textfield` + `::-webkit-*-spin-button`）。
 32. Don't 让步进器允许越界或空值提交、到界限仍可点击或毫无反馈；失焦 / 回车夹紧到 `[min, max]`，到限按钮 `disabled` 且不只靠降透明度表达，按压 / 数值变化 / 边界都要有轻反馈并同步 `aria-valuenow` 与按钮可访问名；不用裸写毫秒数做连发。
+33. Don't 把几十个小组件无分组地顺次平铺成一张长卷；一级主题分区 / `.sc-card` 不超过 5 个，每张卡片只承载一个同级主题，查看 / 编辑 / 确认类动作收进 `.sc-sheet` 或二级页（见 `DESIGN.md › 两级收纳与语义骨架`）。
+34. Don't 生成三级以上子页链，或把二级详情塞进一级卡片；页面层级最多两级，返回链不含第三层子页。
+35. Don't 省略 `<main>` 或 `<h1>`、不用裸 `div` 代替语义分组，不要让标题跳级（`h1 → h3`）或同屏出现多个活跃 `<h1>`；隐藏视图用 `hidden` / `aria-hidden="true"` 退出语义树，DOM 顺序必须与视觉阅读顺序一致；交付前跑 `node scripts/check-hierarchy.mjs <页面.html>`。
 
 ## Platform Interaction Matrix
 
@@ -598,7 +613,8 @@ components:
 ```text
 读取 SKILL.md、tokens.css、soft-card.css 与 references/ 相关分册。
 只使用 var(--ui-*) 与 .sc-*，不写 hex / rgb。
-骨架：.sc.sc-page > .sc-wrap > .sc-head + .sc-card… + .sc-tabbar（3–5 项，常驻）。
+先输出 3–6 行层级大纲（一级分区 + 二级内容 / 浮层 + 返回链），经确认后再落代码；最多两级，一级 2–5 个主题分区，每张卡片只承载一个同级主题，不把组件平铺成长卷。
+骨架：main.sc-wrap > h1（唯一） + 2–5 个带标题或 aria-label 的 section.sc-card + .sc-tabbar（3–5 项，常驻）；h1 → h2 → h3 不跳级，DOM 顺序 = 视觉顺序。
 一屏只有一个 .sc-btn-primary；卡片 28 圆角、无描边、间距 12、内边距 16 20。
 间距 4/8/12/16/20/24/32/40；圆角 12/16/28/999（圆形 50%）；字号取字阶，最小 12（底栏 11 例外）。
 动效只用 transform / opacity，时长五档 --ui-dur-* 与三条曲线 --ui-ease-*，必须包含 prefers-reduced-motion 降级。
@@ -612,11 +628,11 @@ components:
 读取 SKILL.md、tokens.css、soft-card.css、references/platforms.md、references/android.md。
 零外部请求；viewport 加 viewport-fit=cover；meta color-scheme=light dark。
 安全区：顶部 env(safe-area-inset-top)；底栏 bottom: calc(14px + env(safe-area-inset-bottom))；底部留 96。
-实现 window.dsBack()（页面唯一返回入口）：按叠层从最上层到最下层判断并 return true——灯箱/全屏预览 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页；只有一级首页才 return false。
+实现 window.DS_LAYERS（唯一后进先出叠层清单，每个可打开层标 data-ds-layer）+ window.dsCanGoBack()（由清单派生）+ window.dsBack()（按清单逐级返回）；禁止散落 if 判断与自造返回接口名——灯箱/全屏预览 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页；只有一级首页才 return false；切页签不压栈，关闭即清状态，进程重建回固定起始页。
 大字由壳设置 html[data-bigfont]；深色用 data-theme 或 prefers-color-scheme，只换令牌。
 不做横向滑动翻页；页面无横向滚动；可点区域 ≥ 44（主要按钮 ≥ 48 高）；touch-action: manipulation。
 状态齐全：骨架用 surface-muted，错误用 alert-soft + alert-ink，不用原生 alert()。
-交付前自检 window.dsBack 逐层返回（每个可打开的浮层都实测一次，一级首页才退出）、320px 无溢出，跑 node scripts/audit.mjs 与 node scripts/check-backkey.mjs page.html --shell MainActivity.java（0 条 P0）。
+交付前自检 window.dsBack 逐层返回（每个可打开的浮层都实测一次，一级首页才退出）、320px 无溢出，跑 node scripts/audit.mjs、node scripts/check-backkey.mjs page.html --shell MainActivity.java 与 node scripts/check-hierarchy.mjs page.html（均 0 条 P0）。
 ```
 
 ## Android Integration

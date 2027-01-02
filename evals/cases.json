@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "how_to_use": "每条用例运行两遍：一遍不带本技能，一遍把 SKILL.md 与 references/ 作为可用材料。按 expect 每条 1 分、avoid 每命中一条扣 1 分人工评分；对比度、令牌、引用三项由 scripts/ 自动校验。用例不算通过率门槛，用于发现答案是否真的引用了规范、算了数值、给了可抄的修复。",
   "cases": [
     {
@@ -387,6 +387,48 @@
         "到界限仍可点、允许越界或空值提交、禁用只变灰仍可点击或去阴影后无任何描边、长按连发到限仍继续或松手多跳一步",
         "为修这个步进器去改表现层 --ex-* 或引入上游组件（它是核心表单控件）",
         "把 #eee 等写死颜色或自造按钮 / 圆角尺寸带进样式"
+      ]
+    },
+    {
+      "id": "webview-backstack-sync",
+      "mode": "review",
+      "prompt": "评审这个安卓 WebView 壳项目的返回逻辑：MainActivity 自己维护 isHome 布尔值，首页就 finish()；前端有弹层、二级页，后来又加了灯箱却没接返回；改版时把 window.dsBack 改名成 qxBack，壳收不到 true 直接退出；backPending 防连点期间第二次返回降级为直接退出；通知深链直达二级页，按返回直接退出应用。按规范该怎么改？",
+      "expect": [
+        "指出 A1 单一栈权威：前端 DS_LAYERS / dsBack() 是返回顺序唯一真相；壳只注册一个带 LifecycleOwner 的 OnBackPressedCallback，回调仅调用 window.dsBack() 且只有 \"true\" 才消费；每次跳转/浮层开关后由 window.dsCanGoBack() 派生 backCallback.isEnabled；Manifest 维持 enableOnBackInvokedCallback=\"false\"，不用 KEYCODE_BACK 或覆写 onBackPressed()",
+        "指出 A2 固定起始目的地与深链祖先栈：首页页签是唯一栈底，深链直达子页须先合成「首页 → 祖先 → 目标」或先落地首页再进入，返回逐级回祖先与首页而不是退出",
+        "指出 A3 栈卫生：切页签不压栈、非首页页签先回首页、流程完成收掉中间层、dsBack() 返回 false 只允许在一级首页且无打开层，不得出现空白 WebView",
+        "指出 A4 叠层集中登记：所有可打开层（灯箱、弹层/确认框、全屏展开层、子页、非首页页签，含空态/失败态里的弹层）标 data-ds-layer 并集中登记进 window.DS_LAYERS（后进先出），dsBack() 按清单关闭最上层并返回 true，新增浮层必须同时补清单与逐层回归",
+        "指出 A5 异步与防连点：关闭完成前不得返回 false，backPending 只阻止同帧重复触发、不得把后续返回降级为 finish()，破坏性确认响应返回等同「取消」；A6 出栈即清 is-open / 焦点 / 滚动锁 / 一次性结果，进程重建回固定起始页",
+        "说明上游取舍：采纳 AndroidX Navigation 的固定起始页、单一返回调度与 NavOptions 栈卫生语义，但不引入 NavController + NavHost 托管 HTML 页、不开启 Predictive Back；交付前跑 node scripts/check-backkey.mjs <页面> --shell <壳>、node scripts/check-hierarchy.mjs <页面> 与 DS_LAYERS 逐层返回回归（node scripts/check-backkey-runtime.mjs）",
+        "引用 references/android.md › 返回键约定 与 references/pitfalls.md › 页面栈与层级结构层"
+      ],
+      "avoid": [
+        "原生维护独立页面栈、自行 finish() 或双击退出",
+        "保留 qxBack / __yuejiBack 等自定义返回接口名，或只判一个弹层漏掉灯箱 / 展开层 / 子页 / 非首页页签",
+        "在 backPending 挂起期把第二次返回降级为直接退出",
+        "引入 NavController + NavHost 管理单文件 HTML 页，或把 enableOnBackInvokedCallback 设为 true",
+        "深链直达子页后按返回直接退出应用，或进程重建恢复半截历史"
+      ]
+    },
+    {
+      "id": "two-level-hierarchy-build",
+      "mode": "build",
+      "prompt": "按规范新建一个「每日习惯记录」单文件 WebView 页面。AI 初稿把 18 个按钮、6 张小卡片和 3 组徽标全部平铺在一屏：0 个 <h1>、0 个 <main>、h1 直接跳到 h3、同屏 3 个 .sc-btn-primary、卡片里再嵌卡片，还做了三级「设置 → 通知 → 具体提醒」子页链。请给出重做方案：先出层级大纲，再写骨架与返回链。",
+      "expect": [
+        "生成前先输出 3–6 行层级大纲（一级 2–5 个主题分区 + 二级内容 / 浮层 + 返回链），经确认后再落代码",
+        "补齐语义骨架：唯一活跃 <h1>、一个 <main>，标题 h1 → h2 → h3 不跳级，每个 <section> 带标题或 aria-label，DOM 顺序 = 视觉顺序；多视图隐藏部分用 hidden / aria-hidden=\"true\" 退出语义树",
+        "落实两级收纳上限：一级 2–5 个主题分区 / .sc-card，每张卡片只承载一个同级主题、内部按「标题 → 说明 → 内容 → 操作」排序，不嵌套卡片（二级内容用 surface-muted 区块或分隔线），不允许三级以上子页链，data-page-level ≤ 2",
+        "落实二级收纳动作：查看 / 编辑 / 确认 / 明细收进 .sc-sheet 或二级页，一屏只留一个 .sc-btn-primary，其余用次按钮或行内操作；弹层只完成一层任务",
+        "视觉层级只用既有令牌（38 / 23 / 17 / 15 字阶、surface / surface-muted / primary-soft、卡片阴影），不新增强调色、描边或投影；自检「去掉背景色和阴影后仍能读出主次」",
+        "返回链与叠层清单同源：可打开层标 data-ds-layer 并登记到 window.DS_LAYERS，实现 dsCanGoBack() 与 dsBack()；交付前跑 node scripts/audit.mjs、node scripts/check-hierarchy.mjs、node scripts/check-backkey.mjs 与逐层返回回归，并看浅 / 深 / 大字 / 320px",
+        "引用 DESIGN.md › 两级收纳与语义骨架、DESIGN.md › AI 生成界面禁止行为清单（33–35）与 references/pitfalls.md › 页面栈与层级结构层"
+      ],
+      "avoid": [
+        "不先出层级大纲直接堆组件，或把几十个小组件无分组顺次平铺成长卷",
+        "保留三级以上子页链、多张一级卡片内嵌卡片或同屏多个 .sc-btn-primary",
+        "缺 <main> / <h1>、标题跳级、多个活跃 <h1> 或用裸 div 代替语义分组",
+        "为业务页面声明 data-hierarchy-mode=\"catalog\" 绕过数量门禁，或新增强调色 / 描边 / 投影来制造层级",
+        "只做视觉令牌对齐就宣称完成，不跑 check-hierarchy.mjs 与返回键门禁"
       ]
     }
   ]
