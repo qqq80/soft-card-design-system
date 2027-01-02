@@ -2,6 +2,18 @@
 
 完整版本记录。日常改动走分支，攒够一版合入 `main` 并打 tag 发版（规则见 `AGENTS.md › 分支与发布`）。
 
+## v4.7（2027-01）· WebView 返回栈一致性、两级收纳与交互语义门禁
+
+> 汇总 v4.6 之后合入 `main` 的改动（PR #11 与 WebView 时序 / 交互语义分支），按攒版节奏集中发版；仍不出 APK、不打包 zip，Release notes 由 `.github/workflows/release.yml` 从本段自动生成。
+
+- **返回栈唯一真相（A1–A6）**：`references/android.md` 新增「返回键约定」——`window.DS_LAYERS` + `data-ds-layer` 是返回顺序唯一真相，`window.dsCanGoBack()` 派生壳 `backCallback.isEnabled`，`window.dsBack()` 是唯一返回入口且只 `"true"` 消费；深链 / 通知直达子页先合成首页与祖先栈、出栈清状态（焦点 / 滚动锁 / 一次性结果）、进程重建回固定起始页；禁止自造返回接口名（`__yuejiBack`、`qxBack` 等），并给出最小壳代码与样板；
+- **就绪与同步时序（A7）**：壳用 `pageReady` 标记 `onPageFinished`，回调缺省改 `'pending'` 哨兵——只 `"true"` 消费、`"false"` 且 `pageReady` 才 `finish()`，脚本未就绪不再被误判成首页；壳经 `addJavascriptInterface` 暴露唯一桥 `dsBackBridge.sync()`，页面每次叠层开关 / 切页 / 页内跳转后调 `window.dsNotifyBack()`，`onPageFinished` 只做首次同步；
+- **两级收纳与语义骨架（B1–B5）**：`DESIGN.md` 新增「两级收纳与语义骨架」与 Don't 33–35——生成前先出 3–6 行层级大纲，一级 2–5 个主题分区、最多两级（二级收进 `.sc-sheet` / 二级页），唯一活跃 `<h1>` + `<main>`、标题不跳级、一屏一个 `.sc-btn-primary`；隐藏视图退出语义树，DOM 顺序与视觉阅读顺序一致；AI Prompt 模板同步；
+- **交互语义红线（B6 / Don't 36）**：`DESIGN.md` 与 `references/accessibility.md` 补语义条款——原生 `<button>` / `<a href>` 优先、禁 `<div onclick>` 与无 `href` 伪链接，图标按钮带 `aria-label`，弹层 `role="dialog"` + `aria-modal="true"` + `aria-labelledby`，表单 `<label for>` 或 `aria-label`（仅 placeholder 不算），`role="tab"` / `role="switch"` 状态同步，步进器 `role="spinbutton"` 与 `aria-valuenow` 随值同步，禁正数 `tabindex`；
+- **四道新门禁**：新增 `scripts/ds-layers.mjs`（叠层清单唯一数据源）、`check-backkey.mjs`（漏登记 / 幽灵叠层 / 自定义接口 / A7 就绪与同步）、`check-hierarchy.mjs`（两级收纳与语义骨架）、`check-backkey-runtime.mjs`（无头浏览器逐层返回与同步桥计数断言）、`check-semantics.mjs`（语义化交互元素 / 控件可达性 / 弹层角色与名 / 步进器语义为 P0，表单标签 / 控件状态 / 焦点顺序 / 语义树冲突 / 数值同步为 P1），全部接入 `gate.yml`，样板 `examples/example.html` 0 条提示；
+- **用例与踩坑录**：`evals/cases.json` 24 → 28 条（`version: 11`，门槛 25），新增第 25–28 条（返回栈同步、两级收纳、时序竞态、交互语义）；`references/pitfalls.md` 新增「页面栈与层级结构层」四条真实雷（双栈失步、平铺无层级、时序竞态、语义剥空）；
+- **验证**：11 项脚本门禁、103/103 单测、两份 Google DESIGN.md lint 0 error、样板 audit / backkey / hierarchy / semantics 0 条提示、axe 4 页 × 浅深 0 条 serious/critical、48 组布局 0 横向溢出、逐层返回与同步桥回归 0 失败。
+
 ## v4.6（2027-01）· 发版预检、布局回归与工具链实战加固
 
 > 汇总 v4.5 之后合入 `main` 的改动（PR #4～#6），按攒版节奏集中发版；仍不出 APK、不打包 zip，Release notes 由 `.github/workflows/release.yml` 从本段自动生成。

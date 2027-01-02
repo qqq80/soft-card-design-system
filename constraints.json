@@ -1,7 +1,7 @@
 {
   "$comment": "柔和卡片规范的可校验质量门槛：本文件是数值的唯一声明处，脚本从这里读取，校验用 node scripts/check-constraints.mjs。",
   "name": "soft-card-design-system",
-  "version": "4.6.0",
+  "version": "4.7.0",
   "contrast": {
     "text": 4.5,
     "graphic": 3
