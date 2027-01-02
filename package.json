@@ -1,0 +1,14 @@
+{
+  "name": "soft-card-design-system",
+  "private": true,
+  "type": "module",
+  "description": "柔和卡片 · 网页与安卓通用 UI 设计规范（运行时零依赖；devDependencies 仅用于可选的 axe 无障碍扫描）",
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs",
+    "a11y": "node scripts/check-a11y.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.11.0",
+    "playwright-core": "^1.66.1"
+  }
+}

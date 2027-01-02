@@ -1,0 +1,33 @@
+{
+  "$comment": "柔和卡片规范的可校验质量门槛：本文件是数值的唯一声明处，脚本从这里读取，校验用 node scripts/check-constraints.mjs。",
+  "name": "soft-card-design-system",
+  "version": "4.4.0",
+  "contrast": {
+    "text": 4.5,
+    "graphic": 3
+  },
+  "typography": {
+    "minFontPx": 12,
+    "tabbarLabelPx": 11
+  },
+  "touch": {
+    "targetPx": 44,
+    "gapPx": 8
+  },
+  "spacing": {
+    "gridPx": 4
+  },
+  "radiusPx": [12, 16, 28, 999],
+  "motion": {
+    "durationsMs": [100, 200, 300, 400, 500],
+    "staggerMs": 45,
+    "reducedMotionMs": 1
+  },
+  "icon": {
+    "glyphMinPct": 60,
+    "glyphMaxPct": 70
+  },
+  "expressive": {
+    "overshootMaxPct": 12
+  }
+}

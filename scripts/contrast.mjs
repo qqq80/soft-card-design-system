@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CONSTRAINTS } from './constraints.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -73,35 +74,38 @@ export function parseTokens(src) {
 }
 
 // ---------- 配对表 ----------
-// [前景, 背景, 最低比值, 场景]
+// [前景, 背景, 最低比值, 场景]；阈值来自 constraints.json（text / graphic）
+const TEXT_MIN = CONSTRAINTS.contrast.text;
+const GRAPHIC_MIN = CONSTRAINTS.contrast.graphic;
+
 export const PAIRS = [
-  ['--ui-ink', '--ui-bg', 4.5, '正文 on 页面底'],
-  ['--ui-ink', '--ui-surface', 4.5, '正文 on 卡片'],
-  ['--ui-ink', '--ui-surface-muted', 4.5, '正文 on 浅底'],
-  ['--ui-ink-2', '--ui-bg', 4.5, '次文字 on 页面底'],
-  ['--ui-ink-2', '--ui-surface', 4.5, '次文字 on 卡片'],
-  ['--ui-ink-2', '--ui-surface-muted', 4.5, '次文字 on 浅底'],
-  ['--ui-ink-3', '--ui-bg', 4.5, '辅助文字 on 页面底'],
-  ['--ui-ink-3', '--ui-surface', 4.5, '辅助文字 on 卡片'],
-  ['--ui-ink-3', '--ui-surface-muted', 4.5, '辅助文字 on 浅底'],
-  ['--ui-primary-strong', '--ui-bg', 4.5, '主色文字 on 页面底'],
-  ['--ui-primary-strong', '--ui-surface', 4.5, '主色文字 on 卡片'],
-  ['--ui-primary-strong', '--ui-surface-muted', 4.5, '主色文字 on 浅底'],
-  ['--ui-primary-strong', '--ui-primary-soft', 4.5, '主色文字 on 主色柔底'],
-  ['--ui-on-primary', '--ui-primary-strong', 4.5, '主按钮文字 on 主色'],
-  ['--ui-warn-ink', '--ui-surface', 4.5, '警示文字 on 卡片'],
-  ['--ui-warn-ink', '--ui-surface-muted', 4.5, '警示文字 on 浅底'],
-  ['--ui-alert-ink', '--ui-alert-soft', 4.5, '异常文字 on 警示浅底'],
-  ['--ui-gold-ink', '--ui-surface', 4.5, '金色文字 on 卡片'],
-  ['--ui-ink', '--ui-heat-1', 4.5, '色阶 1 上的文字'],
-  ['--ui-ink', '--ui-heat-2', 4.5, '色阶 2 上的文字'],
-  ['--ui-ink', '--ui-heat-3', 4.5, '色阶 3 上的文字'],
-  ['--ui-on-primary', '--ui-heat-4', 4.5, '色阶 4 上的文字'],
-  ['--ui-primary', '--ui-bg', 3, '主色图形 on 页面底'],
-  ['--ui-primary', '--ui-surface', 3, '主色图形 on 卡片'],
-  ['--ui-info', '--ui-surface', 3, '信息图形 on 卡片'],
-  ['--ui-focus', '--ui-surface', 3, '焦点环 on 卡片'],
-  ['--ui-on-primary', '--ui-primary', 3, '主色底上的大字 / 图形'],
+  ['--ui-ink', '--ui-bg', TEXT_MIN, '正文 on 页面底'],
+  ['--ui-ink', '--ui-surface', TEXT_MIN, '正文 on 卡片'],
+  ['--ui-ink', '--ui-surface-muted', TEXT_MIN, '正文 on 浅底'],
+  ['--ui-ink-2', '--ui-bg', TEXT_MIN, '次文字 on 页面底'],
+  ['--ui-ink-2', '--ui-surface', TEXT_MIN, '次文字 on 卡片'],
+  ['--ui-ink-2', '--ui-surface-muted', TEXT_MIN, '次文字 on 浅底'],
+  ['--ui-ink-3', '--ui-bg', TEXT_MIN, '辅助文字 on 页面底'],
+  ['--ui-ink-3', '--ui-surface', TEXT_MIN, '辅助文字 on 卡片'],
+  ['--ui-ink-3', '--ui-surface-muted', TEXT_MIN, '辅助文字 on 浅底'],
+  ['--ui-primary-strong', '--ui-bg', TEXT_MIN, '主色文字 on 页面底'],
+  ['--ui-primary-strong', '--ui-surface', TEXT_MIN, '主色文字 on 卡片'],
+  ['--ui-primary-strong', '--ui-surface-muted', TEXT_MIN, '主色文字 on 浅底'],
+  ['--ui-primary-strong', '--ui-primary-soft', TEXT_MIN, '主色文字 on 主色柔底'],
+  ['--ui-on-primary', '--ui-primary-strong', TEXT_MIN, '主按钮文字 on 主色'],
+  ['--ui-warn-ink', '--ui-surface', TEXT_MIN, '警示文字 on 卡片'],
+  ['--ui-warn-ink', '--ui-surface-muted', TEXT_MIN, '警示文字 on 浅底'],
+  ['--ui-alert-ink', '--ui-alert-soft', TEXT_MIN, '异常文字 on 警示浅底'],
+  ['--ui-gold-ink', '--ui-surface', TEXT_MIN, '金色文字 on 卡片'],
+  ['--ui-ink', '--ui-heat-1', TEXT_MIN, '色阶 1 上的文字'],
+  ['--ui-ink', '--ui-heat-2', TEXT_MIN, '色阶 2 上的文字'],
+  ['--ui-ink', '--ui-heat-3', TEXT_MIN, '色阶 3 上的文字'],
+  ['--ui-on-primary', '--ui-heat-4', TEXT_MIN, '色阶 4 上的文字'],
+  ['--ui-primary', '--ui-bg', GRAPHIC_MIN, '主色图形 on 页面底'],
+  ['--ui-primary', '--ui-surface', GRAPHIC_MIN, '主色图形 on 卡片'],
+  ['--ui-info', '--ui-surface', GRAPHIC_MIN, '信息图形 on 卡片'],
+  ['--ui-focus', '--ui-surface', GRAPHIC_MIN, '焦点环 on 卡片'],
+  ['--ui-on-primary', '--ui-primary', GRAPHIC_MIN, '主色底上的大字 / 图形'],
 ];
 
 export function check(tokens) {

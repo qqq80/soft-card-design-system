@@ -43,13 +43,14 @@ node scripts/apply-preset.mjs --set ocean     # 烘焙一套
 node scripts/apply-preset.mjs --reset         # 恢复默认雾靛蓝
 ```
 
-**自造颜色**：预设之外想自定义，按 `references/tokens.md › 换主色的算法` 只替换 5 个值（见「用到项目里」第 2 步），改完跑 `node scripts/contrast.mjs` 校验对比度。烘焙出的颜色同样适用于启动图标：图标一律「中性浅底 + 主色图形」，禁止主色满铺当底（规范见 `DESIGN.md › App Icon`）。
+**自造颜色**：预设之外想自定义，按 `references/tokens.md › 换主色的算法` 只替换 5 个值（见「用到项目里」第 2 步），改完跑 `node scripts/contrast.mjs` 校验对比度；不达标用 `node scripts/suggest-contrast.mjs --fg "#7FA9D1" --bg "#FFFFFF"` 求最小改动的合规色。烘焙出的颜色同样适用于启动图标：图标一律「中性浅底 + 主色图形」，禁止主色满铺当底（规范见 `DESIGN.md › App Icon`）。
 
 ## 仓库内容
 
 | 文件 | 作用 |
 |---|---|
-| `SKILL.md` | **AI 代理入口**：模式（评审 / 改进 / 新建 / 安卓 / 审计 / 换肤 / 提示词）、参考索引、使用规则、红线、常用命令 |
+| `SKILL.md` | **AI 代理入口**：模式（评审 / 改进 / 新建 / 安卓 / 审计 / 换肤 / 提示词 / 避坑）、参考索引、使用规则、红线、常用命令 |
+| `constraints.json` | **可校验质量门槛**：对比度 4.5 / 3、最小字号 12、触控 44、圆角四档、五档时长、图标占比 60–70%；门禁脚本从它读取，`check-constraints.mjs` 校验不漂移 |
 | `DESIGN.md` | **Google DESIGN.md（alpha）兼容入口**：YAML 令牌 + 固定章节，可 `npx @google/design.md lint` 校验并 `export`；含应用启动图标规范 |
 | `DESIGN-EXPRESSIVE.md` | **表现层子规范**（显式开启的炫酷层）：舞台 / 排版 / 五时长三曲线 / 组件清单 / 许可边界 |
 | `showcase.html` | **表现层实机展台**（零外链）：10 个上游现成组件 iframe + 表现层规则 + 场景配方，支持深浅色切换 |
@@ -64,8 +65,8 @@ node scripts/apply-preset.mjs --reset         # 恢复默认雾靛蓝
 | `android/DSTheme.kt` | 安卓核心令牌映射（Compose），与 `tokens.css` 一一对应；`DSExpress.kt` 为表现层映射 |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、弹层与步进器交互（`initStepper`） |
 | `THIRD-PARTY-NOTICES.md` | 第三方许可告知 |
-| `references/` | 13 篇分册：令牌、组件、布局、动效、无障碍、平台差异、安卓、表现层、提示词、上游取用、评审、构建、审计、清单 |
-| `scripts/*.mjs` | 校验与工具（见下方「自检命令」）；`scripts/*.test.mjs` 为配套自测 |
+| `references/` | 15 篇分册：令牌、组件、布局、动效、无障碍、平台差异、安卓、表现层、提示词、上游取用、评审、构建、审计、清单、[踩坑录](references/pitfalls.md) |
+| `scripts/*.mjs` | 校验与工具（见下方「自检命令」）；`scripts/*.test.mjs` 为配套自测；`package.json` 只声明可选依赖（axe 扫描用），运行时仍零依赖 |
 | `evals/cases.json` | 24 条中文评审 / 新建 / 审计 / 安卓 / 步进器等用例（含期望与禁止项） |
 
 ## 快速开始
@@ -142,8 +143,13 @@ node scripts/check-css.mjs                     # soft-card.css 与示例页令�
 node scripts/check-presets.mjs                 # 预设层协议门禁（AA、时长单调、零漂移、官方预设校验）
 node scripts/apply-preset.mjs --list           # 主题色预设：--set <slug> 烘焙 / --reset 恢复默认
 node scripts/check-expressive.mjs              # 表现层校验（8 项）
+node scripts/check-constraints.mjs             # 质量门槛一致性（constraints.json ↔ 令牌 ↔ 文档）
 node scripts/check-refs.mjs                    # 引用与路径
+node scripts/suggest-contrast.mjs --fg "#7FA9D1" --bg "#FFFFFF"   # 不达标时求最小改动合规色
 node scripts/audit.mjs path/to/app.css         # 外部项目审计（启发式）
+node scripts/audit.mjs path/to/app.css --baseline audit-baseline.json   # 只看新增问题
+node scripts/extract-design.mjs path/to/project --out DESIGN.extracted.md # 逆向抽取设计系统草稿
+node scripts/check-a11y.mjs                    # axe 扫描（需先 npm install；四页 × 深浅，0 条 serious/critical）
 node scripts/check-backkey.mjs page.html --shell MainActivity.java  # WebView 壳返回键契约
 node --test scripts/*.test.mjs                 # 脚本自测
 npx @google/design.md lint DESIGN.md           # 核心 DESIGN.md 兼容校验（0 error）
@@ -164,7 +170,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 
 ## 版本历史
 
-各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.4 核心步进器 · v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
+各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.4 核心步进器 + 质量门槛与工具链 · v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
 
 ## 参考与致谢
 

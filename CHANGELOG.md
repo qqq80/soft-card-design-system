@@ -1,13 +1,25 @@
-## v4.4（2027-01）· 核心数字步进器
+# 更新日志
+
+完整版本记录。日常改动走分支，攒够一版合入 `main` 并打 tag 发版（规则见 `AGENTS.md › 分支与发布`）。
+
+## v4.4（2027-01）· 核心数字步进器 + 质量门槛与工具链
+
+### 核心数字步进器
 
 - **新增 `.sc-stepper`**：48 高胶囊槽（`surface-muted`、内边距 4、间隙 4）+ 两个 `.sc-step-btn`（40×40 圆形、`surface` 底 + `primary-strong` 线性图标、`shadow-sm`、`::before` 透明热区补到 44）+ `.sc-step-input`（48×40、15px / 700 等宽数字居中）；按压 `scale(.95)` 0.10s standard、松手 0.40s spring 回弹，不新增令牌，全部复用 `--ui-*`；
 - **隐藏原生 number spinner**：`.sc-input[type="number"]` 与 `.sc-step-input` 统一 `appearance: textfield` + 隐藏 `::-webkit-inner/outer-spin-button`；不再用浏览器默认上下箭头或自拼加减按钮当步进器；
 - **交互与无障碍**：`role="group"` + 输入 `role="spinbutton"` 与 `aria-valuemin/max/now`（随值同步），按钮各带 `aria-label`；支持 ↑↓ ±step、PageUp/PageDown ±10 step、直接输入与失焦 / 回车夹紧到 `[min, max]`，到上下限对应按钮 `disabled`；不做长按连发；
 - **示例、文档与用例**：`index.html` 第 06 节与 `examples/example.html` 加入可交互步进器（`initStepper`）；`DESIGN.md` 升 `4.4.0`（新增 `stepper` YAML 组件与 Do / Don't），`references/components.md`、`accessibility.md`、`checklists.md`、`prompts.md`、`build.md`、`review.md`、README / SKILL / AGENTS 同步；`evals/cases.json` 23 → 24 条（`version: 9`）；核心只做增量，不改表现层与主题预设。
 
-# 更新日志
+### 质量门槛与工具链
 
-完整版本记录。日常改动走分支，攒够一版合入 `main` 并打 tag 发版（规则见 `AGENTS.md › 分支与发布`）。
+- **质量门槛显式化**：新增根目录 `constraints.json`（对比度 4.5 / 3、最小字号 12、触控 44、圆角四档、五档时长、图标占比 60–70%）；`contrast.mjs` 与 `audit.mjs` 改为从它读取阈值，新增 `check-constraints.mjs`（11 项）校验门槛 ↔ `tokens.css` ↔ 脚本 ↔ `DESIGN.md` 不漂移；
+- **对比度自动求解**：`scripts/suggest-contrast.mjs` 保持色相与饱和度，沿 HSL 明度轴求跨过下限的最小步长合规色（`--fg` / `--bg` / `--min` / `--json`），不再靠手调；
+- **逆向抽取**：`scripts/extract-design.mjs <项目目录>` 只读源码（不构建 / 不联网）抽出颜色、CSS 变量、字体、字阶、圆角、动效时长、断点，产出 DESIGN.md 草稿；查不到的项写「未识别（unknown）」不编造，末尾附柔卡令牌映射建议；
+- **审计基线**：`audit.mjs` 新增 `--write-baseline <json>` 与 `--baseline <json>`，按指纹计数对比——存量问题不再让退出码翻红，只报新增，并统计已消除条数；
+- **文档**：新增 `references/pitfalls.md` 踩坑录（规范 / 令牌 / 组件 / 文档四层，18 条真实雷：启动图标满铺、预设属性名冲突、烘焙深浅串写、史实误替换、错峰基线、emoji 方框…）；`DESIGN.md` 补 Atmosphere 语义描述；`references/motion.md` 新增减弱动态分三档（Tier 1 移 / Tier 2 缩 / Tier 3 留）；`references/tokens.md` 补控件属性命名空间规则；
+- **无障碍扫描**：新增可选脚本 `scripts/check-a11y.mjs`（playwright-core + axe-core，`npm install` 后可用）——index / presets / showcase / example 四页 × 浅深两套，用减弱动态模式扫描（避免动画中途半透明被判对比度不足），只报 serious / critical 并支持 `a11y-baseline.json` 基线；当前实际 0 条；
+- **版本**：`README` / `index.html` / `showcase.html` v4.4，`DESIGN.md` / `constraints.json` `4.4.0`。
 
 ## v4.3（2027-01）· 强调色不再圈死
 

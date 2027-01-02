@@ -6,7 +6,7 @@
 
 - 入口是 **`SKILL.md`**（带 `name` / `description` frontmatter，兼容 Agent Skill 目录约定）。按其中的「模式一览」路由到对应参考文件再动手。
 - 评审 / 新建 / 审计 UI 之前先读 `SKILL.md`；一次最多加载 5 个参考文件（`references/tokens.md` 与 `references/accessibility.md` 必读）。
-- 所有数值以 `tokens.css` 为准；对比度必须计算；不要发明令牌、圆角或曲线。
+- 所有数值以 `tokens.css` 为准、门槛以 `constraints.json` 为准；对比度必须计算；不要发明令牌、圆角或曲线。踩过的坑见 `references/pitfalls.md`，新踩的雷当轮补进去并尽量升级成门禁。
 - 安卓任务先读 `references/platforms.md` 与 `references/android.md`；改令牌后同步 `android/DSTheme.kt` 并跑 `node scripts/check-android.mjs`。
 - 安卓 WebView 壳任务（出包 / 改版页面）先读 `references/android.md › 返回键约定`：页面只暴露 `window.dsBack()`，按叠层逐级返回（灯箱 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签），一级首页才返回 `false`；改版重写页面不得删改这个入口。出包前跑 `node scripts/check-backkey.mjs <页面.html> --shell <壳源码>` 必须 0 条 P0，并逐层实测返回。
 - 缺现成模式先取上游：新风格 / 动效 / 流程 / 设计 Skill 先按 `references/upstream.md` 取现成——移动端原生 / 风格 / 流程 / Skill 查 Stringers，网页动效与交互细节查夏夏动效库，可商用网页组件结构与工程门禁查 Vela UI（均 MIT），网页成品微交互查 DawnUI（PolyForm 非商业，只借思路）；只抽参数与结构并映射到 `--ui-*`，不搬上游色板与源码；核心层不 vendor 上游源码 / ZIP / 素材，不搬逐帧画布，商业项目不取用 DawnUI 实现；唯一例外是表现层 `expressive/vendor/` 的白名单现成组件（DawnUI 8 个隔离非商业、夏夏 2 个 MIT，保留许可）。
@@ -29,8 +29,9 @@
 | `android/DSTheme.kt` | 安卓核心令牌映射（Compose）：颜色 / 间距 / 圆角 / 字号 / 动效 |
 | `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion` + `DSExpressSpring`（Stringers 弹簧参数） |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的核心样板页 |
-| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`） |
-| `scripts/` | `contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`audit.mjs` 与测试 |
+| `constraints.json` | 可校验质量门槛（对比度 / 字号 / 触控 / 圆角 / 时长 / 图标占比）；门槛数值只改这里，并跑 `check-constraints.mjs` |
+| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`）、踩坑录（`pitfalls.md`） |
+| `scripts/` | `contrast.mjs`、`suggest-contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-constraints.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`audit.mjs`（含 `--baseline`）、`extract-design.mjs`、`apply-preset.mjs`、`check-a11y.mjs`（可选依赖，axe 扫描）与测试 |
 | `evals/` | 24 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器用例 |
 
 ## 改动约定
@@ -48,6 +49,7 @@
    node scripts/check-css.mjs
    node scripts/check-presets.mjs
    node scripts/check-expressive.mjs
+   node scripts/check-constraints.mjs
    node scripts/check-refs.mjs
    node --test scripts/*.test.mjs
    npx @google/design.md lint DESIGN.md

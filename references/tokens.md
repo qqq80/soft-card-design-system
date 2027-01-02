@@ -115,7 +115,11 @@ node scripts/check-android.mjs
    预设只覆盖主色系键，底色 / 文字 / 组件样式全部沿用默认；`data-theme="dark"` 时自动切到预设的深色值。
 2. **静态烘焙**（单文件 HTML / WebView 壳，固定一套强调色）：`node scripts/apply-preset.mjs --list` 挑选，`--set <slug>` 把主色值同步写进 `tokens.css`、`index.html`、`android/DSTheme.kt` 与本页颜色表，烘焙后全部门禁仍绿；`--reset` 恢复默认雾靛蓝。
 
-自造颜色时仍走「换主色的算法」并把新配对加进 `scripts/contrast.mjs` 的 `PAIRS` 校验；预设文件自身只允许主色系键，覆盖其他键会被 `check-presets.mjs` 拦下。
+自造颜色时仍走「换主色的算法」并把新配对加进 `scripts/contrast.mjs` 的 `PAIRS` 校验；不达标时用 `node scripts/suggest-contrast.mjs --fg "#7FA9D1" --bg "#FFFFFF"` 求同色相、最小步长的合规替代色。预设文件自身只允许主色系键，覆盖其他键会被 `check-presets.mjs` 拦下。
+
+**预览 / 切换控件的数据属性必须避开主题选择器**：`data-accent` / `data-theme` 已被令牌选择器占用，控件自身计数请用 `data-color` / `data-pz-accent` 之类命名空间；否则按钮会被预设 CSS 套上整套令牌（Vela UI 预设预览页真实踩过，见 `references/pitfalls.md`）。
+
+所有门槛数值（正文 4.5 / 图形 3、最小字号 12、触控 44、五档时长、图标占比 60–70%）统一声明在根目录 `constraints.json`；`node scripts/check-constraints.mjs` 校验令牌、脚本、文档与它一致。
 
 ## 动效与层级
 

@@ -89,6 +89,18 @@
 - **手动 kill-switch**：提供 `html[data-motion="reduce"]` 作为系统设置之外的临时关闭开关，与媒体查询走同一套降级结果；默认跟随系统，无需用户手动关闭。
 - 在 `soft-card.css` 中已对 `.sc` 作用域内置上述规则（同时覆盖 `html[data-motion="reduce"]`）。
 
+### 减弱动态分三档
+
+减弱动态不等于全部静态。按「是否引起前庭反应」分档处理（参考社区 `accessible-animation` 的三档法）：
+
+| 档 | 内容 | 处理 |
+|---|---|---|
+| Tier 1 必须去掉 | 视差、整屏 / 大区域位移、大元素缩放、3D 旋转、自动轮播 / 循环装饰、滚动劫持 | 直接移除；减弱动态下不得出现 |
+| Tier 2 缩短或改淡入 | 中等位移的入场、展开、抽屉、弹层上滑 | 去掉位移；需要保留「发生了变化」的提示时，改为 ≤ 200ms 的透明度过渡或直接到位 |
+| Tier 3 始终保留 | 透明度、颜色 / 背景过渡、焦点环、加载指示 | 可保留；不产生自运动错觉 |
+
+**默认兜底**：`soft-card.css` 在 `prefers-reduced-motion: reduce`（及 `html[data-motion="reduce"]`）下把 `.sc` 内动画 / 过渡整体关掉（`animation: none` / `transition: none`），`tokens.css` 的兜底写法把时长压到 `.01ms`——默认全部「直接到位」，这是安全基线。若某组件确要保留 Tier 3 的纯 opacity 淡入，只能在 reduce 块内、兜底规则之后，用**同等 `!important` 的具体选择器**显式写回（否则会被 `*` 兜底压过），且只允许 `opacity` / `background-color` / `color`，时长 ≤ 200ms、不得带位移或缩放。
+
 ## 表现层（Expressive Tier）
 
 以上 3 曲线 5 时长（100–500ms）是**核心层**的唯一动效语言。演示 / 汇报 / 落地页等需要更强张力的场景走独立的**表现层**：`<html data-surface="expressive">` 显式启用，使用 `--ex-*` 命名空间（5 时长 `.12 / .24 / .48 / .76 / 1.2s` + 错峰 `70ms` + 3 曲线 glide / sweep / pop），闭式过冲上限 12%（`--ex-ease-pop` 实测 9.78%）；核心层不得引用 `--ex-*`，表现层不得覆盖 `--ui-*`。规则、现成组件与安卓映射见 `DESIGN-EXPRESSIVE.md` 与 `references/expressive.md`，校验 `node scripts/check-expressive.mjs`。

@@ -15,9 +15,13 @@
  *   P1  JS  setTimeout / setInterval 裸写毫秒数（不读 --ui-dur-*）
  *   P1  JS  requestAnimationFrame 与 performance.now() 混用（WebView 时钟分叉风险）
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CONSTRAINTS } from './constraints.mjs';
+
+const MIN_FONT = CONSTRAINTS.typography.minFontPx;
+const LABEL_FONT = CONSTRAINTS.typography.tabbarLabelPx;
 
 /** 返回 findings 数组；供 CLI 与自测共用 */
 export function analyze(text, file = '<input>') {
@@ -81,12 +85,12 @@ export function analyze(text, file = '<input>') {
 
     // 小字号
     const fs = raw.match(/font-size\s*:\s*([\d.]+)px/);
-    if (fs && Number(fs[1]) < 12) {
-      const is11 = Number(fs[1]) === 11;
+    if (fs && Number(fs[1]) < MIN_FONT) {
+      const is11 = Number(fs[1]) === LABEL_FONT;
       findings.push({
         level: is11 ? 'P1' : 'P0', file, line, rule: '最小字号',
-        msg: `font-size: ${fs[1]}px 小于 12px${is11 ? '（仅底栏标签允许 11px，请确认上下文）' : ''}`,
-        fix: '正文级文字 ≥ 12px；仅底栏标签可用 11px',
+        msg: `font-size: ${fs[1]}px 小于 ${MIN_FONT}px${is11 ? `（仅底栏标签允许 ${LABEL_FONT}px，请确认上下文）` : ''}`,
+        fix: `正文级文字 ≥ ${MIN_FONT}px；仅底栏标签可用 ${LABEL_FONT}px`,
       });
     }
 
@@ -122,12 +126,55 @@ export function analyze(text, file = '<input>') {
   return findings;
 }
 
+/** 问题指纹：不带行号（行号会随编辑漂移），按出现次数与基线比较。 */
+export function fingerprint(f) {
+  return `${f.level}|${f.rule}|${f.msg}`;
+}
+
+export function countByFingerprint(findings) {
+  const counts = {};
+  for (const f of findings) {
+    const k = fingerprint(f);
+    counts[k] = (counts[k] || 0) + 1;
+  }
+  return counts;
+}
+
+/**
+ * 与基线对比：只把超出基线次数的同类问题视为新增。
+ * baseline 形如 { generatedAt, counts: { "<指纹>": n } }。
+ */
+export function diffBaseline(findings, baseline) {
+  const base = (baseline && baseline.counts) || {};
+  const seen = {};
+  const fresh = [];
+  for (const f of findings) {
+    const k = fingerprint(f);
+    seen[k] = (seen[k] || 0) + 1;
+    if (seen[k] > (base[k] || 0)) fresh.push(f);
+  }
+  let resolved = 0;
+  for (const [k, n] of Object.entries(base)) resolved += Math.max(0, n - (seen[k] || 0));
+  return { fresh, baselined: findings.length - fresh.length, resolved };
+}
+
 function main() {
-  const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-  const strict = process.argv.includes('--strict');
+  const argv = process.argv.slice(2);
+  const files = [];
+  let strict = false;
+  let baselinePath;
+  let writeBaselinePath;
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--strict') strict = true;
+    else if (a === '--baseline') baselinePath = argv[++i];
+    else if (a === '--write-baseline') writeBaselinePath = argv[++i];
+    else if (a.startsWith('--')) console.error(`忽略未知参数 ${a}`);
+    else files.push(a);
+  }
 
   if (!files.length) {
-    console.error('用法：node scripts/audit.mjs <文件...> [--strict]');
+    console.error('用法：node scripts/audit.mjs <文件...> [--strict] [--baseline <json>] [--write-baseline <json>]');
     process.exit(2);
   }
 
@@ -143,12 +190,36 @@ function main() {
     findings.push(...analyze(text, file));
   }
 
-  const bad = findings.filter((f) => (strict ? f.level === 'P0' || f.level === 'P1' : f.level === 'P0'));
-  for (const f of findings) {
+  if (writeBaselinePath) {
+    const payload = { generatedAt: new Date().toISOString(), counts: countByFingerprint(findings) };
+    writeFileSync(writeBaselinePath, JSON.stringify(payload, null, 2) + '\n');
+    console.log(`已写入基线：${writeBaselinePath}（${findings.length} 条提示）`);
+    process.exit(0);
+  }
+
+  let considered = findings;
+  let diff = null;
+  if (baselinePath) {
+    let base;
+    try {
+      base = JSON.parse(readFileSync(baselinePath, 'utf8'));
+    } catch {
+      console.error(`基线文件不可读：${baselinePath}（可先用 --write-baseline 生成）`);
+      process.exit(2);
+    }
+    diff = diffBaseline(findings, base);
+    considered = diff.fresh;
+  }
+
+  const bad = considered.filter((f) => (strict ? f.level === 'P0' || f.level === 'P1' : f.level === 'P0'));
+  for (const f of considered) {
     console.log(`${f.level}  ${f.file}${f.line ? ':' + f.line : ''}  [${f.rule}] ${f.msg}`);
     if (f.fix) console.log(`     修复：${f.fix}`);
   }
   console.log(`\n${files.length} 个文件，${findings.length} 条提示（${findings.filter((f) => f.level === 'P0').length} 条 P0）· 启发式结果，请人工复核`);
+  if (diff) {
+    console.log(`对比基线：新增 ${diff.fresh.length} 条，基线内 ${diff.baselined} 条${diff.resolved ? `，已消除 ${diff.resolved} 条` : ''}`);
+  }
   process.exit(bad.length ? 1 : 0);
 }
 

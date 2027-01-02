@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Soft Card
-description: "网页与安卓共用的柔和卡片设计系统：暖灰底、纯白 28 圆角卡片、单一翡翠绿主色、毛玻璃悬浮胶囊；4px 网格、四档圆角、三条缓动曲线，动效只动 transform 与 opacity。"
+description: "网页与安卓共用的柔和卡片设计系统：暖灰底、纯白 28 圆角卡片、单一雾靛蓝主色、毛玻璃悬浮胶囊；4px 网格、四档圆角、三条缓动曲线，动效只动 transform 与 opacity。"
 ---
 
 # Soft Card · 柔和卡片设计系统
@@ -21,6 +21,8 @@ description: "网页与安卓共用的柔和卡片设计系统：暖灰底、纯
 3. **动效只解释因果**：元素从哪来、到哪去、什么被选中。不做循环装饰、不做与操作无关的表演；全部可被 `prefers-reduced-motion` 一键关闭。
 
 **气质锚点**：Linear / Vercel / Stripe 的克制（单一强调色、近零阴影、清楚的字阶）× Miuix 式柔和卡片（大圆角、悬浮胶囊、按压回弹）。共同点：有彩色 ≤ 2 种、圆角 ≤ 4 档、时长 ≤ 8 档、同屏字重以 400 / 600 / 700 / 800 为主。
+
+**Atmosphere（给生成模型的语义描述）**：在一张暖浅灰的纸面上摞着纯白大圆角卡片，信息靠留白与字重分层，不靠描边和投影；全屏只有一个强调色，出现在按钮、选中态与图形上；悬浮层是一枚磨砂玻璃胶囊。氛围是安静、克制、可信，不是炫酷或高饱和。为 AI 生成新界面时先复述这段气质再给数值；颜色按角色描述——`bg` 暖浅灰纸面、`surface` 纯白卡片、`primary-strong` 主按钮与强调文字、`primary` 图形与图标、`primary-soft` 选中浅底、`ink-2` / `ink-3` 次要与辅助文字。
 
 **它不是什么**：不是紫黑渐变，不是霓虹发光，不是玻璃拟态卡片，不是每个区块套一层卡片的仪表盘，不是直角紧凑的后台表格风格。
 
@@ -283,7 +285,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-**原则**：动效只解释因果；全部可被 `prefers-reduced-motion: reduce` 关闭。**只动 `transform` 与 `opacity`**，不动 `width` / `height` / `top` / `left`（底栏指示器的 `left` / `width` 是唯一历史特例，新项目优先用 `translateX`）。
+**原则**：动效只解释因果；全部可被 `prefers-reduced-motion: reduce` 关闭。减弱动态分三档：位移 / 视差 / 3D / 循环属于必须移除的 Tier 1，纯透明度、颜色过渡属于可保留的 Tier 3（需在 reduce 块内显式写回且 ≤ 200ms）。分档细则见 `references/motion.md › 减弱动态分三档`。**只动 `transform` 与 `opacity`**，不动 `width` / `height` / `top` / `left`（底栏指示器的 `left` / `width` 是唯一历史特例，新项目优先用 `translateX`）。
 
 **三条曲线**（`--ui-ease-*`，开源出处见 `references/motion.md`）
 
