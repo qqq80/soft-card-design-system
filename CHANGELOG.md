@@ -2,6 +2,18 @@
 
 完整版本记录。日常改动走分支，攒够一版合入 `main` 并打 tag 发版（规则见 `AGENTS.md › 分支与发布`）。
 
+## v4.6（2027-01）· 发版预检、布局回归与工具链实战加固
+
+> 汇总 v4.5 之后合入 `main` 的改动（PR #4～#6），按攒版节奏集中发版；仍不出 APK、不打包 zip，Release notes 由 `.github/workflows/release.yml` 从本段自动生成。
+
+- **Release 自动化与发版预检**：`release.yml` 按 `v*` tag 从 `CHANGELOG.md` 提取版本段落，幂等创建 / 更新 Release notes（0 assets）；新增 `scripts/check-release.mjs` 纳入 gate，校验 CHANGELOG 最新段与 `constraints.json › version` 对齐且可被 `release.yml` 正则命中，并收紧版本号边界以避免 `v4.5.1` 误命中 `v4.5.10`；
+- **版本漂移门禁**：`presets.html` 旧版本标注同步至当前版本；`check-refs.mjs` 新增第 7 项，以 `constraints.json › version` 为唯一来源核对三张主页面 `<title>` / 版本徽标 / 页脚与 `SKILL.md` description；`DESIGN.md` 与 `constraints.json` 升 `4.6.0`，页面与 SKILL 同步 `v4.6`；
+- **工具链实战加固（清心记）**：跑通 `extract-design.mjs` → `audit.mjs --baseline` → `suggest-contrast.mjs` 全链路，实测修复长 `font-family` 被 60 字符硬截断（改 140 + 超长省略号、表格值转义 `|`）与 `<meta name="theme-color">` 被误报写死颜色并给出不可用的 `var()` 建议（换行白名单），补单测；5 条实战经验回补 `references/pitfalls.md › 工具链实战层`；`audit.test.mjs` CLI 用例不再依赖 cwd；
+- **上游许可与署名校验**：从 `archive/v4.3-expressive` 通用化拆取 `checkVendorAttribution()`，自动覆盖夏夏逐组件 MIT 文件头、Uiverse 原作者署名与 MIT 标注及第三方声明登记，不绑定组件清单、不搬 54 件 vendor；iframe `src` 兼容查询与片段；
+- **CI 门禁与分支保护**：新增 `scripts/check-layout.mjs`（4 页 × 320/390/1280 × 浅深 × 大字 = 48 组，断言 0 横向溢出）纳入 `a11y` job；`main` 保护开启 `enforce_admins` 与必需检查 `gate` + `a11y`（`strict: true`）；新增 `.github/dependabot.yml`（npm + actions 每周）并启用漏洞告警；逐条核实后清理 6 条已合入 / 归档的旧 `feat/*` 分支；
+- **本机 Skill 与汇报资产**：新增 `scripts/install-skill.mjs`（`--target` / `--check`，校验 SKILL 描述版本）将本机 Skill 一键同步至 102 文件、0 漂移；一页验收汇报资产化为 `reports/v4.5.1-acceptance.html` 并随预览产物上传、由 Pages 发布；只读盘点 5 个下游项目生成规范健康度与迁移清单（未改动下游仓库）；
+- **验证**：9 项脚本门禁、66/66 单测、两份 Google DESIGN.md lint 0 error、样板 audit / backkey 0 P0、axe 4 页 × 浅深 0 条 serious/critical、48 组布局 0 溢出。
+
 ## v4.5（2027-01）· 步进器交互打磨
 
 - **手感升级**：`.sc-step-btn` 补悬停 `shadow-md` 与按压 `scale(.94)` 内凹描边；数值变化（含点到底界无变化点击）触发 `0.20s spring` 轻弹（过冲 3% ≤ 6.5%），减弱动态下自动关闭；
