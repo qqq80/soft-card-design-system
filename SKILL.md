@@ -72,6 +72,9 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `scripts/check-expressive.mjs` | 校验表现层（8 项）：`--ex-*` 令牌、与核心隔离、字面量、作用域与减弱动态、showcase、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等）；`--write-baseline` / `--baseline <json>` 只看新增问题 |
 | `scripts/check-a11y.mjs` | axe-core 扫描 index / presets / showcase / example 四页深浅两套（可选依赖：`npm install` 装 playwright-core + axe-core）；只报 serious / critical，与 `a11y-baseline.json` 对比只报新增 |
+| `scripts/check-layout.mjs` | 轻量布局回归（可选依赖 playwright-core）：四页 × 320/390/1280 × 浅深 × 大字，断言 0 横向溢出 |
+| `scripts/check-release.mjs` | 发版预检：以 `constraints.json › version` 与 `release.yml` 同正则校验 `CHANGELOG.md` 最新版本段存在且非空，打 tag 前拦住漏写 |
+| `scripts/install-skill.mjs` | 一键把本仓库同步安装为 `~/.codebuddy/skills/soft-card-design`，`--check` 只检测本机副本漂移 |
 | `evals/cases.json` | 24 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器用例，各带期望与禁止项，供人工对比答案 |
 
 ## 使用规则
@@ -118,10 +121,13 @@ node scripts/check-css.mjs                      # 组件与示例页无绕过令
 node scripts/check-presets.mjs                  # 换主色 / 预设层协议门禁
 node scripts/check-expressive.mjs               # 表现层令牌 / 隔离 / 许可 / showcase / 安卓映射（8 项）
 node scripts/check-refs.mjs                     # 引用与路径
+node scripts/check-release.mjs                  # 发版预检（CHANGELOG ↔ 版本 ↔ release.yml）
+node scripts/install-skill.mjs [--check]        # 同步安装本机 Skill / 检测漂移
 node scripts/audit.mjs path/to/app.css path/to/page.html
 node scripts/audit.mjs path/to/app.css --baseline audit-baseline.json   # 只看新增问题
 node scripts/extract-design.mjs path/to/project --out DESIGN.extracted.md # 逆向抽取设计系统草稿
 node scripts/check-a11y.mjs                      # axe 扫描（需 npm install；当前 0 条 serious / critical）
+node scripts/check-layout.mjs                    # 布局回归（320/390/1280 × 深浅 × 大字，0 横向溢出）
 node scripts/check-backkey.mjs page.html --shell MainActivity.java   # 安卓 WebView 壳返回键契约（0 P0 才可出包）
 node --test scripts/*.test.mjs                  # 脚本自身测试
 npx @google/design.md lint DESIGN.md            # 核心 Google DESIGN.md 格式与对比度校验
@@ -133,6 +139,6 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验
 - 评审：每条发现都有位置、数值与修复；P0 排最前；总分与判定符合 `references/review.md` 的评分卡。
 - 新建 / 改进：`audit.mjs` 无 P0；`contrast.mjs` 全过；六种组合无溢出；交付说明列出用了哪套主色、新增组件与已知未做项。
 - 安卓页面：`window.dsBack()` 逐层验证——全屏灯箱 → 弹层/菜单/确认框 → 全屏展开层 → 子页 → 非首页页签回首页，一级首页才退出；只暴露 `dsBack` 一个入口，每个能打开的浮层都实测一次返回；`node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 0 条 P0；`viewport-fit=cover` 与安全区生效；系统字体放大只切 `data-bigfont`；深色无强制反色。
-- 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` / `DESIGN-EXPRESSIVE.md` 再各跑一次 Google lint。
+- 涉及本仓库改动：`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-release.mjs`、`node --test scripts/*.test.mjs` 全过；改了 `DESIGN.md` / `DESIGN-EXPRESSIVE.md` 再各跑一次 Google lint；本机 Skill 用 `install-skill.mjs --check` 核对无漂移。
 - 表现层页面：`data-surface="expressive"` 显式开启；只使用现成组件（`expressive/vendor/`）或核心 `.sc-*`，不手搓微交互；同屏 ≤ 2 个主动动效组件（演示页 ≤ 3）；DawnUI 标 PolyForm NC、夏夏标 MIT；`prefers-reduced-motion` 下无动效；320 / 390 / 1280 与浅 / 深 / 大字无溢出。
 - 上游取用：核心层注明来源（项目 / 路径 / 许可）并映射到系统令牌与红线，核心仓库中不引上游资产；表现层 `expressive/vendor/` 可直接收录现成组件，但必须保留许可与 `Required Notice`、更新 `THIRD-PARTY-NOTICES.md`，交互可用性按 `references/checklists.md › 上线前检查清单` 过一遍。

@@ -31,7 +31,7 @@
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的核心样板页 |
 | `constraints.json` | 可校验质量门槛（对比度 / 字号 / 触控 / 圆角 / 时长 / 图标占比）；门槛数值只改这里，并跑 `check-constraints.mjs` |
 | `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`）、踩坑录（`pitfalls.md`）、Vela UI 接入映射（`vela-ui-mapping.md`） |
-| `scripts/` | `contrast.mjs`、`suggest-contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-constraints.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`audit.mjs`（含 `--baseline`）、`extract-design.mjs`、`apply-preset.mjs`、`check-a11y.mjs`（可选依赖，axe 扫描）与测试 |
+| `scripts/` | `contrast.mjs`、`suggest-contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-constraints.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-release.mjs`（发版预检）、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`audit.mjs`（含 `--baseline`）、`extract-design.mjs`、`apply-preset.mjs`、`install-skill.mjs`（本机 Skill 同步）、`check-a11y.mjs`（可选依赖，axe 扫描）、`check-layout.mjs`（可选依赖，布局回归）与测试 |
 | `evals/` | 24 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器用例 |
 
 ## 改动约定
@@ -51,6 +51,7 @@
    node scripts/check-expressive.mjs
    node scripts/check-constraints.mjs
    node scripts/check-refs.mjs
+   node scripts/check-release.mjs
    node --test scripts/*.test.mjs
    npx @google/design.md lint DESIGN.md
    npx @google/design.md lint DESIGN-EXPRESSIVE.md
