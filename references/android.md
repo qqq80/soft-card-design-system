@@ -47,7 +47,25 @@
 
 ## 返回键约定
 
-**唯一入口**：页面只暴露 `window.dsBack()`，壳只调用它。**禁止自造接口名**（`__yuejiBack`、`qxBack`、`androidBack` 之类）——改版重写页面时最容易把接口丢掉或改名，壳收不到 `true` 就直接退出，这是反复出过的问题。
+### A1–A6 核心条款（单一栈权威）
+
+对照 AndroidX Navigation 的「固定起始目的地 / 单一返回调度 / `NavOptions` 栈卫生 / 出栈即清状态」原则，只采纳与单 WebView + 单文件 HTML 适配的部分；**不引入 `NavController` + `NavHost` 托管 HTML 页**（再建一套原生栈正是双栈失步的根因），也不注入原生 Up / 标题栏。
+
+**A1 · 单一栈权威**：前端页面与叠层栈是返回顺序的**唯一真相**。原生壳不得维护独立页面栈，不得在前端仍有可消费层时自行 `finish()` 或双击退出；只在 `OnBackPressedDispatcher` 注册一个带 `LifecycleOwner` 的 `OnBackPressedCallback`，回调内仅调用 `window.dsBack()`，且只有返回 `"true"` 才消费，返回 `"false"` 才交系统退出。禁止 `KeyEvent.KEYCODE_BACK` 与覆写 `Activity.onBackPressed()`；`AndroidManifest.xml` 维持 `android:enableOnBackInvokedCallback="false"`（标准 WebView 给不出跨叠层预览，若未来拆为多 WebView 或 Compose 多目的地再评估 Predictive Back）。
+
+**A2 · 固定起始目的地与深链祖先栈**：唯一首页页签是栈底。通知 / 深链直达子页时不得把子页压成栈底：要么先合成「首页 → 祖先 → 目标」的确定性祖先栈，要么先落地首页再进入目标子页；从该子页按返回必须逐级回到祖先与首页，而不是退出应用。
+
+**A3 · 栈卫生**：切页签不累积历史（重复点击当前页签不压栈）；从非首页页签返回先回首页页签；线性流程完成后收掉流程中间层，不留「返回又回到已完成表单」的幽灵层；`dsBack()` 返回 `false` 只允许发生在一级首页且无打开层，此时交系统退出，任何情况下不得出现空白 WebView。
+
+**A4 · 叠层集中登记**：所有可打开层（灯箱、弹层 / 菜单 / 确认框、全屏展开层、子页、非首页页签，以及空态 / 失败态里的弹层）集中登记为**一张后进先出的叠层清单** `window.DS_LAYERS`，每个可打开层在最外层元素标 `data-ds-layer="<id>"`；`window.dsBack()` 按清单关闭最上层并返回 `true`，`window.dsCanGoBack()` 由同一张清单派生。禁止散落 `if` 判断导致漏层；新增任何浮层必须同时登记进清单与逐层回归用例。
+
+**A5 · 异步与防连点**：关闭动作完成前不得返回 `false`；壳以 `String(window.dsBack()) === "true"` 判定消费。`backPending` 只用于阻止同一帧重复触发，**不得**在挂起期内把后续返回降级为 `finish()`。破坏性确认弹层响应返回键等同「取消」，不执行确认回调。
+
+**A6 · 状态随栈清理与进程重建**：关闭浮层 / 子页时同步清理该层的 `is-open`、焦点、滚动锁与一次性结果（对应 `NavBackStackEntry` 出栈即销毁语义）。进程重建不恢复半截历史，统一回到固定起始页，避免原生与前端恢复出不同栈。
+
+### 唯一入口与叠层顺序
+
+**唯一入口**：页面只暴露 `window.dsBack()`（与同源的 `window.DS_LAYERS` / `window.dsCanGoBack()`），壳只调用它。**禁止自造接口名**（`__yuejiBack`、`qxBack`、`androidBack` 之类）——改版重写页面时最容易把接口丢掉或改名，壳收不到 `true` 就直接退出，这是反复出过的问题。
 
 `dsBack()` 按叠层**从最上层到最底层**逐级消费，下面的层一屏都不能漏；任何一层打开时都返回 `true` 并关掉该层，不跳首页、不退出：
 
@@ -61,33 +79,45 @@
 | 6 | 一级首页，且没有任何打开层 | 不处理，交系统退出 | `false` |
 
 - 判定顺序必须按上表从最上层往下；**不要只判断主视图，也不要只判断一个弹层**。
-- 叠层状态集中登记（返回栈，或每个层各自的 `is-open` / `open` 检查），**新增任何浮层必须同时登记进 `dsBack()`**；不允许出现「新加了弹层 / 灯箱，但返回键没接」。
+- 叠层状态集中登记为 `window.DS_LAYERS`（与 HTML 的 `data-ds-layer` 一一对应），**新增任何浮层必须同时登记进清单**；不允许出现「新加了弹层 / 灯箱，但返回键没接」。
 - 每个可打开的浮层都要能用返回键关闭，包括失败态、空态里的弹层。
+- 清单最多承载**两级**返回链（一级页面 + 二级浮层 / 子页），不得出现第三层子页链；层级规则见 `DESIGN.md › Layout`。
 
 ```js
-// 最小实现：按叠层从最上层到最底层依次判断（按项目自己的关闭函数改写）
+// 最小实现：唯一叠层清单按后进先出登记，dsBack 与 dsCanGoBack 共用同一份状态
+// HTML 中每个可打开层的最外层元素标 data-ds-layer="<id>"
+window.DS_LAYERS = [
+  { id: 'lightbox', isOpen: isLightboxOpen, close: closeLightbox },       // 1 灯箱 / 全屏预览
+  { id: 'sheet',    isOpen: isSheetOpen,    close: closeSheet },          // 2 弹层 / 菜单 / 确认框
+  { id: 'expanded', isOpen: isExpandedOpen, close: closeExpanded },       // 3 全屏展开层
+  { id: 'subpage',  isOpen: isSubOpen,      close: closeSub },            // 4 二级页 / 子页
+  { id: 'tab',      isOpen: () => activeTab !== HOME_TAB, close: () => switchTab(HOME_TAB) } // 5 非首页页签
+];
+window.dsCanGoBack = function () {
+  return window.DS_LAYERS.some(function (l) { return l.isOpen(); });
+};
 window.dsBack = function () {
-  if (closeTopLightbox && closeTopLightbox()) return true;      // 1 灯箱 / 全屏预览
-  if (closeOpenSheet && closeOpenSheet()) return true;          // 2 弹层 / 菜单 / 确认框
-  if (closeExpanded && closeExpanded()) return true;            // 3 全屏展开层
-  if (subOpen && closeSub()) return true;                       // 4 二级页 / 子页
-  if (activeTab !== HOME_TAB) { switchTab(HOME_TAB); return true; } // 5 非首页页签
-  return false;                                                 // 6 只有一级首页才退出
+  for (var i = 0; i < window.DS_LAYERS.length; i++) {
+    var layer = window.DS_LAYERS[i];
+    if (layer.isOpen()) { layer.close(); return true; }
+  }
+  return false; // 6 只有一级首页才退出
 };
 ```
 
 壳侧约束：
 
-- `onBackPressed()` / `OnBackPressedDispatcher` 里调用 `window.dsBack()`，**只有返回 `"true"` 才消费**；返回 `"false"`、函数不存在或执行异常才退出。
+- `OnBackPressedDispatcher` 注册**唯一**一个 `OnBackPressedCallback(this)`，回调内仅调用 `window.dsBack()`，**只有返回 `"true"` 才消费**；返回 `"false"`、函数不存在或执行异常才退出。
+- 每次页内跳转 / 浮层开关 / 页面加载完成后同步一次 `backCallback.isEnabled = Boolean(window.dsCanGoBack && window.dsCanGoBack())`，壳不自行判断「是否首页」，避免双栈漂移。
 - 不要用 `finish()` / 双击退出作为默认动作；不要用原生 Alert 覆盖页面弹层；不要用 `prompt()` 弹原生对话框。
 - 异步回调可以防连点（`backPending`），但第二次返回不能因此退成「直接退出」。
-- targetSdk 33+ 在 `AndroidManifest.xml` 显式写 `android:enableOnBackInvokedCallback="false"`，保证返回始终走 `onBackPressed()`，不被预测性返回绕过。
+- targetSdk 33+ 在 `AndroidManifest.xml` 显式写 `android:enableOnBackInvokedCallback="false"`，保证返回始终走 `OnBackPressedDispatcher`，不被预测性返回绕过。
 - 破坏性确认弹层同样响应返回键，等同「取消」，不直接确认。
 
 交付前必做（两条都过才允许出包）：
 
-1. 静态检查：`node scripts/check-backkey.mjs <页面.html> --shell <MainActivity.java|kt>`，必须 0 条 P0（页面实现了 `window.dsBack()`、没有自定义返回接口名、壳只调 `dsBack`）。
-2. 逐层回归：对**每一个**能打开的叠层各按一次系统返回，断言「该层关闭 且 仍停在原页」；再回到一级首页按返回才退出。新增浮层必须加进同一轮回归（可用无头浏览器调用 `window.dsBack()` 断言返回值与页面状态）。
+1. 静态检查：`node scripts/check-backkey.mjs <页面.html> --shell <MainActivity.java|kt>`，必须 0 条 P0（页面实现了 `window.dsBack()` 与唯一叠层清单、无自定义返回接口名、壳只调 `dsBack` 且 `isEnabled` 由 `dsCanGoBack()` 派生）；并跑 `node scripts/check-hierarchy.mjs <页面.html>` 交叉校验清单与页面层级。
+2. 逐层回归：对**每一个** `DS_LAYERS` 项各按一次系统返回，断言「该层关闭 且 仍停在原页」；再回到一级首页按返回才退出。新增浮层必须加进同一轮回归（可用无头浏览器调用 `window.dsBack()` 断言返回值与页面状态）。
 
 常见反例（都真实发生过）：重写页面时把返回接口删掉或改成自定义名，壳拿不到 `true` 直接退出；写了 `dsBack()` 但只判弹层，漏了灯箱 / 全屏展开层 / 子页里的设置项 / 非首页页签，在那些位置按返回仍然退出。
 
@@ -110,6 +140,21 @@ import androidx.core.view.WindowInsetsControllerCompat
 class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
 
+    private val backCallback = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            web.evaluateJavascript("window.dsBack ? String(window.dsBack()) : 'false'") { result ->
+                if (result == "\"true\"") syncBackEnabled() else finish()
+            }
+        }
+    }
+
+    // 每次页内跳转 / 浮层开关 / 页面加载完成后调用；isEnabled 由前端叠层清单派生
+    private fun syncBackEnabled() {
+        web.evaluateJavascript("Boolean(window.dsCanGoBack && window.dsCanGoBack())") { result ->
+            backCallback.isEnabled = result == "true"
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -124,21 +169,14 @@ class MainActivity : ComponentActivity() {
             settings.displayZoomControls = false
             overScrollMode = View.OVER_SCROLL_NEVER
             setBackgroundColor(0xFFF4F6F5.toInt()) // 与 --ui-bg 浅色一致，防白闪
-            webViewClient = WebViewClient()
+            webViewClient = WebViewClient { onPageFinished { _, _ -> syncBackEnabled() } }
             loadUrl("file:///android_asset/app/index.html")
         }
         setContentView(web)
+        onBackPressedDispatcher.addCallback(this, backCallback)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
-
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                web.evaluateJavascript("window.dsBack ? String(window.dsBack()) : 'false'") { result ->
-                    if (result != "\"true\"") finish()
-                }
-            }
-        })
     }
 }
 ```
@@ -187,8 +225,8 @@ class MainActivity : ComponentActivity() {
 
 ## 验收清单
 
-- [ ] 返回键逐层返回：全屏查看层 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签 → 一级首页才退出；`window.dsBack()` 是唯一入口，没有自定义接口名；每个可打开叠层都实测过一次返回
-- [ ] `node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 0 条 P0（`examples/example.html` 提供 `window.dsBack()` 逐级返回的参考实现，CI 门禁会检查它不回归；业务出包时仍需带 `--shell` 对真实壳源码检查并逐层实测返回）
+- [ ] 返回键逐层返回：全屏查看层 → 弹层/确认框 → 全屏展开层 → 子页 → 非首页页签 → 一级首页才退出；`window.dsBack()` 是唯一入口，无自定义接口名；所有可打开层都登记在 `window.DS_LAYERS` 并标 `data-ds-layer`，壳的 `isEnabled` 由 `dsCanGoBack()` 派生；每个可打开叠层都实测过一次返回
+- [ ] `node scripts/check-backkey.mjs <页面.html> --shell <壳文件>` 与 `node scripts/check-hierarchy.mjs <页面.html>` 均 0 条 P0（`examples/example.html` 提供 `DS_LAYERS` + `dsBack` + `dsCanGoBack` 逐级返回的参考实现，CI 门禁会检查它不回归；业务出包时仍需带 `--shell` 对真实壳源码检查并逐层实测返回）
 - [ ] 系统字体调到 1.3 后页面进入大字模式，320px 宽无横向滚动、无文字裁切
 - [ ] 系统深色切换后页面跟随，无白底闪烁；状态栏图标颜色正确
 - [ ] 边缘到边：底栏位于手势条上方 14px，内容不被状态栏遮挡

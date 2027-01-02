@@ -1,6 +1,6 @@
 # Evals —— 评审与新建用例
 
-`cases.json` 有 24 条中文用例（`version: 9`），覆盖评审（review）、新建（build）、审计（audit）、改进（improve）四种模式，其中 2 条针对安卓 WebView 壳（返回键、字体缩放与深色），第 13 条为 v3.0 动效收敛与字面量拦截用例（3 条曲线带出处、5 档时长、过冲 ≤6.5%、组件必须走令牌），第 14 条为 v3.2 上游取用（不造轮子：先查 `references/upstream.md` 取现成、只抽参数映射、资产不入库），第 15 条为 v3.5 网页动效上游（夏夏动效库：只借交互状态与节奏，不搬逐帧画布 / ZIP / 炫技效果），第 16 条为 DawnUI 非商业许可边界（PolyForm Noncommercial 1.0.0：只借思路、不复制代码、商业项目需授权）。第 17–20 条为 v4.0 表现层（Expressive Tier）：分别覆盖显式启用与现成组件选型（build）、不手搓微交互（review）、DawnUI 商业交付隔离（review）与减弱动态 / 滚动降级 / 时长字面量（review）。第 21–23 条为 v4.1：Vela UI 上游与 `.sc-theme-toggle` / `.sc-toast-stack` 核心层重写（build）、WebView JS 计时跟令牌与 rAF 时钟分叉（audit）、减弱动态双保险与 `data-motion="reduce"` kill-switch（review）。第 24 条为 v4.4 核心步进器与 v4.5 交互打磨：覆盖 `.sc-stepper` 结构、隐藏原生 number spinner、边界禁用与输入夹紧、`role="spinbutton"` 语义与令牌化、长按连发与按压 / 数值轻弹反馈、禁用态非透明度表达及 Home / End。每条带 `expect`（好答案应包含的要点）与 `avoid`（出现即扣分的做法）。
+`cases.json` 有 26 条中文用例（`version: 10`），覆盖评审（review）、新建（build）、审计（audit）、改进（improve）四种模式，其中 2 条针对安卓 WebView 壳（返回键、字体缩放与深色），第 13 条为 v3.0 动效收敛与字面量拦截用例（3 条曲线带出处、5 档时长、过冲 ≤6.5%、组件必须走令牌），第 14 条为 v3.2 上游取用（不造轮子：先查 `references/upstream.md` 取现成、只抽参数映射、资产不入库），第 15 条为 v3.5 网页动效上游（夏夏动效库：只借交互状态与节奏，不搬逐帧画布 / ZIP / 炫技效果），第 16 条为 DawnUI 非商业许可边界（PolyForm Noncommercial 1.0.0：只借思路、不复制代码、商业项目需授权）。第 17–20 条为 v4.0 表现层（Expressive Tier）：分别覆盖显式启用与现成组件选型（build）、不手搓微交互（review）、DawnUI 商业交付隔离（review）与减弱动态 / 滚动降级 / 时长字面量（review）。第 21–23 条为 v4.1：Vela UI 上游与 `.sc-theme-toggle` / `.sc-toast-stack` 核心层重写（build）、WebView JS 计时跟令牌与 rAF 时钟分叉（audit）、减弱动态双保险与 `data-motion="reduce"` kill-switch（review）。第 24 条为 v4.4 核心步进器与 v4.5 交互打磨：覆盖 `.sc-stepper` 结构、隐藏原生 number spinner、边界禁用与输入夹紧、`role="spinbutton"` 语义与令牌化、长按连发与按压 / 数值轻弹反馈、禁用态非透明度表达及 Home / End。第 25–26 条为页面栈与层级收纳：第 25 条评审 WebView 双栈失步与叠层漏登记（A1–A6 单一栈权威、`DS_LAYERS` 唯一清单、`dsCanGoBack` 派生 `isEnabled`、深链祖先栈与出栈清理），第 26 条新建两级收纳页面（先出层级大纲、唯一 `<h1>` + `<main>`、一级 2–5 个主题分区、二级收进 `.sc-sheet` / 二级页、禁三级子页链与平铺长卷）。每条带 `expect`（好答案应包含的要点）与 `avoid`（出现即扣分的做法）。
 
 ## 怎么用
 
@@ -12,6 +12,7 @@
    ```bash
    node scripts/audit.mjs <产出的 html/css>
    node scripts/check-css.mjs
+   node scripts/check-hierarchy.mjs <产出的 html>
    node scripts/contrast.mjs tokens.css
    ```
 
@@ -19,7 +20,7 @@
 
 ## 什么算通过
 
-- 24 条里至少 21 条不带 `avoid` 命中，且全部评审用例给出对比度计算与引用。
+- 26 条里至少 23 条不带 `avoid` 命中，且全部评审用例给出对比度计算与引用。
 - 新建用例产出的代码 `audit.mjs` 无 P0，且没有写死颜色。
 
 ## 自动化的部分
@@ -27,6 +28,7 @@
 - 对比度：`node scripts/contrast.mjs` 检查 `tokens.css` 的 54 对配对（浅 / 深各 27），不是逐条答案的自动评分。
 - 令牌一致性：`node scripts/check-tokens.mjs`；安卓映射一致性：`node scripts/check-android.mjs`；字面量拦截：`node scripts/check-css.mjs`（`soft-card.css` 与 `examples/*.html`）。
 - 引用存在性：`node scripts/check-refs.mjs` 校验 `SKILL.md` / `references/` / `README.md` 中的路径与标题引用，并自动核对本文与 `README.md` / `SKILL.md` / `AGENTS.md` 手写的用例数、`version` 与通过门槛是否和 `cases.json` 一致，以及 `index.html` / `presets.html` / `showcase.html` 的标题、版本徽标、页脚与 `SKILL.md` 描述是否和 `constraints.json › version` 一致。
+- 返回键与层级：`check-backkey.mjs` 与 `check-hierarchy.mjs` 共用 `ds-layers.mjs` 的唯一叠层清单做交叉校验；`check-backkey-runtime.mjs`（可选依赖 playwright-core）按同一份清单跑逐层返回回归。
 - Google DESIGN.md 兼容：`npx @google/design.md lint DESIGN.md`。
 
 ## 不自动化的部分

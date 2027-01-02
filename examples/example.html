@@ -64,13 +64,13 @@
     <button class="sc-chip" id="btnFont" type="button">大字</button>
   </div>
 
-  <main class="sc-wrap">
+  <main class="sc-wrap" data-hierarchy-mode="catalog">
     <header class="sc-head">
       <h1>今日</h1>
       <p id="today">12 月 26 日 · 周六</p>
     </header>
 
-    <section class="sc-card demo-hero">
+    <section class="sc-card demo-hero" aria-label="今日概览">
       <div class="demo-orb" aria-hidden="true"></div>
       <div>
         <b>今日概览</b>
@@ -78,7 +78,7 @@
       </div>
     </section>
 
-    <section class="sc-card">
+    <section class="sc-card" aria-label="最近七天">
       <b>最近七天</b>
       <p>每日完成度</p>
       <div class="demo-bars" aria-hidden="true">
@@ -92,7 +92,7 @@
       </div>
     </section>
 
-    <section class="sc-card">
+    <section class="sc-card" aria-label="按钮与标签">
       <b>按钮与标签</b>
       <p>全部组件来自 soft-card.css，未写一行覆盖样式</p>
       <div class="demo-stack" style="margin-top:var(--ui-space-12)">
@@ -115,7 +115,7 @@
       </div>
     </section>
 
-    <section class="sc-card">
+    <section class="sc-card" aria-label="分段、开关、输入与步进器">
       <b>分段 · 开关 · 输入 · 步进器</b>
       <p>轻量切换用胶囊分段，二态用开关，数量用步进器</p>
       <div class="demo-stack" style="margin-top:var(--ui-space-12)">
@@ -143,7 +143,7 @@
       </div>
     </section>
 
-    <section class="sc-card">
+    <section class="sc-card" aria-label="主题切换与通知堆叠">
       <b>主题切换 · 通知堆叠</b>
       <p>日月图标旋转切换明暗；通知最多 3 条、旧项下沉变淡</p>
       <div class="demo-stack" style="margin-top:var(--ui-space-12)">
@@ -161,7 +161,7 @@
       </div>
     </section>
 
-    <section class="sc-card" style="padding:0;overflow:hidden">
+    <section class="sc-card" style="padding:0;overflow:hidden" aria-label="设置与弹层入口">
       <div class="sc-list" style="border-radius:inherit;box-shadow:none">
         <button class="sc-row" type="button">
           <span class="sc-r-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg></span>
@@ -210,7 +210,7 @@
     </nav>
   </div>
 
-  <div class="demo-scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="demo-scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" data-ds-layer="sheet">
     <div class="demo-sheet-wrap">
       <div class="sc-sheet">
         <div class="sc-sheet-bar" aria-hidden="true"></div>
@@ -405,10 +405,19 @@
   document.getElementById('sheetOk').addEventListener('click', closeSheet);
   scrim.addEventListener('click', function (e) { if (e.target === scrim) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scrim.classList.contains('open')) closeSheet(); });
-  // 安卓 WebView 返回键唯一入口：按叠层逐级返回，一级首页才返回 false
+  // 安卓 WebView 返回键唯一数据源与入口：所有可打开层集中登记，按后进先出逐级返回
+  window.DS_LAYERS = [
+    { id: 'sheet', open: openSheet, isOpen: function () { return scrim.classList.contains('open'); }, close: closeSheet }
+  ];
+  window.dsCanGoBack = function () {
+    return window.DS_LAYERS.some(function (l) { return l.isOpen(); });
+  };
   window.dsBack = function () {
-    if (scrim.classList.contains('open')) { closeSheet(); return true; }
-    return false;
+    for (var i = 0; i < window.DS_LAYERS.length; i++) {
+      var layer = window.DS_LAYERS[i];
+      if (layer.isOpen()) { layer.close(); return true; }
+    }
+    return false; // 只有一级首页才退出
   };
 
   // 通知堆叠（最多 3 条；计时读 --ui-dur-*）

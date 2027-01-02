@@ -45,6 +45,17 @@
 | 文档引用了不存在的组件 / 文件 | 手写目录与实物脱节 | `check-refs.mjs` 校验路径与 `› 标题` 引用 | 写链接前先确认文件存在 |
 | 同样的坑在下一个项目重演 | 经验只留在提交记录里 | 本文件 | 踩坑当轮就补一条，并尽量升级成门禁或清单项 |
 
+## 页面栈与层级结构层
+
+来自过往 WebView 套壳项目与 AI 生成页面抽样（随机抽取器 / 市场魔方 0 个语义标题与 `<main>`，拾途 `h1 → h3` 跳级，鑫乐关心 3 个 `h1` 并跳到 `h4`，清心记 5 个 `h1` / 34 个 `h3`）：
+
+| 雷 | 根因 | 已固化 | 自查 |
+|---|---|---|---|
+| 原生与前端页面栈不同步：前端还在子页 / 弹层，壳已经 `finish()` 或双击退出 | 原生按「是否首页」自建一套栈，与 `window.dsBack()` 的叠层顺序没有共同权威 | `references/android.md › 返回键约定` A1–A6：单一栈权威、固定起始目的地与深链祖先栈、栈卫生、叠层集中登记 `window.DS_LAYERS`、`backPending` 不得降级为退出、出栈即清状态；`check-backkey.mjs` 校验清单与壳侧 `dsCanGoBack()` 派生 | 每次新增浮层同时补 `data-ds-layer` + `DS_LAYERS` 项 + 逐层回归；深链直达子页先合成祖先栈；进程重建回固定起始页 |
+| 改版把 `window.dsBack()` 删掉或改名（`__yuejiBack` / `qxBack` / `androidBack`），壳拿不到 `true` 直接退出 | 返回接口没有唯一命名契约 | `window.dsBack()` 唯一入口 + `check-backkey.mjs` P0 拦自定义接口名与壳未消费 `"true"` | 重写 HTML 时先搬 `DS_LAYERS` / `dsBack` / `dsCanGoBack` 再改业务，出包前带 `--shell` 跑静态检查 |
+| AI 把「组件清单」当「页面结构」，几十个按钮、卡片、徽标无分组平铺成长卷 | 只约束了配色与单个组件，没有层级上限、分组单元与生成前大纲 | `DESIGN.md › 两级收纳与语义骨架` B1–B6 + Don't 33–35；`check-hierarchy.mjs` 校验语义骨架、活跃主按钮、层级深度与叠层清单交叉 | 生成页面先出 3–6 行层级大纲（一级分区 + 二级内容 / 浮层 + 返回链）；一级 2–5 个主题分区，查看 / 编辑 / 确认收进 `.sc-sheet` 或二级页 |
+| 页面「看起来是柔卡配色」却过了视觉自查，但无 `<main>`、多 `<h1>`、`h1 → h3` 跳级 | 视觉令牌与语义骨架分离，旧 `audit.mjs` 只查颜色 / 字号 / 动效 | `check-hierarchy.mjs` 纳入 gate：活跃视图 `<h1>` ≠ 1、缺 `<main>`、标题跳级、`data-page-level >= 3`、活跃主按钮 > 1 均为 P0 | 多视图单文件应用把隐藏视图标 `hidden` / `aria-hidden="true"`，DOM 顺序与视觉顺序保持一致 |
+
 ## 工具链实战层
 
 来自 [清心记](https://github.com/qqq80/qingxinji)（单文件 HTML + 独立 tokens CSS）上跑 `extract-design.mjs` → `audit.mjs --baseline` → `suggest-contrast.mjs` 的端到端验收（6 个源文件、483 处硬编码颜色、65 条提示 / 38 条 P0）。

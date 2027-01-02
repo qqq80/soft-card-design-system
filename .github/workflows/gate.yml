@@ -27,6 +27,7 @@ jobs:
           node scripts/check-refs.mjs
           node scripts/check-constraints.mjs
           node scripts/check-release.mjs
+          node scripts/check-hierarchy.mjs examples/example.html
           node --test scripts/*.test.mjs
       - name: Google DESIGN.md lint
         run: |
@@ -75,3 +76,5 @@ jobs:
         run: node scripts/check-a11y.mjs
       - name: 轻量布局回归（320/390/1280 × 浅深 × 大字，0 横向溢出）
         run: node scripts/check-layout.mjs
+      - name: 逐层返回回归（DS_LAYERS 唯一清单驱动）
+        run: node scripts/check-backkey-runtime.mjs examples/example.html
