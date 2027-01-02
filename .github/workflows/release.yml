@@ -1,0 +1,51 @@
+name: Release Notes
+
+# 打 v* tag 时，从 CHANGELOG.md 提取对应版本段落生成 / 更新 GitHub Release。
+# 只产出 Release 正文，不构建 APK，也不打包静态站点 zip。
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要生成 Release notes 的 tag（如 v4.5）；留空则用触发 ref"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 从 CHANGELOG.md 提取版本段落并创建 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          node - <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const tag = process.env.TAG;
+          const log = readFileSync('CHANGELOG.md', 'utf8').replace(/\r\n?/g, '\n');
+          const esc = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const m = log.match(new RegExp(`^## ${esc}[^\\n]*\\n([\\s\\S]*?)(?=^## v|\\Z)`, 'm'));
+          if (!m) {
+            console.error(`CHANGELOG.md 中未找到 ${tag} 的段落`);
+            process.exit(1);
+          }
+          const header = log.match(new RegExp(`^## ${esc}([^\\n]*)`, 'm'))?.[1] || '';
+          const subtitle = header.split('·').slice(1).join('·').trim();
+          const title = subtitle ? `${tag} · ${subtitle}` : tag;
+          writeFileSync('/tmp/release-body.md', m[1].trim() + '\n');
+          writeFileSync('/tmp/release-title.txt', title + '\n');
+          console.log('title:', title, '| body chars:', m[1].trim().length);
+          EOF
+          TITLE="$(cat /tmp/release-title.txt)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes-file /tmp/release-body.md
+          else
+            gh release create "$TAG" --title "$TITLE" --notes-file /tmp/release-body.md
+          fi
