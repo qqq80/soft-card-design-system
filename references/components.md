@@ -62,9 +62,9 @@
     </div>
     ```
 
-  - **行为**：点按按钮 ±`step`；`↑` / `↓` ±`step`，`PageUp` / `PageDown` ±10×`step`；聚焦全选便于直接键入；`Enter` 或失焦时解析并夹紧到 `[min, max]`，空值 / 非数字恢复上一个有效值；`aria-valuenow` 随值同步。允许负数时把输入改为 `inputmode="decimal"` 并去掉 `pattern`。
-  - **边界与禁用**：值 ≤ `min` 时减号 `disabled`，值 ≥ `max` 时加号 `disabled`；整组禁用时按钮与输入全部 `disabled`，各自 `opacity: .45` 且 `cursor: not-allowed`，不换颜色。禁用按钮去掉阴影。
-  - **动效**：按压 `scale(.95)` 走 `--ui-dur-press`（`.1s`）`standard`，松手走 `--ui-dur-slow`（`.4s`）`spring` 回弹；不写额外时长 / 曲线。不做长按连发（避免无节制变化与误触），大跨度用 PageUp/PageDown 或直接键入。
+  - **行为**：单击按钮 ±`step`；按住按钮 `--ui-dur-enter`（0.50s）后开始连发，前 5 次间隔 `--ui-dur-fast`（0.20s）、之后加速到 `--ui-dur-press`（0.10s）；到上下限、指针移出、取消或失焦立即停，连发后的松手 `click` 不再多跳一步；`↑` / `↓` ±`step`，`PageUp` / `PageDown` ±10×`step`，`Home` / `End` 直达 min / max；聚焦全选便于直接键入，`input` 事件即时过滤非数字；`Enter` 或失焦时解析并夹紧到 `[min, max]`，空值 / 非数字恢复上一个有效值；`aria-valuenow` 随值同步。允许负数时把输入改为 `inputmode="decimal"` 并去掉 `pattern`。
+  - **边界与禁用**：值 ≤ `min` 时减号 `disabled`，值 ≥ `max` 时加号 `disabled`；整组禁用时按钮与输入全部 `disabled`，`cursor: not-allowed`。按钮禁用态不只靠透明度：去浮起阴影、底改 `surface-muted`、补一圈 `inset 0 0 0 1px var(--ui-line)` 静态描边，让不可点有形状语义。
+  - **动效**：悬停 `shadow-md`；按压与连发期间 `scale(.94)` + 内凹描边走 `--ui-dur-press`（`.1s`）`standard`，松手走 `--ui-dur-slow`（`.4s`）`spring` 回弹；数值变化（含点到底界的无变化点击）给输入一次 `scale(.96 → 1.03 → 1)` 轻弹，走 `--ui-dur-fast`（`.2s`）`spring`，过冲 3% ≤ 6.5%。只动 `transform` / `opacity`，减弱动态下由全局 kill-switch 关闭；连发计时从 `--ui-dur-*` 派生，不写额外时长 / 曲线或裸毫秒数。按压 / 数值反馈思路参考 Vela UI `like-button` / `slider-range`（MIT），数值与曲线落回本系统令牌。
   - **禁止**：用原生 number spinner 或自拼 32px 文字按钮、写死颜色 / 圆角 / 间距、到界限仍可点、越界或空值提交。参考实现见 `examples/example.html` 的 `initStepper`。
 
 ## 列表与二级页头

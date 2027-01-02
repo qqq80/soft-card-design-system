@@ -271,7 +271,9 @@
   color: var(--ui-primary-strong);
   box-shadow: var(--ui-shadow-sm);
   cursor: pointer;
-  transition: transform var(--ui-dur-slow) var(--ui-ease-spring), opacity var(--ui-dur-fast) var(--ui-ease-standard);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--ui-dur-slow) var(--ui-ease-spring), opacity var(--ui-dur-fast) var(--ui-ease-standard), box-shadow var(--ui-dur-fast) var(--ui-ease-standard);
 }
 .sc-step-btn::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; }
 .sc-step-btn svg {
@@ -284,8 +286,20 @@
   stroke-linejoin: round;
   pointer-events: none;
 }
-.sc-step-btn:active { transform: scale(.95); transition: transform var(--ui-dur-press) var(--ui-ease-standard); }
-.sc-step-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.sc-step-btn:not(:disabled):hover { box-shadow: var(--ui-shadow-md); }
+.sc-step-btn:not(:disabled):active,
+.sc-step-btn[data-pressing] {
+  transform: scale(.94);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-primary) 32%, transparent);
+  transition: transform var(--ui-dur-press) var(--ui-ease-standard), box-shadow var(--ui-dur-press) var(--ui-ease-standard);
+}
+/* 禁用不只靠透明度：去浮起阴影，补静态描边 */
+.sc-step-btn:disabled {
+  opacity: .55;
+  background: var(--ui-surface-muted);
+  box-shadow: inset 0 0 0 1px var(--ui-line);
+  cursor: not-allowed;
+}
 
 .sc-step-input {
   width: 48px;
@@ -301,6 +315,13 @@
   line-height: 1.2;
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+/* 数值变化轻弹：过冲 3% ≤ 6.5%；减弱动态下由全局 kill-switch 关闭 */
+.sc-step-input[data-bump] { animation: sc-step-bump var(--ui-dur-fast) var(--ui-ease-spring); }
+@keyframes sc-step-bump {
+  0% { transform: scale(.96); opacity: .75; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 /* 数字输入都去掉浏览器自带的 spinner；数字调节走 .sc-stepper 或键盘 ↑↓ */
 .sc-input[type="number"],

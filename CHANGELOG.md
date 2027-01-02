@@ -2,6 +2,14 @@
 
 完整版本记录。日常改动走分支，攒够一版合入 `main` 并打 tag 发版（规则见 `AGENTS.md › 分支与发布`）。
 
+## v4.5（2027-01）· 步进器交互打磨
+
+- **手感升级**：`.sc-step-btn` 补悬停 `shadow-md` 与按压 `scale(.94)` 内凹描边；数值变化（含点到底界无变化点击）触发 `0.20s spring` 轻弹（过冲 3% ≤ 6.5%），减弱动态下自动关闭；
+- **长按连发**：按住 `--ui-dur-enter`（0.50s）后开始连发，前 5 次 `--ui-dur-fast`（0.20s）、之后加速到 `--ui-dur-press`（0.10s）；到上下限、指针移出、取消或失焦即停，连发后的松手不额外跳步；等待与间隔全部从 `--ui-dur-*` 派生，不裸写毫秒数（取代 v4.4「不做长按连发」条款）；
+- **禁用态与键盘**：禁用按钮去浮起阴影、底改 `surface-muted`、补一圈 `line` 静态描边（不再只靠透明度）；补 `Home` / `End` 直达上下限与输入即时过滤非数字；`inputmode="numeric"` 弹数字键盘；
+- **上游借鉴与同步**：交互状态顺序与 a11y 纪律参考同作者 Vela UI `like-button` / `slider-range` / `pin-input`（MIT），不搬 `--v-*` 数值与色板；`index.html` 第 06 节与 `examples/example.html` 的 `initStepper` 同步，`DESIGN.md` 升 `4.5.0`，`references/{components,accessibility,checklists,android,upstream}.md`、`evals/cases.json` 第 24 条同步；
+- **质量门槛与 CI**：`constraints.json` 升 `4.5.0`，`gate.yml` 纳入 `check-constraints.mjs`、可选无障碍扫描与分支预览产物上传；`references/vela-ui-mapping.md` 沉淀 Vela UI → 柔卡令牌映射示例。
+
 ## v4.4（2027-01）· 核心数字步进器 + 质量门槛与工具链
 
 ### 核心数字步进器

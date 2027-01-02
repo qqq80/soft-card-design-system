@@ -4,7 +4,7 @@
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需换一组主色（或直接选一套官方预设），其余全部沿用。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [主题色预设](https://qqq80.github.io/soft-card-design-system/presets.html) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.4**（2027-01）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+- 当前版本：**v4.5**（2027-01）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
 - AI 代理入口：`SKILL.md`（可整仓作为 Agent Skill 加载）
 - 许可：MIT + NO CLAUDE（见文末）
 
@@ -170,7 +170,7 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 
 ## 版本历史
 
-各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.4 核心步进器 + 质量门槛与工具链 · v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
+各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.5 步进器交互打磨 · v4.4 核心步进器 + 质量门槛与工具链 · v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
 
 ## 参考与致谢
 

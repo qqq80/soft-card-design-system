@@ -5,7 +5,7 @@
 - **[Stringers](https://github.com/komako-workshop/stringers)**（MIT）：偏移动端原生与风格 / 流程 / 设计 Skill；
 - **[夏夏的 AI 灵感动效库](https://github.com/xiaxia-motion/xiaxia-motion-library)**（MIT）：**纯网页**（Canvas / SVG / React / WebGL）交互动效，与网页 + 安卓 WebView 形态直接匹配，不需要平台移植。
 - **[DawnUI](https://github.com/csuyincs-creator/dawnui)**（**PolyForm Noncommercial 1.0.0，非商业**）：纯 HTML / CSS / JS 的网页成品微交互库（387 个组件、单文件导出、Agent 检索），**仅作非商业项目与交互思路参考；商业项目不得复制其代码或派生**。
-- **[Vela UI](https://github.com/qqq80/vela-ui)**（**MIT，可商用，同作者自产上游**）：框架无关、令牌驱动的源码可拷动效组件库（47 组件 + 6 场景区块，纯 CSS + 零依赖 JS 核心，React / Vue 3 / Svelte 5 薄封装，兼容 shadcn registry 协议），并附带完整的门禁脚本（组件元数据 / 令牌合规 / 降级守卫 / 体积预算 / 预设对比度 / 区块隔离 / 跨框架交互 / 视觉回归）。**核心层只借组件结构、交互状态顺序与工程纪律，不搬 `--v-*` 令牌与电光青柠色板**；已按核心令牌重写的组件为 `.sc-theme-toggle` 与 `.sc-toast-stack`。
+- **[Vela UI](https://github.com/qqq80/vela-ui)**（**MIT，可商用，同作者自产上游**）：框架无关、令牌驱动的源码可拷动效组件库（47 组件 + 6 场景区块，纯 CSS + 零依赖 JS 核心，React / Vue 3 / Svelte 5 薄封装，兼容 shadcn registry 协议），并附带完整的门禁脚本（组件元数据 / 令牌合规 / 降级守卫 / 体积预算 / 预设对比度 / 区块隔离 / 跨框架交互 / 视觉回归）。**核心层只借组件结构、交互状态顺序与工程纪律，不搬 `--v-*` 令牌与电光青柠色板**；已按核心令牌重写的组件为 `.sc-theme-toggle` 与 `.sc-toast-stack`；v4.5 步进器的按压态、数值轻弹、禁用态非透明度表达与指针移出取消，参考其 `like-button` / `slider-range` / `pin-input` 的交互状态顺序与 a11y 纪律，数值与曲线仍落回 `--ui-*`。
 
 **轻量原则**：核心层不 vendor 上游资产，本文只保留入口、映射与边界；核心需要时现取现用，取回后换成 `--ui-*` 令牌与 `soft-card.css` 类，不整段搬运源码与素材。**v4.0 表现层唯一例外**：`expressive/vendor/` 原样收录白名单现成组件（DawnUI 8 个，隔离且仅非商业；夏夏 2 个 MIT），只在 `<html data-surface="expressive">` 下使用，核心 `tokens.css` / `soft-card.css` 不依赖该目录，收录清单与许可见 `expressive/vendor/README.md`、`THIRD-PARTY-NOTICES.md`。
 
