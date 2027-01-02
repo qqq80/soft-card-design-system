@@ -246,6 +246,71 @@
 .sc-input::placeholder { color: var(--ui-ink-3); }
 .sc-input:focus-visible { outline: 2px solid var(--ui-primary-2); outline-offset: 2px; }
 
+/* ---------- 数字步进器 ---------- */
+.sc-stepper {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--ui-space-4);
+  height: 48px;
+  padding: var(--ui-space-4);
+  background: var(--ui-surface-muted);
+  border-radius: var(--ui-radius-full);
+}
+.sc-step-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-surface);
+  color: var(--ui-primary-strong);
+  box-shadow: var(--ui-shadow-sm);
+  cursor: pointer;
+  transition: transform var(--ui-dur-slow) var(--ui-ease-spring), opacity var(--ui-dur-fast) var(--ui-ease-standard);
+}
+.sc-step-btn::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; }
+.sc-step-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.sc-step-btn:active { transform: scale(.95); transition: transform var(--ui-dur-press) var(--ui-ease-standard); }
+.sc-step-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+.sc-step-input {
+  width: 48px;
+  height: 40px;
+  padding: 0 var(--ui-space-4);
+  border: 0;
+  border-radius: var(--ui-radius-full);
+  background: transparent;
+  color: var(--ui-ink);
+  font-family: inherit;
+  font-size: var(--ui-fs-body);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* 数字输入都去掉浏览器自带的 spinner；数字调节走 .sc-stepper 或键盘 ↑↓ */
+.sc-input[type="number"],
+.sc-step-input { -moz-appearance: textfield; appearance: textfield; }
+.sc-input[type="number"]::-webkit-outer-spin-button,
+.sc-input[type="number"]::-webkit-inner-spin-button,
+.sc-step-input::-webkit-outer-spin-button,
+.sc-step-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sc-step-input:disabled { opacity: .45; cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+
 /* ---------- 列表 / 二级页头 ---------- */
 .sc-list {
   width: 100%;

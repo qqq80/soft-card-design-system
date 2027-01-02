@@ -4,7 +4,7 @@
 不绑定业务，适用于 **网页（Web、PWA、移动端 H5）与安卓（WebView 壳、Compose 原生）**；两端共用同一套令牌与组件外观，只按平台分化交互。换项目时只需换一组主色（或直接选一套官方预设），其余全部沿用。
 
 - 在线预览：[核心规范](https://qqq80.github.io/soft-card-design-system/) · [主题色预设](https://qqq80.github.io/soft-card-design-system/presets.html) · [表现层展台](https://qqq80.github.io/soft-card-design-system/showcase.html)
-- 当前版本：**v4.3**（2027-01）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+- 当前版本：**v4.4**（2027-01）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
 - AI 代理入口：`SKILL.md`（可整仓作为 Agent Skill 加载）
 - 许可：MIT + NO CLAUDE（见文末）
 
@@ -58,15 +58,15 @@ node scripts/apply-preset.mjs --reset         # 恢复默认雾靛蓝
 | `AGENTS.md` | 仓库导航与改动约定（给编码代理与维护者） |
 | `index.html` | 规范说明页（单文件、零依赖）。13 章：原则 / 色彩 / 字体 / 尺度 / 布局 / 组件 / 动效 / 主题与无障碍 / 正误 / 落地 / 评审 / 网页与安卓 / 表现层 |
 | `tokens.css` | 核心设计令牌（**唯一数值来源**）：浅色 / 深色 / 大字共 74 条 `--ui-*` 变量，可直接复制进项目 |
-| `soft-card.css` | 核心组件样式表（`.sc` 作用域）：卡片、按钮、标签、横幅、开关、输入、弹层、底栏等，全部走 `var(--ui-*)` |
+| `soft-card.css` | 核心组件样式表（`.sc` 作用域）：卡片、按钮、标签、横幅、开关、输入、步进器、弹层、底栏等，全部走 `var(--ui-*)` |
 | `expressive-tokens.css` / `expressive.css` | 表现层令牌（`--ex-*`）与舞台版式（`.sx-*`），仅 `data-surface="expressive"` 生效，不覆盖 `--ui-*` |
 | `expressive/vendor/` | 表现层现成组件（核心不依赖）：DawnUI 8 个（**仅非商业**）、夏夏 2 个（MIT），保留各自许可 |
 | `android/DSTheme.kt` | 安卓核心令牌映射（Compose），与 `tokens.css` 一一对应；`DSExpress.kt` 为表现层映射 |
-| `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板 |
+| `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的落地样板，含主题 / 大字切换、弹层与步进器交互（`initStepper`） |
 | `THIRD-PARTY-NOTICES.md` | 第三方许可告知 |
 | `references/` | 13 篇分册：令牌、组件、布局、动效、无障碍、平台差异、安卓、表现层、提示词、上游取用、评审、构建、审计、清单 |
 | `scripts/*.mjs` | 校验与工具（见下方「自检命令」）；`scripts/*.test.mjs` 为配套自测 |
-| `evals/cases.json` | 20 条中文评审 / 新建 / 审计 / 安卓等用例（含期望与禁止项） |
+| `evals/cases.json` | 24 条中文评审 / 新建 / 审计 / 安卓 / 步进器等用例（含期望与禁止项） |
 
 ## 快速开始
 
@@ -119,7 +119,7 @@ node scripts/apply-preset.mjs --reset         # 恢复默认雾靛蓝
 - 颜色一律走 `var(--ui-*)`，不写死色值；深色主题只替换令牌，不为深色单独写样式。
 - 强调色只有一个（主色）；金色只用于荣誉/提示，暖色只用于警示与错误。
 - 卡片不描边、不重投影；用留白和 28 圆角分组，卡片间距 12px。
-- 圆角只有四档：12 / 16 / 28 / 999；间距走 4px 网格。
+- 圆角只有四档：12 / 16 / 28 / 999（按钮、分段、开关、步进器走 999，输入走 16，横幅与底部弹层顶角走 28）；间距走 4px 网格。
 - 动效只解释因果：只用 `transform` / `opacity` 与 3 条曲线、5 档时长；过冲只限 `spring` 且峰值 6.5%；45ms 错峰只作延迟间隔；全部可被 `prefers-reduced-motion` 关闭。
 - 组件与示例页不写死圆角、字号、间距、颜色、时长、曲线与 `z-index`，一律走 `var(--ui-*)`；不裸写 `ease` / `linear`；由 `check-css.mjs` 拦截。
 - 底栏常驻，不因滚动收缩、隐藏或改变高度。
@@ -154,17 +154,17 @@ npx @google/design.md lint DESIGN-EXPRESSIVE.md # 表现层子规范校验（0 e
 
 `main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不想频繁发版，就把改动留在分支上**；攒够一版、全量校验通过，再推 `main` 发版。
 
-1. 开分支：先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.3`（一版一条）。
-2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.3`），可当远端备份；推分支不影响线上。
+1. 开分支：先 `git fetch origin main:main` 同步本地 `main`，再 `git switch -c feat/v4.4`（一版一条）。
+2. 开发中：在分支上随时 commit / push（`git push -u origin feat/v4.4`），可当远端备份；推分支不影响线上。
 3. 发版前：跑完上面的全部自检命令（含两个 Google lint），全绿。
 4. 发布：`git push origin HEAD:main` 快进，或开 PR 合并；**不要强推 `main`**。推送后 1–2 分钟 Pages 自动重建上线。
-5. 收尾：`git tag v4.3 && git push origin v4.3`；分支可留可删。
+5. 收尾：`git tag v4.4 && git push origin v4.4`；分支可留可删。
 
 完整规则（给 AI 代理与维护者）见 `AGENTS.md › 分支与发布`。
 
 ## 版本历史
 
-各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
+各版本改动明细见 [CHANGELOG.md](CHANGELOG.md)：v4.4 核心步进器 · v4.3 主题色预设与烘焙脚本 · v4.2 雾靛蓝主色 + 启动图标规范 · v4.1 核心组件 + Vela UI 上游 · v4.0 表现层双轨 · v3.x 动效收敛 / 上游取用 / 分支规则 · v2.0 网页 + 安卓双端 · v1.1 技能化改造。
 
 ## 参考与致谢
 

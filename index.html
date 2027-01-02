@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通用设计规范 · 柔和卡片风格 v4.3</title>
+<title>通用设计规范 · 柔和卡片风格 v4.4</title>
 <style>
 /* ============================================================
    通用设计系统令牌 · 单一来源
@@ -290,6 +290,15 @@ body{
 .badge.gold{background:color-mix(in srgb,var(--ui-gold) 16%,var(--ui-surface));color:var(--ui-gold-ink)}
 .badge.warn{background:color-mix(in srgb,var(--ui-warn) 14%,var(--ui-surface));color:var(--ui-warn-ink)}
 .input-demo{width:100%;max-width:300px;background:var(--ui-surface-muted);border-radius:var(--ui-radius-md);padding:var(--ui-space-12) var(--ui-space-16);font-size:var(--ui-fs-sm);color:var(--ui-ink-3);text-align:left}
+.stepper{display:inline-flex;align-items:center;gap:var(--ui-space-4);height:48px;padding:var(--ui-space-4);background:var(--ui-surface-muted);border-radius:var(--ui-radius-full)}
+.step-btn{position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--ui-surface);color:var(--ui-primary-strong);box-shadow:var(--ui-shadow-sm);cursor:pointer;transition:transform var(--ui-dur-slow) var(--ui-ease-spring),opacity var(--ui-dur-fast) var(--ui-ease-standard)}
+.step-btn::before{content:"";position:absolute;inset:-2px;border-radius:inherit}
+.step-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step-btn:active{transform:scale(.95);transition:transform var(--ui-dur-press) var(--ui-ease-standard)}
+.step-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.step-input{width:48px;height:40px;padding:0 var(--ui-space-4);border:0;border-radius:var(--ui-radius-full);background:transparent;color:var(--ui-ink);font-family:inherit;font-size:var(--ui-fs-body);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.step-input::-webkit-outer-spin-button,.step-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step-input:disabled{opacity:.45;cursor:not-allowed}
 .banner{border-radius:var(--ui-radius-lg);background:var(--ui-primary-soft);padding:var(--ui-space-12) var(--ui-space-16);font-size:var(--ui-fs-sm);color:var(--ui-primary-strong);display:flex;align-items:center;gap:var(--ui-space-8);width:100%;max-width:320px;line-height:1.5}
 .banner button{flex:none;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;color:var(--ui-primary-strong);background:var(--ui-surface);border-radius:999px;padding:7px 12px}
 
@@ -394,7 +403,7 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
 <div class="topbar">
   <span class="dot"></span>
   <span class="brand">柔和卡片 · 通用设计规范</span>
-  <span class="ver">v4.3</span>
+  <span class="ver">v4.4</span>
   <nav>
     <a href="#principle">原则</a>
     <a href="#color">色彩</a>
@@ -689,7 +698,7 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
       </div>
 
       <div class="card">
-        <div class="sub-h" style="margin-top:0">分段 · 开关 · 输入</div>
+        <div class="sub-h" style="margin-top:0">分段 · 开关 · 输入 · 步进器</div>
         <div class="stage" style="border-radius:22px">
           <div class="seg" id="demoSeg">
             <button class="active">日</button><button>周</button><button>月</button>
@@ -701,11 +710,17 @@ html[data-motion="reduce"] *{animation:none!important;transition:none!important}
           <div class="input-demo">
             <span>写一点备注…</span>
           </div>
+          <div class="stepper" id="demoStepper" role="group" aria-label="生成数量" data-min="1" data-max="20" data-step="1">
+            <button class="step-btn" type="button" data-dir="-1" aria-label="减少数量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <input class="step-input" type="text" inputmode="numeric" pattern="[0-9]*" role="spinbutton" aria-label="生成数量" aria-valuemin="1" aria-valuemax="20" aria-valuenow="5" value="5">
+            <button class="step-btn" type="button" data-dir="1" aria-label="增加数量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
         </div>
         <dl class="kv" style="margin-top:14px">
           <dt>分段控件</dt><dd>浅底胶囊槽 padding 4，选中项白底 + primary-strong 字 + 微影</dd>
           <dt>开关</dt><dd>42 × 24 轨道，18 圆滑块，开 = primary 底；滑块 0.40s 弹性位移；透明热区 48×48</dd>
           <dt>输入框</dt><dd>无边框，浅底 16 圆角、内边距 12 16、13px；聚焦时 2px primary-2 光环</dd>
+          <dt>步进器</dt><dd>48 高胶囊槽 + 两个 40 圆按钮（透明热区 44）夹 48 宽数字；数字 15 / 700 等宽居中；到上下限按钮禁用，输入越界自动夹紧</dd>
         </dl>
       </div>
 
@@ -1168,7 +1183,7 @@ node scripts/audit.mjs 页面</pre>
   </section>
 
   <footer>
-    <b>柔和卡片 · 通用设计规范 v4.3</b>
+    <b>柔和卡片 · 通用设计规范 v4.4</b>
     <span>可自由用于你的所有项目</span>
     <span style="margin-left:auto">单文件 · 零依赖 · 深色与主色可换</span>
   </footer>
@@ -1313,6 +1328,41 @@ node scripts/audit.mjs 页面</pre>
   bind('demoToastInfo','info','已加入待办','可在「今日」中查看');
   bind('demoToastSuccess','success','同步完成','3 条记录已更新');
   bind('demoToastError','error','未能保存','请检查网络后重试');
+
+  // 步进器：按钮 / 键盘 / 直接输入，失焦或回车提交并夹紧到 [min, max]
+  function initStepper(root){
+    if(!root)return;
+    var input=root.querySelector('.step-input'),minus=root.querySelector('[data-dir="-1"]'),plus=root.querySelector('[data-dir="1"]');
+    var min=root.dataset.min!==undefined?Number(root.dataset.min):-Infinity,
+        max=root.dataset.max!==undefined?Number(root.dataset.max):Infinity,
+        step=root.dataset.step?Number(root.dataset.step):1,
+        value=Number(input.value)||0;
+    if(isFinite(min))input.setAttribute('aria-valuemin',String(min));
+    if(isFinite(max))input.setAttribute('aria-valuemax',String(max));
+    function clamp(n){return Math.min(max,Math.max(min,n))}
+    function render(next){
+      value=clamp(next);input.value=String(value);
+      input.setAttribute('aria-valuenow',String(value));
+      minus.disabled=value<=min;plus.disabled=value>=max;
+    }
+    function commit(){
+      var raw=String(input.value).trim(),n=raw===''?value:Number(raw);
+      render(isFinite(n)?n:value);
+    }
+    minus.onclick=function(){render(value-step)};
+    plus.onclick=function(){render(value+step)};
+    input.addEventListener('keydown',function(e){
+      if(e.key==='ArrowUp'){e.preventDefault();render(value+step)}
+      else if(e.key==='ArrowDown'){e.preventDefault();render(value-step)}
+      else if(e.key==='PageUp'){e.preventDefault();render(value+step*10)}
+      else if(e.key==='PageDown'){e.preventDefault();render(value-step*10)}
+      else if(e.key==='Enter'){commit();input.select()}
+    });
+    input.addEventListener('focus',function(){input.select()});
+    input.addEventListener('blur',commit);
+    render(value);
+  }
+  initStepper(document.getElementById('demoStepper'));
 
   // 错峰入场重播
   var rp=document.getElementById('replayRise'),box=document.getElementById('riseBox');

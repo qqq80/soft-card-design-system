@@ -1,6 +1,6 @@
 ---
 name: soft-card-design
-description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）；v4.3 强调色不再圈死：入库 7 套官方主题色预设（presets/*.css）与烘焙脚本 apply-preset.mjs，项目按气质选色。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、主题色、换主题、选配色、启动图标、app 图标、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子。
+description: 柔和卡片（Soft Card）通用界面设计规范与评审技能，覆盖网页（Web / PWA / H5）与安卓（WebView 壳 / Compose）。用于评审、审查、改进、新建或审计界面：浅灰底 + 纯白大圆角卡片 + 单一强调色 + 毛玻璃悬浮胶囊。覆盖设计原则、色彩与对比度、字阶、间距圆角阴影、布局导航、组件规格、动效、深色模式、大字模式、无障碍、网页与安卓平台差异与安卓壳集成；v4.0 起含显式开启的表现层（Expressive Tier）：演示 / 汇报 / 落地页 / 高光时刻的炫酷舞台与现成上游组件（DawnUI 非商业、夏夏 MIT、Stringers 弹簧）；v4.1 补入核心组件 `.sc-theme-toggle` / `.sc-toast-stack`、JS 计时跟令牌与减弱动态双保险；v4.2 主色换为雾靛蓝并新增「应用启动图标」规范（浅底 + 主色图形，禁止主色满铺当图标底）；v4.3 强调色不再圈死：入库 7 套官方主题色预设（presets/*.css）与烘焙脚本 apply-preset.mjs，项目按气质选色。触发词：设计规范、评审这个界面、UI 审查、设计 review、改得统一一点、新建页面、做个落地页、深色模式、大字模式、换主色、主题色、换主题、选配色、启动图标、app 图标、检查 CSS、design review、audit CSS、soft card、表现层、炫酷、炫酷层、演示页、汇报页、showcase、有因果的动效、安卓、WebView、安卓壳、返回键、Compose、dsBack、找现成动效、找风格参考、上游取用、stringers、夏夏动效库、dawnui、vela-ui、不造轮子、步进器、数字输入、number spinner。
 ---
 
 # Soft Card Design
@@ -29,7 +29,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | 路径 | 内容 |
 |---|---|
 | `tokens.css` | **唯一数值来源**：浅色 / 深色 / 大字三套令牌，74 个 `--ui-*` 变量（含遮罩、3 条曲线、5 档时长、七档层级） |
-| `soft-card.css` | 组件实现（`.sc` 作用域）：按钮、标签、徽标、横幅、分段、开关、输入、列表、二级页头、弹层、底栏、顶栏胶囊 |
+| `soft-card.css` | 组件实现（`.sc` 作用域）：按钮、标签、徽标、横幅、分段、开关、输入、步进器、列表、二级页头、弹层、底栏、顶栏胶囊 |
 | `DESIGN.md` | Google DESIGN.md（alpha）兼容入口：YAML 令牌 + 固定章节，可 `npx @google/design.md lint` / `export` |
 | `DESIGN-EXPRESSIVE.md` | 表现层子规范（Google DESIGN.md 兼容，lint 0 error）：舞台 / 五时长三曲线 / 现成组件清单 / 配方 / 许可边界 |
 | `expressive-tokens.css` | 表现层令牌（`--ex-*`，仅 `[data-surface="expressive"]` 生效）：5 时长 + 错峰 70ms + 3 曲线 + 舞台 / 光感 / 展示字号 |
@@ -65,7 +65,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 | `scripts/check-refs.mjs` | 校验文档路径与 `references/<文件>.md › 标题` 式引用 |
 | `scripts/check-expressive.mjs` | 校验表现层（8 项）：`--ex-*` 令牌、与核心隔离、字面量、作用域与减弱动态、showcase、DawnUI / 夏夏许可、`DSExpress.kt` 映射、文档入口 |
 | `scripts/audit.mjs` | 对外部 CSS / HTML 做启发式审计（写死颜色、小字号、减弱动态等） |
-| `evals/cases.json` | 20 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层用例，各带期望与禁止项，供人工对比答案 |
+| `evals/cases.json` | 24 条中文评审 / 新建 / 审计 / 改进 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器用例，各带期望与禁止项，供人工对比答案 |
 
 ## 使用规则
 
@@ -78,6 +78,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 - **规范没覆盖的**：明确说「规范未覆盖，以下是建议」，并说明它会成为新的建议项，不冒充条款。
 - **不做的范围**：不改用户业务逻辑、存储结构、数据流；只改视觉、交互与无障碍层。不整站重写——在现有代码上做最小可行修改。
 - **交付即验证**：改完要跑对应脚本（见下）并检查六种组合（浅 / 深 × 标准 / 大字 × 320px）；安卓页面另查返回键逐层返回（全部叠层 + 一级首页才退出）与安全区，改版重写页面后必须重跑 `check-backkey.mjs`，接口名与叠层登记不能丢。
+- **数字输入与步进器**：数量 / 范围等小整数微调统一用核心 `.sc-stepper`（`role="group"` + 输入 `role="spinbutton"` + `aria-valuenow`，到 min/max 禁用对应按钮，失焦 / 回车夹紧）；原生数字输入隐藏 spinner，不把原生 number 箭头当步进器，也不自拼加减按钮。
 - **本仓库改动走分支**：改本仓库时先在 `feat/*` 分支提交与推送，不直接改 `main`；攒够一版、全部校验通过后再合入 `main` 发版（Pages 从 `main` 构建）；`main` 只快进、不强推，发版打 tag（详见 `AGENTS.md › 分支与发布`）。
 
 ## 硬红线（不做风格例外）
@@ -95,6 +96,7 @@ description: 柔和卡片（Soft Card）通用界面设计规范与评审技能�
 11. 把 `--ex-*` 写进核心 `tokens.css` / `soft-card.css`，或让 `expressive.css` 覆盖 `--ui-*`、写死颜色 / 圆角 / 字号 / 时长 / 曲线（`check-expressive.mjs` 会拦截）。
 12. 表现层自造复杂微交互而不取现成组件；把 DawnUI 代码复制进核心、MITNC 目录或商业交付；删除 DawnUI 的 `Required Notice` / `LICENSE.md` 或夏夏的 `LICENSE.txt`；在表现层做无限循环装饰或编造数据动效。
 13. 改了 `expressive-tokens.css` 却不同步 `android/DSExpress.kt` / `showcase.html`，导致 `check-expressive` 失败。
+14. 数字输入露出原生 number spinner、用原生箭头或自拼按钮代替 `.sc-stepper`，或步进器不夹紧 / 不禁用边界按钮 / 不隐藏原生 spinner。
 
 ## 常用命令
 

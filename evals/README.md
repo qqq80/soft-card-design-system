@@ -1,6 +1,6 @@
 # Evals —— 评审与新建用例
 
-`cases.json` 有 23 条中文用例（`version: 8`），覆盖评审（review）、新建（build）、审计（audit）、改进（improve）四种模式，其中 2 条针对安卓 WebView 壳（返回键、字体缩放与深色），第 13 条为 v3.0 动效收敛与字面量拦截用例（3 条曲线带出处、5 档时长、过冲 ≤6.5%、组件必须走令牌），第 14 条为 v3.2 上游取用（不造轮子：先查 `references/upstream.md` 取现成、只抽参数映射、资产不入库），第 15 条为 v3.5 网页动效上游（夏夏动效库：只借交互状态与节奏，不搬逐帧画布 / ZIP / 炫技效果），第 16 条为 DawnUI 非商业许可边界（PolyForm Noncommercial 1.0.0：只借思路、不复制代码、商业项目需授权）。第 17–20 条为 v4.0 表现层（Expressive Tier）：分别覆盖显式启用与现成组件选型（build）、不手搓微交互（review）、DawnUI 商业交付隔离（review）与减弱动态 / 滚动降级 / 时长字面量（review）。第 21–23 条为 v4.1：Vela UI 上游与 `.sc-theme-toggle` / `.sc-toast-stack` 核心层重写（build）、WebView JS 计时跟令牌与 rAF 时钟分叉（audit）、减弱动态双保险与 `data-motion="reduce"` kill-switch（review）。每条带 `expect`（好答案应包含的要点）与 `avoid`（出现即扣分的做法）。
+`cases.json` 有 24 条中文用例（`version: 9`），覆盖评审（review）、新建（build）、审计（audit）、改进（improve）四种模式，其中 2 条针对安卓 WebView 壳（返回键、字体缩放与深色），第 13 条为 v3.0 动效收敛与字面量拦截用例（3 条曲线带出处、5 档时长、过冲 ≤6.5%、组件必须走令牌），第 14 条为 v3.2 上游取用（不造轮子：先查 `references/upstream.md` 取现成、只抽参数映射、资产不入库），第 15 条为 v3.5 网页动效上游（夏夏动效库：只借交互状态与节奏，不搬逐帧画布 / ZIP / 炫技效果），第 16 条为 DawnUI 非商业许可边界（PolyForm Noncommercial 1.0.0：只借思路、不复制代码、商业项目需授权）。第 17–20 条为 v4.0 表现层（Expressive Tier）：分别覆盖显式启用与现成组件选型（build）、不手搓微交互（review）、DawnUI 商业交付隔离（review）与减弱动态 / 滚动降级 / 时长字面量（review）。第 21–23 条为 v4.1：Vela UI 上游与 `.sc-theme-toggle` / `.sc-toast-stack` 核心层重写（build）、WebView JS 计时跟令牌与 rAF 时钟分叉（audit）、减弱动态双保险与 `data-motion="reduce"` kill-switch（review）。第 24 条为 v4.4 核心步进器：覆盖 `.sc-stepper` 结构、隐藏原生 number spinner、边界禁用与输入夹紧、`role="spinbutton"` 语义与令牌化。每条带 `expect`（好答案应包含的要点）与 `avoid`（出现即扣分的做法）。
 
 ## 怎么用
 
@@ -19,7 +19,7 @@
 
 ## 什么算通过
 
-- 23 条里至少 20 条不带 `avoid` 命中，且全部评审用例给出对比度计算与引用。
+- 24 条里至少 21 条不带 `avoid` 命中，且全部评审用例给出对比度计算与引用。
 - 新建用例产出的代码 `audit.mjs` 无 P0，且没有写死颜色。
 
 ## 自动化的部分

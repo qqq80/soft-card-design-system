@@ -116,8 +116,8 @@
     </section>
 
     <section class="sc-card">
-      <b>分段 · 开关 · 输入</b>
-      <p>轻量切换用胶囊分段，二态用开关</p>
+      <b>分段 · 开关 · 输入 · 步进器</b>
+      <p>轻量切换用胶囊分段，二态用开关，数量用步进器</p>
       <div class="demo-stack" style="margin-top:var(--ui-space-12)">
         <div class="sc-seg" id="seg" role="tablist" aria-label="时间范围">
           <button class="active" type="button" role="tab" aria-selected="true">日</button>
@@ -129,6 +129,17 @@
           <button class="sc-switch" id="sw" type="button" role="switch" aria-checked="false" aria-label="开启提醒"></button>
         </div>
         <input class="sc-input" type="text" placeholder="写一点备注…" aria-label="备注">
+        <div class="demo-row" style="justify-content:space-between">
+          <span style="font-size:var(--ui-fs-sm);font-weight:600">生成数量</span>
+          <div class="sc-stepper" id="stepper" role="group" aria-label="生成数量" data-min="1" data-max="20" data-step="1">
+            <button class="sc-step-btn" type="button" data-dir="-1" aria-label="减少数量">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <input class="sc-step-input" type="text" inputmode="numeric" pattern="[0-9]*" role="spinbutton" aria-label="生成数量" aria-valuemin="1" aria-valuemax="20" aria-valuenow="5" value="5">
+            <button class="sc-step-btn" type="button" data-dir="1" aria-label="增加数量">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
       </div>
     </section>
 
@@ -294,6 +305,46 @@
     var on = sw.getAttribute('aria-checked') === 'true';
     sw.setAttribute('aria-checked', on ? 'false' : 'true');
   });
+
+  // 步进器：按钮 / 键盘 / 直接输入；失焦或回车提交并夹紧到 [min, max]
+  function initStepper(root) {
+    if (!root) return;
+    var input = root.querySelector('.sc-step-input');
+    var minus = root.querySelector('[data-dir="-1"]');
+    var plus = root.querySelector('[data-dir="1"]');
+    var min = root.dataset.min !== undefined ? Number(root.dataset.min) : -Infinity;
+    var max = root.dataset.max !== undefined ? Number(root.dataset.max) : Infinity;
+    var step = root.dataset.step ? Number(root.dataset.step) : 1;
+    var value = Number(input.value) || 0;
+    if (isFinite(min)) input.setAttribute('aria-valuemin', String(min));
+    if (isFinite(max)) input.setAttribute('aria-valuemax', String(max));
+    function clamp(n) { return Math.min(max, Math.max(min, n)); }
+    function render(next) {
+      value = clamp(next);
+      input.value = String(value);
+      input.setAttribute('aria-valuenow', String(value));
+      minus.disabled = value <= min;
+      plus.disabled = value >= max;
+    }
+    function commit() {
+      var raw = String(input.value).trim();
+      var n = raw === '' ? value : Number(raw);
+      render(isFinite(n) ? n : value);
+    }
+    minus.addEventListener('click', function () { render(value - step); });
+    plus.addEventListener('click', function () { render(value + step); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp') { e.preventDefault(); render(value + step); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); render(value - step); }
+      else if (e.key === 'PageUp') { e.preventDefault(); render(value + step * 10); }
+      else if (e.key === 'PageDown') { e.preventDefault(); render(value - step * 10); }
+      else if (e.key === 'Enter') { commit(); input.select(); }
+    });
+    input.addEventListener('focus', function () { input.select(); });
+    input.addEventListener('blur', commit);
+    render(value);
+  }
+  initStepper(document.getElementById('stepper'));
 
   // 弹层
   var scrim = document.getElementById('scrim');

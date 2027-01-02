@@ -32,10 +32,10 @@
 
 - 所有可点元素热区 ≥ 44×44（`--ui-tap-min`）；视觉小件（图标按钮、标签）用 padding 或伪元素扩大热区。
 - 相邻可点目标之间 ≥ 8px。
-- 键盘可到达每个交互元素，顺序与视觉一致；原生 `button` / `a` 优先，自定义控件补 `role`、`tabindex`、`aria-*` 与 Enter / 空格处理。
+- 键盘可到达每个交互元素，顺序与视觉一致；原生 `button` / `a` 优先，自定义控件补 `role`、`tabindex`、`aria-*` 与 Enter / 空格处理。步进器支持 `↑` / `↓` ±步长、`PageUp` / `PageDown` ±10 步长，`Enter` 提交。
 - `:focus-visible` 用 `2px solid var(--ui-focus)`、`outline-offset: 2px`；不用 `outline: none` 除非有等效替代。
 - 弹层 / 弹窗：打开时焦点移入，`Esc` 关闭，关闭后焦点回到触发按钮；背景不可聚焦（`inert` 或 `aria-hidden`）。
-- 底栏页签 `aria-current="page"`；开关 `role="switch"` + `aria-checked`；分段 `role="tablist"` + `aria-selected`。
+- 底栏页签 `aria-current="page"`；开关 `role="switch"` + `aria-checked`；分段 `role="tablist"` + `aria-selected`；步进器容器 `role="group"` + `aria-label`，输入 `role="spinbutton"` + `aria-valuemin` / `aria-valuemax` / `aria-valuenow`（随值同步），加减按钮各有 `aria-label`、图标 `aria-hidden="true"`。
 
 ## 语义与状态
 

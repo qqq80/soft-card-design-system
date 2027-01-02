@@ -19,7 +19,7 @@
 1. 只使用语义令牌 var(--ui-*) 与 .sc-* 组件类；不写任何 hex / rgb / hsl，不新造颜色、间距、圆角、曲线。
 2. 视觉基因：浅灰底 --ui-bg + 纯白 28 圆角卡片 --ui-surface + 单一主色（图形 --ui-primary / 文字与主按钮 --ui-primary-strong / 浅底 --ui-primary-soft）+ 悬浮胶囊底栏。主色只有一组，不同时用第二个强调色。
 3. 页面骨架：.sc.sc-page > .sc-wrap > .sc-head（大标题 38px/800 + 副标 13px ink-3）+ 多张 .sc-card（卡片间距 12，内边距 16 20，无描边，shadow-card）。底栏 .sc-tabbar 高 64、胶囊圆角、宽同内容列，3–5 个页签，常驻不收缩。
-4. 一屏只有一个 .sc-btn-primary；次要动作用 .sc-btn-ghost，删除/清除用 .sc-btn-warn；可点区域 ≥ 44×44。
+4. 一屏只有一个 .sc-btn-primary；次要动作用 .sc-btn-ghost，删除/清除用 .sc-btn-warn；可点区域 ≥ 44×44。数量 / 数字微调统一用 .sc-stepper（到 min/max 禁用对应按钮、失焦夹紧、aria-valuenow 同步）；不把原生 number spinner 当步进器，原生数字输入隐藏 spinner。
 5. 字号只用规定字阶（38 / 28 / 23 / 17 / 15 / 13 / 12；底栏标签 11 例外），最小 12px（仅底栏标签 11）；数字加 font-variant-numeric: tabular-nums；长文本单行省略或换行，不撑破卡片。
 6. 间距只用 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40（4px 网格）；圆角只用 12 / 16 / 28 / 999（圆形 50%）。
 7. 动效只用 transform 与 opacity：时长取 var(--ui-dur-press / fast / base / slow / enter)，曲线取 var(--ui-ease-standard / emphasized / spring)；禁止动画 width / height / top / left / margin / padding；禁止循环装饰动画；必须包含 prefers-reduced-motion: reduce 降级（关闭位移、回弹与错峰）。
@@ -100,5 +100,7 @@
 | 安卓页面没写 `window.dsBack` | 按 `references/android.md › 返回键约定` 补三态判断 |
 | 用 `setForceDark` 让深色变正常 | 关掉强制反色；页面用 `data-theme` 或 `prefers-color-scheme` 跟随 |
 | 大字模式把整页放大、圆角间距跟着变 | 只放大 `--ui-fs-*`（`html[data-bigfont]`），圆角、间距、底栏高度不变 |
+| 步进器用原生 number 上下箭头，或自拼 32px 文字按钮 | 改用 `.sc-stepper`（`.sc-step-btn` 40 圆按钮 + `.sc-step-input` 15/700 等宽数字），并隐藏原生 spinner |
+| 步进器到上下限还能点、输入 999 不夹紧 | 到 min/max 禁用对应按钮；失焦 / 回车夹紧并同步 `aria-valuenow`；参考 `examples/example.html` 的 `initStepper` |
 | 为了「炫酷」手写 Canvas / 粒子或改核心曲线 | 改用表现层：`data-surface="expressive"` + `expressive/vendor/` 现成组件 + `--ex-*` 令牌；核心层不动 |
 | 商业交付仍保留 `expressive/vendor/dawnui/` | 删除该目录并移除 `showcase.html` 对应 iframe，或取得作者授权；保留夏夏 MIT 组件与 `LICENSE.txt` |

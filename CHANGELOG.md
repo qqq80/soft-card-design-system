@@ -1,3 +1,10 @@
+## v4.4（2027-01）· 核心数字步进器
+
+- **新增 `.sc-stepper`**：48 高胶囊槽（`surface-muted`、内边距 4、间隙 4）+ 两个 `.sc-step-btn`（40×40 圆形、`surface` 底 + `primary-strong` 线性图标、`shadow-sm`、`::before` 透明热区补到 44）+ `.sc-step-input`（48×40、15px / 700 等宽数字居中）；按压 `scale(.95)` 0.10s standard、松手 0.40s spring 回弹，不新增令牌，全部复用 `--ui-*`；
+- **隐藏原生 number spinner**：`.sc-input[type="number"]` 与 `.sc-step-input` 统一 `appearance: textfield` + 隐藏 `::-webkit-inner/outer-spin-button`；不再用浏览器默认上下箭头或自拼加减按钮当步进器；
+- **交互与无障碍**：`role="group"` + 输入 `role="spinbutton"` 与 `aria-valuemin/max/now`（随值同步），按钮各带 `aria-label`；支持 ↑↓ ±step、PageUp/PageDown ±10 step、直接输入与失焦 / 回车夹紧到 `[min, max]`，到上下限对应按钮 `disabled`；不做长按连发；
+- **示例、文档与用例**：`index.html` 第 06 节与 `examples/example.html` 加入可交互步进器（`initStepper`）；`DESIGN.md` 升 `4.4.0`（新增 `stepper` YAML 组件与 Do / Don't），`references/components.md`、`accessibility.md`、`checklists.md`、`prompts.md`、`build.md`、`review.md`、README / SKILL / AGENTS 同步；`evals/cases.json` 23 → 24 条（`version: 9`）；核心只做增量，不改表现层与主题预设。
+
 # 更新日志
 
 完整版本记录。日常改动走分支，攒够一版合入 `main` 并打 tag 发版（规则见 `AGENTS.md › 分支与发布`）。

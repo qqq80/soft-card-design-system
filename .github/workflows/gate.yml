@@ -1,0 +1,31 @@
+name: Design System Gate
+
+on:
+  push:
+    branches: ["feat/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run design system checks
+        run: |
+          node scripts/contrast.mjs
+          node scripts/check-tokens.mjs
+          node scripts/check-android.mjs
+          node scripts/check-css.mjs
+          node scripts/check-presets.mjs
+          node scripts/check-expressive.mjs
+          node scripts/check-refs.mjs
+          node --test scripts/*.test.mjs
+      - name: Google DESIGN.md lint
+        run: |
+          npx -y @google/design.md lint DESIGN.md
+          npx -y @google/design.md lint DESIGN-EXPRESSIVE.md
