@@ -4,6 +4,7 @@
  *
  * 用法：
  *   node scripts/check-a11y.mjs                  # 与 a11y-baseline.json 对比，只报新增违规
+ *   CHROMIUM_PATH=/usr/bin/chromium node scripts/check-a11y.mjs   # 复用系统 Chromium，无需下载浏览器
  *   node scripts/check-a11y.mjs --update-baseline
  *   node scripts/check-a11y.mjs --json
  *
@@ -91,7 +92,10 @@ async function main() {
   }
 
   const { server, port } = await serve();
-  const browser = await chromium.launch({ args: ['--no-sandbox'] });
+  const browser = await chromium.launch({
+    args: ['--no-sandbox'],
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+  });
   const violations = [];
   try {
     for (const rel of PAGES) {

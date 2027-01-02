@@ -30,7 +30,7 @@
 | `android/DSExpress.kt` | 表现层安卓映射：`DSExpressMotion` + `DSExpressSpring`（Stringers 弹簧参数） |
 | `examples/example.html` | 只引 `tokens.css` + `soft-card.css` 的核心样板页 |
 | `constraints.json` | 可校验质量门槛（对比度 / 字号 / 触控 / 圆角 / 时长 / 图标占比）；门槛数值只改这里，并跑 `check-constraints.mjs` |
-| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`）、踩坑录（`pitfalls.md`） |
+| `references/` | 令牌、组件、布局、动效、无障碍、平台差异（`platforms.md`）、安卓（`android.md`）、表现层（`expressive.md`）、提示词（`prompts.md`）、评审协议、新建步骤、代码审计、清单、上游取用（`upstream.md`）、踩坑录（`pitfalls.md`）、Vela UI 接入映射（`vela-ui-mapping.md`） |
 | `scripts/` | `contrast.mjs`、`suggest-contrast.mjs`、`check-tokens.mjs`、`check-android.mjs`、`check-css.mjs`、`check-presets.mjs`、`check-constraints.mjs`、`check-expressive.mjs`、`check-refs.mjs`、`check-backkey.mjs`（安卓 WebView 壳返回键契约）、`audit.mjs`（含 `--baseline`）、`extract-design.mjs`、`apply-preset.mjs`、`check-a11y.mjs`（可选依赖，axe 扫描）与测试 |
 | `evals/` | 24 条中文评审 / 新建 / 安卓 / 动效收敛 / 上游取用 / 表现层 / 步进器用例 |
 
@@ -64,7 +64,7 @@
 `main` 是发布线（GitHub Pages 从 `main` 构建），分支是工作区。**不频繁发版**：日常改动都在分支上提交与推送，攒够一版再合入 `main`。
 
 1. **开分支**：从最新 `main` 切出，一版一条（如 `feat/v3.4`）。切之前同步本地 `main`：不在 `main` 分支时跑 `git fetch origin main:main`，再 `git switch -c feat/v3.4`。
-2. **开发中**：在分支上随时 commit / push（`git push -u origin feat/v3.4`）。推分支**不会**更新线上页面，可放心把分支推送当远端备份，也可在分支上强推整理提交。
+2. **开发中**：在分支上随时 commit / push（`git push -u origin feat/v3.4`）。推分支**不会**更新线上页面，可放心把分支推送当远端备份，也可在分支上强推整理提交；CI 会为该次提交生成 `preview-<run_id>` artifact，下载解压即可直接体验分支页面。
 3. **准备发版**：先跑完「改动约定」里的全部校验（`contrast` / `check-tokens` / `check-android` / `check-css` / `check-presets` / `check-expressive` / `check-refs` / `node --test` / 两个 Google lint），以及样板回归（`audit.mjs examples/example.html`、`check-backkey.mjs examples/example.html`），全绿才继续。CI 的 `gate.yml` 在 `feat/**`、`main` 推送、`v*` 标签与 PR 上自动跑同一套检查，`main` 已启用必需 `gate` 检查与禁止强推。
 4. **合入 `main`**：个人项目直接快进 `git push origin HEAD:main`，或开 PR 合并；**禁止强推 `main`**。推上去即发版，Actions 完成后 1–2 分钟 GitHub Pages 自动重建上线。
 5. **收尾**：打标签 `git tag vX.Y && git push origin vX.Y`；分支可留可删；顺手把本地 `main` 指到最新（`git branch -f main HEAD`，不在 `main` 分支时）。
